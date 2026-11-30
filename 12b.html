@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today’s plan</title>
+<style>
+:root{--bg:#e8eef4;--bgimg:linear-gradient(#cfe3f5,#f6ede3);--card:#fff;--ink:#16202c;--mute:#5d6b7a;--acc:#f26a1b;--ok:#16a34a;--line:#d3dde8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1118;--bgimg:linear-gradient(#0c1118,#1a1410);--card:#161d27;--ink:#eef3f8;--mute:#9aa8b8;--acc:#ff7a2e;--ok:#4ade80;--line:#2a3544}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1118;--bgimg:linear-gradient(#0c1118,#1a1410);--card:#161d27;--ink:#eef3f8;--mute:#9aa8b8;--acc:#ff7a2e;--ok:#4ade80;--line:#2a3544}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:var(--bgimg);background-attachment:fixed;color:var(--ink);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:30px;font-style:italic;text-transform:uppercase;letter-spacing:.03em}
+.sub{color:var(--mute);margin:2px 0 12px}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+td{background:var(--card);padding:10px 12px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);vertical-align:middle}
+td:first-child{border-left:2px solid var(--line);border-radius:12px 0 0 12px;font-weight:900;white-space:nowrap;color:var(--acc)}
+td:last-child{border-right:2px solid var(--line);border-radius:0 12px 12px 0;width:1%;font-size:24px;text-align:center}
+tr{cursor:pointer}
+tr.done td{opacity:.55}
+tr.done .t{text-decoration:line-through}
+.e{font-size:26px;margin-right:6px}
+.t{font-weight:800}
+.r{color:var(--mute);font-size:15px}
+.br td{border-style:dashed}
+.rules{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px}
+.rules b{color:var(--acc)}
+.hint{color:var(--mute);font-size:14px;margin-top:8px;text-align:center}
+.tm{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center;margin-bottom:10px}
+.tn{font-weight:900;font-size:22px}
+.tt{font-size:68px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.tt.warn{color:var(--acc)}.tt.red{color:#dc2626}
+.tl{color:var(--mute);font-size:15px}
+.tb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tb button{font:inherit;font-weight:800;border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:10px;padding:8px 14px;cursor:pointer}
+#bs{background:var(--acc);color:#fff}
+tr.now td{border-top-color:var(--acc);border-bottom-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎯 Today’s mission</h1>
+<div class="sub">45 минут занятия + 5 минут видео в конце</div>
+<div class="tm"><div class="tn" id="tn"></div><div class="tt" id="tt"></div><div class="tl" id="tl"></div>
+<div class="tb"><button id="bs">▶ Start</button><button id="bn">⏭ Next</button><button id="br">↺ Reset</button><button id="bf">📌 Float</button></div></div>
+<div class="bar"><i id="b"></i></div>
+<div class="scroll"><table id="t"></table></div>
+<div class="rules"><b>Our rules:</b> 1 tab · camera on · phone away · break at <b>12:00</b></div>
+<div class="hint">Нажми на строку, чтобы перейти к этапу</div>
+</div>
+<script>
+var P=[
+["0–3","🔥","Warm-up","6 фраз про путешествия вслух"],
+["3–12","🧠","Should / shouldn’t","Находим правило и придумываем свои советы"],
+["12–14","⏸️","Break","2 минуты отдыха"],
+["14–26","📖","Reading + advice","Тексты и советы для путешественников"],
+["26–36","🚴","Game: Phrase Riders","Гонка с вопросами и соперником"],
+["36–43","🗣️","Speaking","Даём советы туристам в Испании"],
+["43–45","✅","Finish","Итоги и домашка (голосовое)"],
+["45–50","🎬","Chill","Видео на YouTube"]
+];
+var g=function(i){return document.getElementById(i)},T=g("t"),B=g("b"),D=P.map(function(p){var a=p[0].split("–");return(a[1]-a[0])*60}),rows=[],cur=-1,rem=0,run=false,endAt=0,PIP=null,AC;
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function beep(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();[660,880].forEach(function(f,i){var o=AC.createOscillator(),n=AC.createGain();o.frequency.value=f;n.gain.value=.06;o.connect(n);n.connect(AC.destination);o.start(AC.currentTime+i*.18);o.stop(AC.currentTime+i*.18+.15)})}catch(e){}}
+P.forEach(function(p,k){var tr=document.createElement("tr"),a=document.createElement("td"),m=document.createElement("td"),c=document.createElement("td"),e=document.createElement("span"),t=document.createElement("span"),r=document.createElement("div");
+ a.textContent=p[0]+" мин";e.className="e";e.textContent=p[1];t.className="t";t.textContent=p[2];r.className="r";r.textContent=p[3];
+ m.append(e,t,r);c.textContent="⬜";tr.append(a,m,c);if(p[2]==="Break")tr.className="br";
+ tr.onclick=function(){go(k)};T.append(tr);rows.push({tr:tr,c:c})});
+function go(i){cur=i;rem=D[i]*1000;endAt=Date.now()+rem;run=true;paint()}
+function paint(){rows.forEach(function(r,k){r.tr.classList.toggle("now",k===cur);r.tr.classList.toggle("done",k<cur);r.c.textContent=k<cur?"✅":k===cur?"▶️":"⬜"});B.style.width=(Math.max(0,cur)/P.length*100)+"%";show()}
+function show(){var left=0,k;for(k=cur+1;k<P.length;k++)left+=D[k];if(cur>=0&&cur<P.length)left+=rem/1000;
+ var end=cur>=P.length,nm=cur<0?"Ready?":end?"🎉 Lesson complete":P[cur][1]+" "+P[cur][2],tt=cur<0?fmt(D[0]):end?"00:00":fmt(rem/1000);
+ g("tn").textContent=nm;g("tt").textContent=tt;
+ g("tl").textContent=cur<0?"Total: 50:00":end?"":(cur+1<P.length?"Next: "+P[cur+1][2]+" · ":"")+"ends in "+fmt(left);
+ g("tt").className="tt"+(cur>=0&&!end&&rem<10000?" red":cur>=0&&!end&&rem<60000?" warn":"");
+ g("bs").textContent=run?"⏸ Pause":"▶ Start";
+ if(PIP){PIP.a.textContent=nm;PIP.b.textContent=tt}}
+setInterval(function(){if(!run)return;rem=endAt-Date.now();if(rem<=0){beep();if(cur+1<P.length)go(cur+1);else{run=false;cur=P.length;paint()}return}show()},250);
+g("bs").onclick=function(){if(cur<0||cur>=P.length){go(0);return}if(run){run=false;rem=endAt-Date.now()}else{endAt=Date.now()+rem;run=true}show()};
+g("bn").onclick=function(){if(cur+1<P.length)go(cur+1)};
+g("br").onclick=function(){cur=-1;run=false;paint()};
+if(!window.documentPictureInPicture)g("bf").style.display="none";
+g("bf").onclick=async function(){try{var w=await documentPictureInPicture.requestWindow({width:320,height:150}),d=w.document,a=d.createElement("div"),b=d.createElement("div");
+ d.body.style.cssText="margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold 20px system-ui;background:#161d27;color:#fff";b.style.cssText="font-size:60px;font-variant-numeric:tabular-nums";d.body.append(a,b);PIP={a:a,b:b};w.addEventListener("pagehide",function(){PIP=null});show()}catch(e){}};
+paint();
+</script>
+</body>
+</html>
