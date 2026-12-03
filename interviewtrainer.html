@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview trainer</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#14213d;--mu:#5a6780;--ac:#2457d6;--on:#fff;--ok:#15803d;--no:#c62828;--ln:#d9e1ef;--hi:#fff1c2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1626;--card:#18233b;--tx:#edf2fc;--mu:#a3b0c8;--ac:#8fb0ff;--on:#0b1220;--ok:#4ade80;--no:#ff8a8a;--ln:#2a3957;--hi:#4a3d12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1626;--card:#18233b;--tx:#edf2fc;--mu:#a3b0c8;--ac:#8fb0ff;--on:#0b1220;--ok:#4ade80;--no:#ff8a8a;--ln:#2a3957;--hi:#4a3d12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 "Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{margin:.2em 0 0;font-size:30px}h2{margin:.5em 0 .2em;font-size:24px}h3{margin:1em 0 .3em}
+.mu{color:var(--mu);font-size:15px;margin:.2em 0}
+.xp{display:inline-block;background:var(--hi);color:var(--tx);border-radius:20px;padding:2px 14px;font-weight:700;margin-top:6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+button,select{font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav button,.btn,.tile{border:2px solid var(--ac);background:var(--card);color:var(--ac);border-radius:12px;padding:8px 14px;white-space:nowrap}
+nav button.on,.btn{background:var(--ac);color:var(--on)}
+.btn.alt{background:var(--card);color:var(--ac)}
+.tile.no{border-color:var(--no);color:var(--no)}.tile.alt{border-color:var(--ln);color:var(--tx)}
+.st[hidden]{display:none}.st>.btn{margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:10px;text-align:center;font:inherit}
+.card .em{font-size:36px}.card .w{font-weight:700}
+.card .ru,.card .ex{color:var(--mu);font-size:15px;display:none}
+.card.open .ru,.card.open .ex{display:block}.card.open{border-color:var(--ac)}
+.big{font-size:22px;font-weight:600;margin:.5em 0}.big.no{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,select{padding:8px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);max-width:100%}
+input{font:inherit;width:150px}
+.line{min-height:56px;border:2px dashed var(--ln);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px}
+.res{background:var(--card);border-left:6px solid var(--ac);border-radius:12px;padding:10px 16px;margin:12px 0}
+.rep{background:var(--card);border:3px solid var(--ok);border-radius:16px;padding:12px 18px}
+.ok{color:var(--ok)}ol,ul{padding-left:22px}
+</style></head><body><main>
+<h1>Interview trainer 🎤</h1>
+<p class="mu">Тренажёр перед интервью: слушай вопрос, отвечай вслух, сверяйся с образцом</p>
+<nav id="nav"></nav>
+
+<section class="st"><h2>Памятка</h2>
+<h3>Формула ответа</h3>
+<ol><li>Answer in a full sentence. <span class="mu">(ответь полным предложением)</span></li><li>Add a detail. <span class="mu">(добавь деталь)</span></li><li>Add <b>because</b> or one more sentence. <span class="mu">(добавь because или ещё одно предложение)</span></li></ol>
+<h3>Если не понял вопрос: нажми и повтори вслух</h3><div id="ph" class="row"></div>
+<h3>Прошедшее или настоящее?</h3>
+<ul><li>did, was, were, last…, yesterday, ago → <b>past</b> (прошедшее)</li><li>do, does, usually, every day, at the weekend → <b>present</b> (настоящее)</li></ul>
+<h3>Глаголы в прошедшем времени</h3>
+<p>go – went · have – had · do – did · make – made · eat – ate · write – wrote · see – saw · meet – met · swim – swam · ride – rode · buy – bought · take – took · play – played · like – liked · study – studied · learn – learned · help – helped · walk – walked · watch – watched · visit – visited · stay – stayed · clean – cleaned</p>
+<h3>Не забудь</h3>
+<ul><li>he plays, she likes (-s)</li><li>I like playing, I love swimming (-ing)</li><li>I have got, there are, I can, I prefer … to …</li><li>and · but · because</li></ul></section>
+
+<section class="st"><h2>Тренажёр</h2>
+<p class="mu">Как заниматься:</p>
+<ol><li>Выбери блок вопросов.</li><li>Нажми «Послушать вопрос».</li><li>Ответь вслух полным предложением (10–20 секунд).</li><li>Нажми «Показать образец ответа» и сравни.</li><li>Отметь галочками, что получилось.</li><li>Нажми «Дальше».</li></ol>
+<div id="tabs" class="row"></div><div id="tr"></div></section>
+
+<section class="st"><h2>Скоростной раунд ⚡</h2>
+<p class="mu">Как заниматься:</p>
+<ol><li>Нажми «Начать».</li><li>Послушай вопрос и сразу отвечай вслух полным предложением.</li><li>На ответ даётся 25 секунд. Потом нажми «Дальше →».</li><li>Всего 15 вопросов из всех блоков, порядок каждый раз новый.</li></ol>
+<div id="sp"></div></section>
+
+<section class="st"><h2>Отчёт 🏅</h2><div class="rep" id="rp"></div></section>
+
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const B=[
+["About yourself",[["What’s your name? How old are you?","My name is Maksim. I am ten years old."],["Where are you from?","I am from Russia, but now I live in Spain."],["Where do you live now?","I live in Spain now."],["When is your birthday?","My birthday is in May."],["What are you like?","I am friendly and cheerful. I like learning new things."],["What are you good at?","I am good at football and Maths."]]],
+["Family and friends",[["Tell me about your family.","There are four people in my family: my mum, my dad, my sister and me. We play together every day."],["How many people are there in your family?","There are four people in my family."],["Have you got any brothers or sisters?","Yes, I have got a sister. She is nine."],["What is your mum like?","My mum is kind and caring. She works as a doctor."],["Who is your best friend?","My best friend is Alex. He is clever and helpful."],["What do you do with your friends?","We usually play football after school because it is fun."]]],
+["Hobbies",[["What are your hobbies?","My hobbies are sports and computer games."],["What sports do you play?","I play football, tennis, paddle tennis and table tennis."],["What’s your favourite sport?","My favourite sport is football because it is fun."],["How often do you play football?","I play football three times a week."],["Do you prefer playing sports or computer games?","I prefer playing sports because it is active, but I also enjoy computer games."],["What do you usually do in your free time?","I usually play sports and meet my friends. At the weekend I like playing outside."]]],
+["School",[["What school did you go to before?","I went to a school in Russia. It was big."],["What was your favourite subject?","My favourite subject was Maths because it was easy and interesting."],["What subjects do you study?","I study Maths, English, Science and Art."],["What did you do at your previous school?","I had lessons, I did my homework and I played football at break."],["What do you do during breaks?","I play football with my friends and eat lunch."],["What do you find difficult at school?","I find English difficult, but I like learning new words."]]],
+["Past experiences",[["What did you do yesterday?","Yesterday I went to school and had lessons. After school I played football."],["What did you do last weekend?","Last weekend I visited my grandparents and we had lunch together."],["What did you do during your last holidays?","During my holidays I went to the beach and swam in the sea. It was great."],["Where did you go last summer?","Last summer I went to the beach with my family."],["Did you play football yesterday?","Yes, I did. I played football with my friends. Or: No, I didn’t. I stayed at home."],["Did you watch TV last night?","Yes, I did. I watched a film. Or: No, I didn’t. I did my homework."]]],
+["Living in Spain",[["When did you move to Spain?","I moved to Spain this year."],["Do you like living in Spain?","Yes, I do. I like the weather and the beach."],["What is different about Spain and Russia?","The weather is hotter in Spain and the language is different."],["Have you made any new friends?","Yes, I have. I made a new friend."],["What do you like about Spain?","I like the beach and the food."],["Are you learning Spanish?","Yes, I am. I learn new words every day."]]],
+["Start and end",[["Hello! How are you today?","Hello! I’m fine, thank you. And you?"],["Nice to meet you.","Nice to meet you too."],["Thank you for coming. Do you have any questions for me?","Yes, I do. Can I play football at school? Or: No, thank you."],["Thank you, Maksim. Goodbye!","Thank you for your time. Goodbye!"]]],
+["Motivation",[["Why do you want to study at our school?","I want to study at your school because I want to learn English and make new friends."],["What are you excited about?","I am excited about my new school and my new classmates."],["What would you like to learn?","I would like to learn new languages and play sports."],["What do you expect from your new school?","I expect to make friends and learn new things."],["What would you like to do with your new classmates?","I would like to play football with my new classmates."],["Do you have any questions for me?","Yes, I do. Can I play football at school?"]]]
+];
+const R=B.map(b=>b[1].map(()=>null));
+[["Can you repeat, please?","повторите, пожалуйста"],["Could you speak more slowly?","говорите, пожалуйста, медленнее"],["I don’t understand.","я не понимаю"],["Let me think.","дайте мне подумать"],["I’m not sure, but I think…","я не уверен, но думаю…"],["That’s a good question!","хороший вопрос!"]].forEach(([t,r])=>{const x=E("button","btn alt","🔊 "+t+" ("+r+")");x.onclick=()=>say(t);$("#ph").append(x)});
+const names=["Памятка","Тренажёр","Скоростной раунд","Отчёт"],secs=[...document.querySelectorAll(".st")];
+function go(i){secs.forEach((s,k)=>s.hidden=k!==i);[...$("#nav").children].forEach((b,k)=>b.classList.toggle("on",k===i));if(i===3)report();window.scrollTo(0,0)}
+names.forEach((n,i)=>{const b=E("button","",(i+1)+". "+n);b.onclick=()=>go(i);$("#nav").append(b)});
+let bi=0,qi=0;
+B.forEach((b,i)=>{const x=E("button","btn alt",b[0]);x.onclick=()=>{bi=i;qi=R[i].findIndex(r=>!r);if(qi<0)qi=0;draw()};$("#tabs").append(x)});
+function draw(){const box=$("#tr");box.replaceChildren();const [bn,qs]=B[bi];
+if(qi>=qs.length){box.append(E("p","big","Блок «"+bn+"» пройден! 🎉"));const nb=E("button","btn",bi<B.length-1?"Следующий блок →":"К отчёту →");nb.onclick=()=>{if(bi<B.length-1){bi++;qi=0;draw()}else go(3)};box.append(nb);return}
+const [q,m]=qs[qi],st={f:false,d:false,t:false,h:false};
+const hear=E("button","btn alt","🔊 Послушать вопрос");hear.onclick=()=>say(q);
+const mb=E("div","res");mb.hidden=true;mb.append(E("p","",m));const hm=E("button","btn alt","🔊 Послушать образец");hm.onclick=()=>say(m);mb.append(hm);
+const sh2=E("button","btn","Показать образец ответа");sh2.onclick=()=>{mb.hidden=false;sh2.hidden=true;chk.hidden=false;say(m)};
+const chk=E("div");chk.hidden=true;
+[["f","Я ответил полным предложением"],["d","Я добавил деталь или because"],["t","Я использовал верное время (прошедшее или настоящее)"],["h","Этот вопрос был для меня трудным"]].forEach(([k,l])=>{const lb=E("label");lb.style.display="block";const c=E("input");c.type="checkbox";c.style.width="auto";c.onchange=()=>{st[k]=c.checked};lb.append(c," "+l);chk.append(lb)});
+const nx=E("button","btn","Дальше →");nx.style.marginTop="12px";nx.onclick=()=>{R[bi][qi]={q,...st};qi++;draw()};chk.append(nx);
+box.append(E("p","mu",bn+" · "+(qi+1)+" / "+qs.length),E("p","big",q),hear,E("p","mu","Скажи ответ вслух, потом открой образец. Образец примерный: отвечай про себя."),sh2,mb,chk);setTimeout(()=>say(q),200)}
+function report(){const r=$("#rp"),nm=E("input"),d=E("p","",new Date().toLocaleDateString("ru-RU"));nm.placeholder="Твоё имя";nm.oninput=()=>{d.textContent=nm.value+" · "+new Date().toLocaleDateString("ru-RU")};
+r.replaceChildren(E("h3","","🏅 Отчёт: тренажёр интервью"),nm,d);
+const hard=[];let all=0;
+B.forEach((b,i)=>{const a=R[i].filter(Boolean),n=a.length;all+=n;r.append(E("p","","Блок «"+b[0]+"»: "+n+" / "+b[1].length+(n?" · полные предложения "+a.filter(x=>x.f).length+" · деталь или because "+a.filter(x=>x.d).length+" · верное время "+a.filter(x=>x.t).length:"")));a.filter(x=>x.h).forEach(x=>hard.push(x.q))});
+const blk=E("div","res");blk.append(E("h3","","Было трудно: "+hard.length));(hard.length?hard:["Таких вопросов нет"]).forEach(t=>blk.append(E("p","mu",t)));r.append(blk);
+r.append(E("p","mu","Отвечено вопросов: "+all+" из "+B.reduce((a,b)=>a+b[1].length,0)+". "+(SP?"Скоростной раунд пройден. ":"")+"Сделай скриншот этого экрана и пришли учителю."))}
+let SP=0;
+function speed(){const box=$("#sp");box.replaceChildren();const qs=[...B.flatMap(b=>b[1])].sort(()=>Math.random()-.5).slice(0,15);let i=0,tm=null;
+const next=()=>{clearInterval(tm);
+if(i>=qs.length){SP=qs.length;box.replaceChildren(E("p","big","Раунд завершён! ⚡ Ты ответил на "+qs.length+" вопросов."));const r=E("button","btn alt","Ещё раз");r.onclick=speed;box.append(r);return}
+const q=qs[i][0];box.replaceChildren(E("p","mu",(i+1)+" / "+qs.length));const t=E("p","big","25"),qp=E("p","big",q),hb=E("button","btn alt","🔊 Ещё раз"),nb=E("button","btn","Дальше →");
+hb.onclick=()=>say(q);nb.onclick=()=>{i++;next()};box.append(qp,t,hb,nb);say(q);let c=25;
+tm=setInterval(()=>{c--;t.textContent=c>0?String(c):"Время вышло. Нажми «Дальше →»";if(c<=0)clearInterval(tm)},1000)};
+const st=E("button","btn","Начать");st.onclick=next;box.append(st)}
+speed();
+go(0);
+</script></main></body></html>
