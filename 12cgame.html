@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penalty Trip 12C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: loud, sporty, a match-day game for an 11-year-old; short tasks, instant feedback.
+IDEA: a penalty shootout on an away trip — every right phrase is a goal, the final is vs the keeper "The Wall".
+PICTURE: the goal itself, large, with keeper, net and ball; answers are the three corners.
+COLOUR and TYPE: pitch green #1c7a43 on deep night green #0a2b1b, white lines, kick orange #ff7a1a, gold #ffd23f for goals; Russo One + Nunito.
+LAYOUT: HUD strip, match map, prompt bubble, goal, three answer corners; report card at the end.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#e9f3ec,#07140d);--ink:light-dark(#0b2416,#eaf6ee);--muted:light-dark(#4b6b58,#9fc0ab);--card:light-dark(#fff,#10291b);--line:light-dark(#cfe3d6,#21452f);--night:#0a2b1b;--grass:#1c7a43;--kick:#ff7a1a;--gold:#ffd23f;--red:#ff4b4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:"Russo One",Nunito,sans-serif;font-weight:400}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+.top{background:var(--night);color:#fff;padding:12px 0}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.logo{font-family:"Russo One";font-size:22px;letter-spacing:.01em}
+.logo span{color:var(--kick)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.stats b{font-family:"Russo One";font-weight:400;color:var(--gold)}
+.map{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+.map div{flex:1 0 auto;min-width:92px;text-align:center;font-size:13px;font-weight:800;padding:6px 8px;border-radius:20px;background:#163d28;color:#9fc0ab}
+.map .on{background:var(--kick);color:#fff}.map .ok{background:#2f8f58;color:#fff}
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 8px}
+.muted{color:var(--muted)}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;background:var(--kick);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+input{font:700 17px Nunito,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,340px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.rules div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.rules b{display:block;font-family:"Russo One";font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.fc{min-height:96px;text-align:left;background:var(--night);color:#fff;border-radius:16px;padding:12px 14px;display:block;width:100%}
+.fc small{display:block;color:#9fc0ab;font-weight:700;font-size:13px}
+.fc .ru{display:none;color:var(--gold);font-weight:700;margin-top:4px}
+.fc.open{background:#174a2e}.fc.open .ru{display:block}
+.grp{font-family:"Russo One";margin:18px 0 0;font-size:18px}
+.rule{background:var(--bg);border-left:6px solid var(--kick);border-radius:12px;padding:10px 14px;margin-top:10px}
+.bubble{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--kick);color:#fff;display:grid;place-content:center;font-family:"Russo One";font-size:18px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:10px 16px}
+.msg .who{font-size:13px;font-weight:800;color:var(--muted)}
+.msg .txt{font-size:clamp(19px,2.6vw,23px);font-weight:800;line-height:1.3}
+.task{font-weight:700;color:var(--muted);margin:0 0 10px}
+.pitch{position:relative;border-radius:18px;overflow:hidden;background:var(--grass);max-width:700px;margin:0 auto}
+.pitch svg{display:block;width:100%;height:auto}
+#ball,#keeper{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.flash{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;font-family:"Russo One";font-size:clamp(40px,9vw,84px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35);opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s}
+.flash.show{opacity:1;transform:scale(1)}
+.flash.goal{color:var(--gold)}.flash.save{color:#fff}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.opt{min-height:64px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-size:17px;line-height:1.25;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--kick)}
+.opt i{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:800}
+.opt.right{border-color:#2f8f58;background:#2f8f58;color:#fff}.opt.wrong{border-color:var(--red);background:var(--red);color:#fff}
+.opt.right i,.opt.wrong i{color:#fff}
+.slots{min-height:60px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:3px dashed var(--line);border-radius:16px;margin-top:12px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tile{background:var(--night);color:#fff;min-height:44px;padding:0 14px;border-radius:12px}
+.slots .tile{background:var(--kick)}
+.fb{min-height:28px;margin-top:10px;font-weight:800}
+.fb.ok{color:#2f8f58}.fb.no{color:var(--red)}
+.hearts{font-size:22px;letter-spacing:2px}
+.rep{max-width:640px;margin:0 auto;border:4px solid var(--night);border-radius:22px;overflow:hidden;background:var(--card)}
+.rep header{background:var(--night);color:#fff;padding:16px 20px}
+.rep header h2{margin:0;color:var(--gold)}
+.rep .body{padding:16px 20px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.kv small{display:block;color:var(--muted);font-weight:700;font-size:13px}
+.kv b{font-family:"Russo One";font-weight:400;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.errs{font-size:14px;margin:8px 0 0;padding-left:18px}
+.code{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#ball,#keeper{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="hud">
+      <div class="logo">PENALTY <span>TRIP</span> · 12C</div>
+      <div class="stats"><span>XP <b id="xp">0</b></span><span>Серия <b id="streak">0</b></span><span id="hearts" class="hearts"></span></div>
+    </div>
+    <div class="map" id="map"></div>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+{
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const STEPS=["Карточки","1 · Team chat","2 · Hotel","3 · Tourist info","Финал"];
+const LV=[
+ {name:"Team chat",ru:"Друзья по команде пишут новости. Удивись правильно!",who:"Teammate",av:"TM"},
+ {name:"Hotel",ru:"Ты заселяешься в отель перед матчем. Задай правильный вопрос.",who:"Receptionist",av:"R"},
+ {name:"Tourist info",ru:"Свободный день! Ты в турцентре города.",who:"Assistant",av:"TI"}
+];
+// type p = pick, b = build. q = line in bubble, t = task in Russian
+const Q=[
+ {l:0,q:"I’ve scored three goals today!",t:"Удивись:",a:"Have you?",o:["Do you?","Did you?"]},
+ {l:0,q:"I like grammar.",t:"Удивись:",a:"Do you?",o:["Are you?","Have you?"]},
+ {l:0,q:"I’m going to Barcelona next week.",t:"Удивись:",a:"Are you?",o:["Do you?","Did you?"]},
+ {l:0,q:"I went to New York at the weekend.",t:"Удивись:",a:"Did you?",o:["Have you?","Are you?"]},
+ {l:0,q:"I’ve got a new bike.",t:"Удивись:",a:"Have you?",o:["Are you?","Did you?"]},
+ {l:0,q:"I play football every day.",t:"Удивись:",a:"Do you?",o:["Did you?","Have you?"]},
+ {l:0,q:"I’m really tired.",t:"Удивись:",a:"Are you?",o:["Do you?","Have you?"]},
+ {l:0,q:"I met a famous footballer yesterday.",t:"Удивись:",a:"Did you?",o:["Do you?","Are you?"]},
+ {l:0,q:"I’ve won a weekend in Bath!",t:"Это хорошая новость. Как ответить?",a:"Really? That’s great!",o:["Really? That’s terrible.","Me neither."]},
+ {l:0,q:"I live near the stadium.",t:"Удивись:",a:"Do you?",o:["Are you?","Did you?"]},
+ {l:0,q:"I’ve eaten an insect!",t:"Удивись:",a:"Have you?",o:["Did you?","Do you?"]},
+ {l:1,q:"Hello, how can I help you?",t:"Скажи, что у тебя бронь двухместного номера на две ночи.",a:"I’ve got a reservation for a double room for two nights.",o:["I’ve got a reserve for a double room two nights.","I have reservation double room for two night."]},
+ {l:1,q:"Your room is 214.",t:"Спроси, входит ли завтрак в цену.",a:"Is breakfast included?",o:["Is breakfast include?","Does breakfast included?"]},
+ {l:1,q:"Anything else?",t:"Спроси, есть ли в номере вай-фай.",a:"Is there wi-fi in the room?",o:["Are there wi-fi in the room?","Is wi-fi there in room?"]},
+ {l:1,q:"Do you need anything else?",t:"Ты на машине. Спроси, есть ли парковка.",a:"Is there a car park?",o:["Is there car park?","Are there a car park?"]},
+ {l:1,q:"Breakfast is from 6:30 to 9:30.",t:"Спроси, во сколько выезд из номера.",a:"What time is checkout?",o:["What time checkout is?","When time is checkout?"]},
+ {l:1,q:"Here is your key.",t:"Спроси, есть ли в номере сейф.",a:"Is there a safe in the room?",o:["Is it a safe in the room?","There is a safe in the room?"]},
+ {l:1,b:1,q:"Breakfast is in the dining room.",t:"Собери вопрос: Завтрак включён?",a:"Is breakfast included?"},
+ {l:1,b:1,q:"Have a nice stay!",t:"Собери вопрос: Во сколько выезд?",a:"What time is checkout?"},
+ {l:1,b:1,q:"Your room is on the second floor.",t:"Собери вопрос: В номере есть сейф?",a:"Is there a safe in the room?"},
+ {l:2,q:"Hello!",t:"Начни разговор: попроси помочь.",a:"Can you help me?",o:["Can you helping me?","You can help me?"]},
+ {l:2,q:"Of course. What do you want to see?",t:"Спроси, есть ли автобусная экскурсия по городу.",a:"Is there a city bus tour I can go on?",o:["Is there a city bus tour I can go?","Are there city bus tour I go on?"]},
+ {l:2,q:"Yes, it leaves from the station.",t:"Спроси, сколько стоит билет.",a:"How much is it for a ticket?",o:["How many is it for a ticket?","How much it is for ticket?"]},
+ {l:2,q:"It’s £15.",t:"Спроси, можно ли купить билет здесь.",a:"Can I buy a ticket here?",o:["Can I buying a ticket here?","I can buy a ticket here?"]},
+ {l:2,q:"Yes, you can.",t:"Скажи, что берёшь один билет.",a:"I’ll have a ticket, please.",o:["I’ll have ticket, please.","I have a ticket, please?"]},
+ {l:2,q:"Can you…",t:"Закончи вопрос:",a:"help me?",o:["for a ticket?","a ticket here?"]},
+ {l:2,q:"How much is it…",t:"Закончи вопрос:",a:"for a ticket?",o:["I can go on?","help me?"]},
+ {l:2,q:"Is there a city bus tour…",t:"Закончи вопрос:",a:"I can go on?",o:["a ticket, please.","for a ticket?"]},
+ {l:2,b:1,q:"Can I help you?",t:"Собери вопрос: Сколько стоит билет?",a:"How much is it for a ticket?"},
+ {l:2,b:1,q:"The museum is open today.",t:"Собери вопрос: Можно купить билет здесь?",a:"Can I buy a ticket here?"}
+];
+const CARDS=[
+ ["Удивление",[["Really? That’s great!","Правда? Здорово!"],["Have you?","на I’ve… / I have…"],["Do you?","на I like / I play…"],["Are you?","на I’m…"],["Did you?","на I went / I met…"]]],
+ ["Отель",[["I’ve got a reservation for a double room for two nights.","У меня бронь двухместного номера на две ночи."],["Is breakfast included?","Завтрак включён?"],["Is there wi-fi in the room?","В номере есть вай-фай?"],["Is there a car park?","Есть парковка?"],["Is there a safe in the room?","В номере есть сейф?"],["What time is checkout?","Во сколько выезд?"]]],
+ ["Турцентр",[["Can you help me?","Вы можете мне помочь?"],["Is there a city bus tour I can go on?","Есть автобусная экскурсия по городу?"],["How much is it for a ticket?","Сколько стоит билет?"],["Can I buy a ticket here?","Можно купить билет здесь?"],["I’ll have a ticket, please.","Мне один билет, пожалуйста."]]]
+];
+const S={name:"",xp:0,streak:0,step:0,t0:0,stats:[0,1,2,3].map(()=>({first:0,total:0,miss:0})),errs:[],bossTries:0,hearts:3,busy:false};
+let queue=[],cur=null,tries=0,goals=0,need=0;
+
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,""));u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let ac=null;
+function snd(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[220,180];notes.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+k*.12;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.start(t);o.stop(t+.22)})}catch(e){}}
+function hud(){
+  document.getElementById("xp").textContent=S.xp;
+  document.getElementById("streak").textContent=S.streak>=3?S.streak+" 🔥":S.streak;
+  document.getElementById("hearts").textContent=S.step===4?"♥".repeat(S.hearts)+"♡".repeat(3-S.hearts):"";
+  document.getElementById("map").innerHTML=STEPS.map((s,k)=>`<div class="${k<S.step||S.step>4?"ok":k===S.step?"on":""}">${esc(s)}</div>`).join("");
+}
+function pitch(){return `<div class="pitch"><svg viewBox="0 0 600 290" aria-hidden="true">
+<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2b1b"/><stop offset=".45" stop-color="#15603a"/><stop offset="1" stop-color="#1f8a4c"/></linearGradient>
+<pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/></pattern>
+<radialGradient id="bl" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd8d2"/></radialGradient></defs>
+<rect width="600" height="290" fill="url(#gr)"/>
+<g fill="#fff" fill-opacity=".9"><circle cx="40" cy="22" r="6"/><circle cx="62" cy="22" r="6"/><circle cx="538" cy="22" r="6"/><circle cx="560" cy="22" r="6"/></g>
+<path d="M0 150H600" stroke="#ffffff" stroke-opacity=".1" stroke-width="40"/>
+<rect x="90" y="52" width="420" height="150" fill="url(#net)"/>
+<path d="M90 202V52H510V202" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<path d="M20 214H580" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+<path d="M150 214L120 280M450 214L480 280" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<g id="keeper"><g transform="translate(300 150)"><ellipse cx="0" cy="52" rx="34" ry="7" fill="#000" fill-opacity=".25"/>
+<rect x="-17" y="0" width="34" height="38" rx="9" fill="#ffd23f"/><rect x="-15" y="34" width="12" height="18" rx="5" fill="#222"/><rect x="3" y="34" width="12" height="18" rx="5" fill="#222"/>
+<path d="M-16 6L-42 -16M16 6L42 -16" stroke="#ffd23f" stroke-width="10" stroke-linecap="round"/><circle cx="-44" cy="-18" r="7" fill="#fff"/><circle cx="44" cy="-18" r="7" fill="#fff"/>
+<circle cx="0" cy="-12" r="13" fill="#e9b48a"/><path d="M-13 -16a13 13 0 0 1 26 0z" fill="#3a2a1d"/></g></g>
+<g id="ball"><g transform="translate(300 258)"><ellipse cx="0" cy="13" rx="15" ry="4" fill="#000" fill-opacity=".3"/><circle r="15" fill="url(#bl)"/><path d="M0 -6l6 4-2 7h-8l-2-7z" fill="#1a1a1a"/></g></g>
+</svg><div class="flash" id="flash"></div></div>`}
+const ZX=[-150,0,150];
+function shoot(zone,ok,cb){
+  const ball=document.getElementById("ball"),kp=document.getElementById("keeper"),fl=document.getElementById("flash");
+  const kz=ok?shuf([0,1,2].filter(z=>z!==zone))[0]:zone;
+  requestAnimationFrame(()=>{ball.style.transform=`translate(${ZX[zone]}px,${ok?-140:-112}px) scale(.62)`;kp.style.transform=`translate(${ZX[kz]*.72}px,0) rotate(${kz===1?0:kz===0?-24:24}deg)`;kp.style.transformOrigin="300px 190px"});
+  setTimeout(()=>{fl.textContent=ok?"GOAL!":"SAVED!";fl.className="flash show "+(ok?"goal":"save");if(!ok){ball.style.transform=`translate(${ZX[zone]*.4}px,-20px) scale(.9)`}snd(ok)},520);
+  setTimeout(()=>{fl.className="flash";ball.style.transform="";kp.style.transform="";cb&&cb()},1500);
+}
+
+function start(){
+  app.innerHTML=`<div class="card"><h1>Penalty Trip: away match in Bath</h1>
+  <p>Твоя команда едет на выездной матч. Чтобы забить, выбирай правильную фразу: ответ — это угол ворот. Ошибся — вратарь берёт мяч, а задание вернётся позже.</p>
+  <div class="rules"><div><b>Карточки</b>Сначала открой все фразы и послушай их.</div><div><b>3 уровня</b>Новости в чате, отель, турцентр.</div><div><b>Финал</b>Против вратаря The Wall: забей 7, пока не кончились 3 сердечка.</div><div><b>Отчёт</b>В конце сделай скриншот и отправь Арине.</div></div>
+  <label for="nm"><b>Как тебя зовут?</b></label><div class="row"><input id="nm" autocomplete="off" placeholder="Имя"><button id="go" disabled>Начать</button></div>
+  <p class="muted" style="margin-top:14px">Управление: клавиши 1, 2, 3 или ← ↓ → либо просто нажимай на ответ.</p></div>`;
+  const nm=document.getElementById("nm"),go=document.getElementById("go");
+  nm.oninput=()=>go.disabled=nm.value.trim().length<2;
+  go.onclick=()=>{S.name=nm.value.trim().slice(0,30);S.t0=Date.now();learn()};
+  nm.onkeydown=e=>{if(e.key==="Enter"&&!go.disabled)go.click()};
+  hud();
+}
+function learn(){
+  S.step=0;hud();
+  let n=0;const total=CARDS.reduce((a,g)=>a+g[1].length,0);
+  app.innerHTML=`<div class="card"><h2>Карточки: открой все ${total}</h2><p class="muted">Нажми на карточку: увидишь перевод и услышишь фразу.</p>
+  <div class="rule"><b>Правило удивления:</b> бери тот же глагол, что в новости. I’ve… → <b>Have you?</b> · I’m… → <b>Are you?</b> · I like… → <b>Do you?</b> · I went… → <b>Did you?</b></div>
+  ${CARDS.map(([g,list])=>`<div class="grp">${esc(g)}</div><div class="cards">${list.map(([e,r])=>`<button class="fc" data-say="${esc(e)}"><small>EN</small>${esc(e)}<span class="ru">${esc(r)}</span></button>`).join("")}</div>`).join("")}
+  <div class="row"><button id="go" disabled>На поле! (0/${total})</button></div></div>`;
+  const go=document.getElementById("go");
+  app.querySelectorAll(".fc").forEach(b=>b.onclick=()=>{say(b.dataset.say);if(!b.classList.contains("open")){b.classList.add("open");n++;go.textContent=n<total?`На поле! (${n}/${total})`:"На поле!";go.disabled=n<total}});
+  go.onclick=()=>level(1);
+}
+function level(st){
+  S.step=st;hud();
+  if(st===4){S.hearts=3;S.bossTries++;goals=0;need=7;queue=shuf(Q.filter(q=>!q.b)).slice(0,14).map(q=>({...q}));hud()}
+  else queue=shuf(Q.filter(q=>q.l===st-1)).map(q=>({...q}));
+  S.stats[st-1].total=st===4?0:queue.length;
+  next();
+}
+function next(){
+  if(S.step===4&&goals>=need)return report();
+  if(!queue.length){if(S.step===4){queue=shuf(Q.filter(q=>!q.b)).slice(0,10).map(q=>({...q}))}else return S.step<3?intro(S.step+1):bossIntro()}
+  cur=queue.shift();tries=0;S.busy=false;render();
+}
+function intro(st){
+  S.step=st;hud();
+  app.innerHTML=`<div class="card"><h2>Уровень ${st-1} пройден!</h2><p>Дальше: <b>${esc(LV[st-1].name)}</b>. ${esc(LV[st-1].ru)}</p><div class="row"><button id="go">Вперёд</button></div></div>`;
+  document.getElementById("go").onclick=()=>level(st);
+}
+function bossIntro(){
+  S.step=4;hud();
+  app.innerHTML=`<div class="card"><h2>Финал: вратарь The Wall</h2><p>Вопросы из всех уровней вперемешку. Забей <b>7 голов</b>. Каждая ошибка — минус сердечко ♥. Если сердечки кончатся, финал начнётся заново.</p><div class="row"><button id="go">В финал!</button></div></div>`;
+  document.getElementById("go").onclick=()=>level(4);
+}
+function render(){
+  const lv=LV[cur.l],boss=S.step===4;
+  const head=boss?`<h2>Финал · голы ${goals}/${need}</h2>`:`<h2>${esc(lv.name)}</h2>`;
+  const bub=`<div class="bubble"><div class="av">${esc(lv.av)}</div><div class="msg"><div class="who">${esc(lv.who)}</div><div class="txt">${esc(cur.q)}</div></div></div><p class="task">${esc(cur.t)}</p>`;
+  if(cur.b){
+    const words=cur.a.split(" ");let picked=[];
+    app.innerHTML=`<div class="card">${head}${bub}${pitch()}<div class="slots" id="slots"></div><div class="tiles" id="tiles"></div><div class="row"><button id="kick" disabled>Удар!</button><button class="sec" id="clr">Сбросить</button></div><div class="fb" id="fb"></div></div>`;
+    const pool=shuf(words.map((w,k)=>({w,k})));
+    const draw=()=>{
+      document.getElementById("slots").innerHTML=picked.map((p,i)=>`<button class="tile" data-i="${i}">${esc(p.w)}</button>`).join("");
+      document.getElementById("tiles").innerHTML=pool.filter(p=>!picked.includes(p)).map(p=>`<button class="tile" data-k="${p.k}">${esc(p.w)}</button>`).join("");
+      document.getElementById("kick").disabled=picked.length<words.length||S.busy;
+    };
+    app.querySelector("#tiles").onclick=e=>{const b=e.target.closest(".tile");if(!b||S.busy)return;picked.push(pool.find(p=>p.k==b.dataset.k));draw()};
+    app.querySelector("#slots").onclick=e=>{const b=e.target.closest(".tile");if(!b||S.busy)return;picked.splice(+b.dataset.i,1);draw()};
+    document.getElementById("clr").onclick=()=>{if(!S.busy){picked=[];draw()}};
+    document.getElementById("kick").onclick=()=>{const ans=picked.map(p=>p.w).join(" ");answer(ans===cur.a,ans,Math.floor(Math.random()*3),()=>{picked=[];draw()})};
+    draw();
+  }else{
+    const opts=shuf([cur.a,...cur.o]);cur._o=opts;
+    const keys=["1 ←","2 ↓","3 →"];
+    app.innerHTML=`<div class="card">${head}${bub}${pitch()}<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${keys[i]}</i>${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  }
+}
+function pick(i){
+  if(S.busy||cur.b)return;
+  const ch=cur._o[i],ok=ch===cur.a;
+  const btns=app.querySelectorAll(".opt");btns.forEach(b=>b.disabled=true);
+  btns[i].classList.add(ok?"right":"wrong");
+  if(!ok)btns[cur._o.indexOf(cur.a)].classList.add("right");
+  answer(ok,ch,i);
+}
+function answer(ok,ch,zone,reset){
+  S.busy=true;tries++;
+  const st=S.stats[S.step-1],boss=S.step===4,fb=document.getElementById("fb");
+  if(boss)st.total++;
+  if(ok){
+    if(!cur._m)st.first++;
+    S.streak++;S.xp+=(!cur._m?10:5)+(S.streak>=3?2:0);
+    fb.className="fb ok";fb.textContent=S.streak>=3?`Отлично! Серия ${S.streak}: +2 XP бонус`:"Отлично!";
+    say(cur.a);
+    shoot(zone,true,()=>{if(boss)goals++;next()});
+  }else{
+    st.miss++;S.streak=0;cur._m=true;
+    S.errs.push({q:cur.q,t:cur.t,ch,a:cur.a});
+    fb.className="fb no";fb.textContent="Верно: "+cur.a;
+    shoot(zone,false,()=>{
+      if(boss){S.hearts--;hud();if(S.hearts<=0)return lost();queue.push(cur);next();return}
+      if(cur.b&&tries<2){S.busy=false;fb.textContent="Почти! Попробуй ещё раз. Подсказка: "+cur.a;reset&&reset();return}
+      queue.splice(Math.min(3,queue.length),0,cur);next();
+    });
+  }
+  hud();
+}
+function lost(){
+  app.innerHTML=`<div class="card"><h2>The Wall победил… пока что</h2><p>Сердечки кончились на счёте ${goals}/${need}. Посмотри подсказки ниже и попробуй финал ещё раз.</p>
+  <div class="rule">I’ve → Have you? · I’m → Are you? · I like → Do you? · I went → Did you?<br>Is breakfast included? · What time is checkout? · How much is it for a ticket?</div>
+  <div class="row"><button id="go">Реванш!</button></div></div>`;
+  document.getElementById("go").onclick=()=>level(4);
+}
+function report(){
+  S.step=5;hud();
+  let plays=1;try{plays=(+localStorage.getItem("pt12c_plays")||0)+1;localStorage.setItem("pt12c_plays",plays)}catch(e){}
+  const d=new Date(),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));
+  const names=["Team chat","Hotel","Tourist info","Финал"];
+  const firstAll=S.stats.reduce((a,s)=>a+s.first,0),totAll=S.stats.reduce((a,s)=>a+s.total,0);
+  const pct=totAll?Math.round(firstAll/totAll*100):0;
+  const rank=pct>=90?"Golden Boot 🥇":pct>=75?"Top Scorer 🥈":"Rising Star 🥉";
+  const rep=[...new Set(S.errs.map(e=>e.a))];
+  const code=(S.name+d.toDateString()+S.xp+pct).split("").reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36).toUpperCase().slice(0,6);
+  const date=d.toLocaleDateString("ru-RU"),time=d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  app.innerHTML=`<div class="rep"><header><h2>Отчёт · Penalty Trip 12C</h2><div>${esc(S.name)} · ${date}, ${time}</div></header><div class="body">
+  <div class="kv"><div><small>Звание</small><b>${esc(rank)}</b></div><div><small>XP</small><b>${S.xp}</b></div><div><small>С первой попытки</small><b>${pct}%</b></div>
+  <div><small>Время игры</small><b>${mins} мин</b></div><div><small>Попыток финала</small><b>${S.bossTries}</b></div><div><small>Прохождений</small><b>${plays}</b></div></div>
+  <table><thead><tr><th>Уровень</th><th class="n">С 1-й попытки</th><th class="n">Ошибок</th></tr></thead><tbody>
+  ${S.stats.map((s,k)=>`<tr><td>${names[k]}</td><td class="n">${s.first} / ${s.total}</td><td class="n">${s.miss}</td></tr>`).join("")}</tbody></table>
+  <p style="margin:12px 0 0"><b>Карточки:</b> открыты все ✔ · <b>Финал:</b> победа ✔</p>
+  <p style="margin:8px 0 0"><b>Повторить:</b> ${rep.length?rep.map(esc).join(" · "):"всё верно, ошибок нет!"}</p>
+  ${S.errs.length?`<ul class="errs">${S.errs.slice(0,8).map(e=>`<li>${esc(e.q)} → выбрал «${esc(e.ch)}» · верно «${esc(e.a)}»</li>`).join("")}${S.errs.length>8?`<li>и ещё ${S.errs.length-8}</li>`:""}</ul>`:""}
+  <p class="code">Номер отчёта: ${code}</p></div></div>
+  <div class="row" style="justify-content:center"><button id="again" class="sec">Сыграть ещё раз</button></div>
+  <p class="muted" style="text-align:center">Сделай скриншот отчёта и отправь Арине 📸</p>`;
+  document.getElementById("again").onclick=()=>location.reload();
+}
+document.addEventListener("keydown",e=>{
+  if(!cur||cur.b||S.busy||S.step<1||S.step>4||!app.querySelector(".opt"))return;
+  const m={"1":0,"2":1,"3":2,"ArrowLeft":0,"ArrowDown":1,"ArrowRight":2}[e.key];
+  if(m!==undefined){e.preventDefault();pick(m)}
+});
+start();
+}
+</script>
+</body>
+</html>

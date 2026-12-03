@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week 4 · Lesson A · Past experiences</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#fff3f7;--card:#fff;--ink:#3b1f3a;--muted:#8a6a86;--line:#f3c9d9;--pink:#e5487f;--pink-t:#fff;--lilac:#8e6bd8;--gold:#f5b83d;--ok:#2f9e6a;--okbg:#e0f6ea;--bad:#c9363e;--badbg:#fde5e7;--soft:#fde9f1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1220;--card:#2b1b2e;--ink:#f8e9f1;--muted:#c7a4bd;--line:#4a2c4b;--pink:#ff7ba9;--pink-t:#3b0f20;--lilac:#b79cff;--gold:#f7c95c;--ok:#6fe0a5;--okbg:#1e3a2d;--bad:#ff9aa0;--badbg:#44222a;--soft:#3a2440;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e1220;--card:#2b1b2e;--ink:#f8e9f1;--muted:#c7a4bd;--line:#4a2c4b;--pink:#ff7ba9;--pink-t:#3b0f20;--lilac:#b79cff;--gold:#f7c95c;--ok:#6fe0a5;--okbg:#1e3a2d;--bad:#ff9aa0;--badbg:#44222a;--soft:#3a2440;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 50px}
+.hero{background:var(--pink);color:var(--pink-t);border-radius:24px;padding:22px}
+.hero h1{font-size:1.9rem;line-height:1.15}.hero p{margin:6px 0 0;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips a{background:rgba(255,255,255,.25);color:inherit;text-decoration:none;border-radius:999px;padding:4px 11px;font-size:.88rem;font-weight:700}
+section{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.hd h2{font-size:1.4rem}
+.t{background:var(--gold);color:#3b1f3a;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.9rem;white-space:nowrap}
+h3{font-size:1.1rem;margin:14px 0 6px;color:var(--pink)}
+.sub{color:var(--muted);font-size:.92rem}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;text-align:center;cursor:pointer;min-height:64px;font-weight:800}
+.fc.on{background:var(--soft);border-color:var(--pink);color:var(--pink)}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+td,th{padding:8px 10px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:.9rem}
+.box{background:var(--soft);border-radius:16px;padding:12px 14px;margin:10px 0}
+.box b{color:var(--pink)}
+.ex{font-weight:800}
+.ir{cursor:pointer}.ir .p{color:var(--pink);font-weight:800}.ir:not(.on) .p{filter:blur(7px)}
+.btn{border:0;border-radius:14px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--pink);color:var(--pink-t)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--pink);transition:width .25s}
+.q{font-size:1.4rem;font-weight:800;margin:6px 0 14px}.q u{display:inline-block;min-width:3.4ch;border-bottom:3px solid var(--gold);text-decoration:none;text-align:center;color:var(--pink)}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;text-align:left;cursor:pointer;font-weight:700}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:700}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.step{display:flex;gap:10px;margin:8px 0}.step b{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--lilac);color:#fff;display:grid;place-items:center;font-size:.95rem}
+@media (max-width:520px){.g{grid-template-columns:1fr 1fr}.hero h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><h1>Week 4 · Lesson A<br>Past experiences</h1><p>55 min · Past Simple: regular and irregular verbs · Goal: talk about yesterday, last weekend and past events</p>
+<div class="chips"><a href="#s1">1 · 5 min</a><a href="#s2">2 · 10 min</a><a href="#s3">3 · 12 min</a><a href="#s4">4 · 8 min</a><a href="#s5">5 · 8 min</a><a href="#s6">6 · 10 min</a><a href="#s7">7 · 2 min</a></div></div>
+
+<section id="s1"><div class="hd"><h2>1. Warm-up</h2><span class="t">5 min</span></div>
+<p class="sub">Review of Week 3: Present Simple and Present Continuous</p>
+<ul><li>What do you usually do at the weekend?</li><li>What are you doing now?</li><li>Do you often meet your friends?</li><li>Who are you talking to at the moment?</li></ul>
+<div class="box"><b>Now think about the past:</b> What did you do last weekend? Today we learn how to talk about yesterday, last week and past events.</div></section>
+
+<section id="s2"><div class="hd"><h2>2. Vocabulary: time &amp; events</h2><span class="t">10 min</span></div>
+<p class="sub">Say the phrase aloud first, then tap to check the translation. Then make a true sentence with it.</p>
+<div class="g" id="fc"></div>
+<div class="box"><b>Example:</b> <span class="ex">I had a great time at the party two days ago.</span></div></section>
+
+<section id="s3"><div class="hd"><h2>3. Grammar: Past Simple</h2><span class="t">12 min</span></div>
+<h3>Regular verbs: + -ed</h3>
+<table><tr><th>Rule</th><th>Example</th></tr>
+<tr><td>most verbs + <b>-ed</b></td><td>work → worked, visit → visited</td></tr>
+<tr><td>ends in -e: + <b>-d</b></td><td>like → liked, arrive → arrived</td></tr>
+<tr><td>consonant + y → <b>-ied</b></td><td>study → studied</td></tr>
+<tr><td>short verb: double the consonant</td><td>stop → stopped</td></tr></table>
+<h3>How -ed sounds</h3>
+<table><tr><td><b>/t/</b></td><td>worked, watched, helped</td></tr><tr><td><b>/d/</b></td><td>played, lived, studied</td></tr><tr><td><b>/ɪd/</b></td><td>wanted, visited, decided</td></tr></table>
+<h3>Negative and questions</h3>
+<div class="box"><b>+</b> I <span class="ex">watched</span> a film yesterday.<br><b>−</b> I <span class="ex">didn’t watch</span> a film yesterday.<br><b>?</b> <span class="ex">Did</span> you <span class="ex">watch</span> a film? — Yes, I did. / No, I didn’t.<br><b>Wh-</b> What <span class="ex">did</span> you <span class="ex">do</span> last weekend? Where <span class="ex">did</span> you <span class="ex">go</span>?</div>
+<p class="sub">After did / didn’t the verb stays in the base form: Did you go? (not Did you went?)</p>
+<h3>Past of “be”</h3>
+<div class="box">I / he / she / it → <span class="ex">was</span> &nbsp;·&nbsp; we / you / they → <span class="ex">were</span><br>I wasn’t tired. · Were you at home? · Yes, I was.</div></section>
+
+<section id="s4"><div class="hd"><h2>4. Irregular verbs</h2><span class="t">8 min</span></div>
+<p class="sub">Say the past form, then tap the row to check. Tap the button to show everything.</p>
+<table id="ir"><tr><th>Base</th><th>Past</th><th>Russian</th></tr></table>
+<div class="row"><button class="btn alt" onclick="irAll()">Show / hide all</button></div></section>
+
+<section id="s5"><div class="hd"><h2>5. Practice</h2><span class="t">8 min</span></div>
+<div id="quiz"></div></section>
+
+<section id="s6"><div class="hd"><h2>6. Guided speaking: My last weekend</h2><span class="t">10 min</span></div>
+<h3>Frames (you can use them)</h3>
+<div class="box">Last weekend I … · On Saturday I … · Then I … · After that I … · In the evening I … · It was great / boring / interesting.</div>
+<h3>Questions for your partner</h3>
+<ul><li>What did you do on Saturday?</li><li>Did you meet your friends?</li><li>Where did you go?</li><li>Did you like it?</li></ul>
+<h3>Model dialogue</h3>
+<div class="box">A: What did you do last weekend?<br>B: I met my friends and we went to a café.<br>A: Did you have a good time?<br>B: Yes, I did. We talked a lot. What about you?<br>A: I stayed at home. I watched a film and cooked dinner.</div>
+<div class="step"><b>1</b><span>Prepare 3 sentences (3 min). Use at least 2 irregular verbs.</span></div>
+<div class="step"><b>2</b><span>Tell your story (2 min).</span></div>
+<div class="step"><b>3</b><span>Ask your partner 4 questions (3 min).</span></div>
+<div class="step"><b>4</b><span>Switch roles (2 min).</span></div></section>
+
+<section id="s7"><div class="hd"><h2>7. Wrap-up &amp; homework</h2><span class="t">2 min</span></div>
+<ul><li>Voice message (1–1.5 min): <b>My last weekend</b>. Use 6 past verbs (3 irregular), 2 time expressions, 2 connectors: first, then, after that, but.</li><li>Learn the 12 irregular verbs (Quizlet).</li><li>Lesson B: listening and dialogues about past events.</li></ul></section>
+</div>
+<script>
+function $(s){return document.querySelector(s)}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var FC=[["yesterday","вчера"],["last night","вчера вечером"],["last weekend","в прошлые выходные"],["two days ago","два дня назад"],["last year","в прошлом году"],["in 2020","в 2020 году"],["a party","вечеринка"],["a concert","концерт"],["an exam","экзамен"],["a trip","поездка"],["a birthday","день рождения"],["have a great time","отлично провести время"]];
+$("#fc").innerHTML=FC.map(function(c,i){return '<button class="fc" data-i="'+i+'" onclick="fl(this)">'+esc(c[0])+'</button>'}).join("");
+function fl(b){var c=FC[b.dataset.i],on=b.classList.toggle("on");b.textContent=on?c[1]:c[0]}
+var IR=[["go","went","идти, ехать"],["have","had","иметь"],["see","saw","видеть"],["meet","met","встречать"],["eat","ate","есть, кушать"],["buy","bought","покупать"],["make","made","делать"],["take","took","брать"],["come","came","приходить"],["get","got","получать"],["write","wrote","писать"],["drink","drank","пить"]];
+$("#ir").innerHTML+=IR.map(function(r){return '<tr class="ir" onclick="this.classList.toggle(\'on\')"><td>'+r[0]+'</td><td class="p">'+r[1]+'</td><td class="sub">'+r[2]+'</td></tr>'}).join("");
+var allOn=false;function irAll(){allOn=!allOn;document.querySelectorAll(".ir").forEach(function(r){r.classList.toggle("on",allOn)})}
+var QZ=[["Yesterday I ___ a film.","watched","watch","watching"],["She ___ to the gym last week.","went","go","goes"],["We ___ pizza last night.","ate","eat","eats"],["I ___ my homework yesterday.","didn’t do","don’t do","didn’t did"],["___ you see Anna at the party?","Did","Do","Were"],["He ___ at home last Sunday.","was","were","did"],["They ___ to the concert two days ago.","went","go","goes"],["What ___ you do last weekend?","did","do","were"]];
+var qs=[],qi=0,sc=0,done=false;
+function qStart(){qs=sh(QZ);qi=0;sc=0;done=false;qDraw()}
+function qDraw(){
+  if(qi>=qs.length){$("#quiz").innerHTML='<div class="box"><h3>Score: '+sc+' / '+qs.length+'</h3><p>'+(sc>=7?'Great job!':sc>=5?'Good. Check the irregular verbs again.':'Let’s review the rules and try again.')+'</p></div><div class="row"><button class="btn" onclick="qStart()">Try again</button></div>';return}
+  var q=qs[qi],o=sh([0,1,2]);done=false;q.o=o;
+  $("#quiz").innerHTML='<div class="bar"><i style="width:'+Math.round(qi/qs.length*100)+'%"></i></div><div class="q">'+esc(q[0]).replace("___",'<u id="bl">&nbsp;</u>')+'</div><div class="opts">'+o.map(function(ix,k){return '<button class="opt" onclick="qPick('+k+')">'+esc(q[ix+1])+'</button>'}).join("")+'</div><div id="qf"></div>'
+}
+function qPick(k){if(done)return;done=true;var q=qs[qi],ok=q.o[k]===0;document.querySelectorAll("#quiz .opt").forEach(function(b,i){b.disabled=true;if(q.o[i]===0)b.classList.add("ok");else if(i===k)b.classList.add("no")});
+  if(ok)sc++;$("#bl").textContent=q[1];
+  $("#qf").innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Correct!':'Correct answer: '+esc(q[1]))+'</div><div class="row"><button class="btn" onclick="qi++;qDraw()">Next</button></div>'}
+qStart();
+</script>
+</body>
+</html>
