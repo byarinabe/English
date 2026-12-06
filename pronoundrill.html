@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronoun Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE everyday learning, for a 17-year-old: clean, fast, a bit sporty, nothing cute
+   IDEA a station timetable / drill board: each pronoun type has its own line colour
+   PICTURE the live question card itself, plus the colour-coded table that unlocks after each answer
+   COLOUR white or night ground, black ink; cobalt = личные, vermilion = объектные, amber = притяжательные
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT laptop: game card left, sticky table right; phone: title, card, table */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f1f2f4);--mut:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e3e4e7,#262a31);--card:light-dark(#f4f5f7,#161a21);--P:light-dark(#2344ff,#7088ff);--O:light-dark(#e63a12,#ff7a55);--S:#ffb400;--ok:light-dark(#0a8f4e,#3ccf87);--bad:light-dark(#d4202b,#ff6670)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink);padding:22px max(5vw,16px) 8px;max-width:1300px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.lines{display:flex;gap:6px;margin-top:14px}
+.lines i{height:8px;flex:1;border-radius:4px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.modes button{border:2px solid var(--line);background:none;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;display:flex;gap:8px;align-items:center}
+.modes button small{color:var(--mut);font-weight:500;font-size:13px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes button[aria-pressed=true] small{color:inherit;opacity:.7}
+</style>
+<header class="top">
+  <h1>Pronoun Drill</h1>
+  <p>Личные, объектные и притяжательные местоимения. Цвет = вид местоимения: запоминай по цвету.</p>
+  <div class="lines" aria-hidden="true"><i style="background:var(--P)"></i><i style="background:var(--O)"></i><i style="background:var(--S)"></i></div>
+  <nav class="modes" id="modes" aria-label="Режим игры"></nav>
+</header>
+
+<style>
+.wrap{max-width:1300px;margin:0 auto;padding:18px max(5vw,16px) 48px;display:grid;gap:24px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.game{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:460px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--mut)}
+.bar b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums;margin-left:4px}
+.prog{display:flex;gap:4px;flex:1 1 160px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.bad{background:var(--bad)}.prog i.cur{background:var(--ink)}
+.timer{height:6px;border-radius:3px;background:var(--line);flex:1 1 160px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--ink);transition:width .25s linear}
+.task{font-size:14px;color:var(--mut);margin:0}
+.q{font-size:clamp(26px,4.2vw,40px);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+.q .gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--ink);text-align:center}
+.q mark{background:none;color:inherit;border-bottom:5px solid var(--ink);padding:0 2px}
+.q .ru{font-size:.55em;color:var(--mut);font-weight:500;white-space:nowrap}
+.chip{display:inline-block;padding:2px 12px;border-radius:999px;color:#fff;font-size:.6em;vertical-align:middle;font-weight:700}
+.chip.S{color:#111}
+.from{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.from .w{font-size:clamp(44px,7vw,72px);font-weight:800;font-stretch:112%}
+.from .arr{font-size:32px;color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.opts.three{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:64px;font-size:22px;font-weight:700;text-align:left;display:flex;gap:12px;align-items:center;transition:transform .12s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt kbd{font:600 12px Archivo,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.opt.t{font-size:18px;border-left-width:10px}
+.opt.t.P{border-left-color:var(--P)}.opt.t.O{border-left-color:var(--O)}.opt.t.S{border-left-color:var(--S)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.fb{min-height:72px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fb p{margin:0;max-width:56ch}
+.fb .v{font-weight:800}
+.fb .v.ok{color:var(--ok)}.fb .v.bad{color:var(--bad)}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:48px;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.end .big{font-size:clamp(64px,10vw,104px);font-weight:800;font-stretch:112%;line-height:1}
+.end .big small{font-size:.35em;color:var(--mut)}
+.mist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mist li{background:var(--bg);border-radius:12px;padding:10px 14px;border-left:6px solid var(--bad)}
+.mist s{color:var(--bad)}
+.mist b{color:var(--ok)}
+.stamp{font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap">
+<section class="game" id="game" aria-live="polite"></section>
+
+<style>
+.ref{position:sticky;top:16px;display:grid;gap:14px}
+.ref h2{font-size:24px}
+.ref .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tbl{border-radius:16px;overflow:hidden;border:2px solid var(--line);transition:filter .2s,opacity .2s}
+.tbl.locked{filter:blur(7px);opacity:.55;user-select:none}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+.tr>div{padding:8px 10px;font-weight:700;font-size:18px}
+.tr>div:last-child{color:var(--mut);font-weight:500;font-size:14px;align-self:center}
+.th>div{font-size:13px;font-weight:700;color:#fff;line-height:1.25}
+.th>div:nth-child(1){background:var(--P)}.th>div:nth-child(2){background:var(--O)}.th>div:nth-child(3){background:var(--S);color:#111}.th>div:nth-child(4){background:var(--ink);color:var(--bg)}
+.th small{display:block;font-weight:500;opacity:.85}
+.tr.hl{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tr .on{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.tr .on.P{text-decoration-color:var(--P)}.tr .on.O{text-decoration-color:var(--O)}.tr .on.S{text-decoration-color:var(--S)}
+.rules{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{padding-left:16px;border-left:6px solid;font-size:15px}
+.rules li b{display:block}
+.lockmsg{font-size:13px;color:var(--mut);margin:0}
+</style>
+<aside class="ref">
+  <div class="hd"><h2>Шпаргалка</h2><button class="btn ghost" id="peek" type="button">Подсмотреть</button></div>
+  <p class="lockmsg" id="lockmsg">Закрыта, пока ты отвечаешь. Открывается после ответа и подсвечивает нужную строку.</p>
+  <div class="tbl" id="tbl"></div>
+  <ul class="rules">
+    <li style="border-color:var(--P)"><b>Личные — кто делает</b>Стоят перед глаголом: <i>He plays tennis.</i></li>
+    <li style="border-color:var(--O)"><b>Объектные — на кого направлено</b>После глагола или предлога: <i>Look at her.</i></li>
+    <li style="border-color:var(--S)"><b>Притяжательные — чей предмет</b>Перед существительным: <i>Their car.</i></li>
+  </ul>
+</aside>
+</main>
+
+<script>
+{
+const R=[
+ {p:'I',o:'me',s:'my',ru:'я / меня / мой'},
+ {p:'you',o:'you',s:'your',ru:'ты / тебя / твой'},
+ {p:'he',o:'him',s:'his',ru:'он / его / его'},
+ {p:'she',o:'her',s:'her',ru:'она / её / её'},
+ {p:'it',o:'it',s:'its',ru:'оно / его / его'},
+ {p:'we',o:'us',s:'our',ru:'мы / нас / наш'},
+ {p:'they',o:'them',s:'their',ru:'они / их / их'}];
+const T={
+ p:{n:'Личное',c:'P',q:'Кто? Что?',r:'кто делает действие, стоит перед глаголом.'},
+ o:{n:'Объектное',c:'O',q:'Кого? Кому?',r:'на кого направлено действие, стоит после глагола или предлога.'},
+ s:{n:'Притяжательное',c:'S',q:'Чей?',r:'чей предмет, стоит перед существительным.'}};
+const TRAP={its:"it's",their:'there',your:"you're"};
+// [sentence, hint, row, type]
+const SEN=[
+ ['___ plays FIFA every evening.','он',2,'p'],['Can you call ___ tonight?','мне',0,'o'],
+ ['This is ___ new phone.','мой',0,'s'],['Look at ___! She runs so fast.','на неё',3,'o'],
+ ['___ sister is a DJ.','её',3,'s'],['We watched the match with ___.','с ними',6,'o'],
+ ['___ coach is really strict.','их',6,'s'],['Tell ___ the answer, please.','нам',5,'o'],
+ ['The dog wants ___ ball.','его (собаки)',4,'s'],['___ is raining again.','(безличное)',4,'p'],
+ ["I don't remember ___ name.",'его (парня)',2,'s'],['Can I borrow ___ charger?','твой',1,'s'],
+ ['___ are going to the gym after school.','мы',5,'p'],['Give ___ the keys.','ему',2,'o'],
+ ['___ live in Madrid.','они',6,'p'],['Our team lost, but ___ played well.','мы',5,'p'],
+ ['She sent ___ a message.','мне',0,'o'],['They forgot ___ tickets.','свои (их)',6,'s'],
+ ['This game is great. I play ___ every day.','её (игру)',4,'o'],['___ and I are best friends.','она',3,'p'],
+ ["Wait for ___! I'm coming.",'меня',0,'o'],["Do you know ___? He's our new teacher.",'его',2,'o'],
+ ['My parents? I love ___.','их',6,'o'],['The company changed ___ logo.','его (компании)',4,'s'],
+ ['Is ___ ready for the test?','ты',1,'p'],["___ brother is taller than me.",'его',2,'s'],
+ ['Come with ___ to the concert!','с нами',5,'o'],['___ room is always a mess.','наша',5,'s']];
+const MODES=[
+ {id:'gap',n:'Вставь слово'},{id:'type',n:'Определи вид'},{id:'form',n:'Преврати'},{id:'blitz',n:'Блиц 60 сек'}];
+const LEN=10,BLITZ=60;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=w=>w==='I'?w:w[0].toUpperCase()+w.slice(1);
+let best={};try{best=JSON.parse(localStorage.getItem('pd-best')||'{}')}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('pd-best',JSON.stringify(best))}catch(e){}};
+
+function options(row,type){
+  const ans=R[row][type],set=[ans];
+  const add=w=>{if(w&&!set.some(x=>x.toLowerCase()===w.toLowerCase())&&set.length<4)set.push(w)};
+  ['p','o','s'].forEach(k=>add(R[row][k]));
+  if(Math.random()<.7)add(TRAP[ans]);
+  shuf(R.filter((_,i)=>i!==row)).forEach(r=>add(r[type]));
+  return shuf(set);
+}
+function mkGap(sn){
+  const [s,ru,row,type]=sn,start=s.startsWith('___'),ans=R[row][type];
+  return {kind:'gap',src:sn,row,type,ans:start?cap(ans):ans,
+    opts:options(row,type).map(w=>start?cap(w):w),
+    html:`<p class="task">Выбери подходящее местоимение</p><p class="q">${esc(s).replace('___','<span class="gap">?</span>')} <span class="ru">(${esc(ru)})</span></p>`};
+}
+function mkType(sn){
+  const [s,,row,type]=sn,w=s.startsWith('___')?cap(R[row][type]):R[row][type];
+  return {kind:'type',src:sn,row,type,ans:type,opts:shuf(['p','o','s']),
+    html:`<p class="task">Какого вида выделенное местоимение?</p><p class="q">${esc(s).replace('___','<mark>'+esc(w)+'</mark>')}</p>`};
+}
+function mkForm(){
+  const row=Math.floor(Math.random()*R.length),type=rnd(['p','o','s']);
+  const from=rnd(['p','o','s'].filter(k=>k!==type&&R[row][k]!==R[row][type]));
+  return {kind:'form',src:[row,type],row,type,ans:R[row][type],opts:options(row,type),from,
+    html:`<p class="task">Преврати местоимение в нужный вид</p><div class="from"><span class="w">${esc(R[row][from])}</span><span class="chip ${T[from].c}">${T[from].n}</span><span class="arr">→</span><span class="chip ${T[type].c}">${T[type].n}</span></div>`};
+}
+const rebuild=q=>q.kind==='gap'?mkGap(q.src):q.kind==='type'?mkType(q.src):(()=>{const x=mkForm();return x})();
+function deck(mode){
+  if(mode==='form')return Array.from({length:LEN},mkForm);
+  const pick=shuf(SEN).slice(0,LEN);
+  return pick.map(mode==='gap'?mkGap:mkType);
+}
+function blitzQ(){const k=rnd(['gap','type','form']);return k==='form'?mkForm():k==='gap'?mkGap(rnd(SEN)):mkType(rnd(SEN))}
+
+let st={};
+function start(mode,list){
+  clearInterval(st.tick);
+  st={mode,i:0,score:0,streak:0,top:0,res:[],peeked:false,done:false,
+      qs:list||(mode==='blitz'?[blitzQ()]:deck(mode)),left:BLITZ};
+  if(mode==='blitz')st.tick=setInterval(()=>{st.left--;const t=$('#tleft');if(t)t.textContent=st.left;const b=$('#tbar');if(b)b.style.width=(st.left/BLITZ*100)+'%';if(st.left<=0)finish()},1000);
+  renderModes();show();
+}
+function renderModes(){
+  $('#modes').innerHTML=MODES.map(m=>`<button type="button" data-m="${m.id}" aria-pressed="${st.mode===m.id}">${m.n}${best[m.id]!=null?`<small>рекорд ${best[m.id]}</small>`:''}</button>`).join('');
+}
+function head(){
+  if(st.mode==='blitz')return `<div class="bar"><span>Время<b id="tleft">${st.left}</b></span><div class="timer"><i id="tbar" style="width:${st.left/BLITZ*100}%"></i></div><span>Очки<b>${st.score}</b></span><span>Серия<b>${st.streak}</b></span></div>`;
+  const p=st.qs.map((_,i)=>`<i class="${i<st.res.length?(st.res[i].ok?'ok':'bad'):i===st.i?'cur':''}"></i>`).join('');
+  return `<div class="bar"><span>Вопрос<b>${Math.min(st.i+1,st.qs.length)}/${st.qs.length}</b></span><div class="prog">${p}</div><span>Серия<b>${st.streak}</b></span></div>`;
+}
+function show(){
+  const q=st.qs[st.i];st.answered=false;st.peeked=false;
+  const t=q.kind==='type';
+  $('#game').innerHTML=head()+q.html+
+   `<div class="opts${t?' three':''}">${q.opts.map((o,i)=>`<button type="button" class="opt${t?' t '+T[o].c:''}" data-i="${i}"><kbd>${i+1}</kbd>${t?`${T[o].n}<small style="font-weight:500;color:var(--mut);font-size:14px">${T[o].q}</small>`:esc(o)}</button>`).join('')}</div>
+   <div class="fb" id="fb"><p class="stamp">Можно нажимать цифры 1–${q.opts.length} на клавиатуре.</p></div>`;
+  table(null);
+}
+function answer(i){
+  const q=st.qs[st.i];if(st.answered||st.done)return;st.answered=true;
+  const pick=q.opts[i],ok=pick===q.ans;
+  const full=ok&&!st.peeked;
+  st.res.push({q,pick,ok,peek:st.peeked});
+  if(full){st.score++;st.streak++;st.top=Math.max(st.top,st.streak)}else st.streak=0;
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
+  const word=R[q.row][q.type],tt=T[q.type];
+  const why=`<b>${esc(cap(word))}</b> — ${tt.n.toLowerCase()} (${tt.q}): ${tt.r}`;
+  const verdict=ok?(st.peeked?'<span class="v ok">Верно, но с подсказкой.</span>':`<span class="v ok">${rnd(['Точно.','Есть!','Верно.','Чисто.'])}</span>`):'<span class="v bad">Мимо.</span>';
+  const last=st.mode!=='blitz'&&st.i===st.qs.length-1;
+  $('#fb').innerHTML=`<p>${verdict} ${why}</p>`+(st.mode==='blitz'?'':`<button class="btn" id="next" type="button">${last?'Итоги':'Дальше'} ↵</button>`);
+  table(q);
+  if(st.mode==='blitz'){const cur=st;setTimeout(()=>{if(cur!==st||st.done)return;st.qs.push(blitzQ());st.i++;show()},ok?650:1600)}
+  else $('#next').focus({preventScroll:true});
+  const b=st.mode==='blitz'?null:head();if(b)$('#game .bar').outerHTML=b;
+}
+function next(){if(!st.answered)return;if(st.i>=st.qs.length-1)return finish();st.i++;show()}
+function finish(){
+  if(st.done)return;st.done=true;clearInterval(st.tick);
+  const n=st.res.length,sc=st.score;
+  const isBest=best[st.mode]==null||sc>best[st.mode];if(isBest&&n){best[st.mode]=sc;saveBest()}
+  const bad=st.res.filter(r=>!r.ok||r.peek);
+  const pct=n?Math.round(sc/n*100):0;
+  const name=MODES.find(m=>m.id===st.mode).n;
+  const d=new Date();
+  $('#game').innerHTML=`<div class="end"><p class="task">${esc(name)}: итоги</p>
+   <div class="big">${sc}<small> / ${n}</small></div>
+   <p>${pct}% без подсказок · лучшая серия ${st.top}${isBest&&n?' · новый рекорд':''}</p></div>
+   ${bad.length?`<h2 style="font-size:22px">Разбор ошибок</h2><ul class="mist">${bad.map(r=>{const q=r.q,w=q.kind==='type'?T[q.ans].n:q.ans,p=q.kind==='type'?T[r.pick].n:r.pick;const ctx=q.kind==='form'?`${R[q.row][q.from]} → ${T[q.type].n.toLowerCase()}`:q.src[0];return `<li>${esc(ctx)}<br>${r.ok?'с подсказкой':`<s>${esc(p)}</s>`} → <b>${esc(w)}</b></li>`}).join('')}</ul>`:'<p><b>Ни одной ошибки.</b> Попробуй блиц на время.</p>'}
+   <div class="row"><button class="btn" id="again" type="button">Ещё раунд</button>${bad.length&&st.mode!=='blitz'?'<button class="btn ghost" id="redo" type="button">Только ошибки</button>':''}</div>
+   <p class="stamp">${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}. Сделай скриншот этого экрана и отправь преподавателю.</p>`;
+  table(null,true);renderModes();
+}
+function table(q,open){
+  const lock=!q&&!open&&!st.peeked;
+  $('#tbl').classList.toggle('locked',lock);
+  $('#lockmsg').style.visibility=lock?'visible':'hidden';
+  $('#peek').style.visibility=lock&&!st.done?'visible':'hidden';
+  $('#tbl').innerHTML=`<div class="tr th"><div>Личные<small>Кто? Что?</small></div><div>Объектные<small>Кого? Кому?</small></div><div>Притяжат.<small>Чей?</small></div><div>Перевод</div></div>`+
+   R.map((r,i)=>`<div class="tr${q&&q.row===i?' hl':''}">${['p','o','s'].map(k=>`<div class="${q&&q.row===i&&q.type===k?'on '+T[k].c:''}">${esc(r[k])}</div>`).join('')}<div>${esc(r.ru)}</div></div>`).join('');
+}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.m)});
+$('#game').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o)return answer(+o.dataset.i);
+  if(e.target.closest('#next'))return next();
+  if(e.target.closest('#again'))return start(st.mode);
+  if(e.target.closest('#redo')){const l=st.res.filter(r=>!r.ok||r.peek).map(r=>rebuild(r.q));return start(st.mode,shuf(l))}
+});
+$('#peek').addEventListener('click',()=>{if(st.answered||st.done)return;st.peeked=true;table(null)});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=4&&!st.answered&&!st.done){const q=st.qs[st.i];if(n<=q.opts.length){e.preventDefault();answer(n-1)}}
+  else if(e.key==='Enter'&&st.answered&&!st.done&&st.mode!=='blitz'&&document.activeElement?.id!=='next'){e.preventDefault();next()}
+});
+start('gap');
+}
+</script>
+</body>
+</html>
