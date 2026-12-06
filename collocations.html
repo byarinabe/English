@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collocations тренажёр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: learning for an adult, calm and clear
+   IDEA a British primary-route road sign: the material is car parks, railway stations, motorways
+   PICTURE the route line of seven exercise "stations" that fill in yellow as they are passed, then the working flashcard
+   COLOUR route-sign green band, white ground, sign-yellow accent; green/red only for right and wrong
+   TYPE Overpass 800 (highway lettering) + Golos Text
+   LAYOUT green band with title and route across the full width; exercises stacked below, two columns where pairs need them; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1411);--ink:light-dark(#111614,#eef3f0);--sign:light-dark(#00643c,#00492c);--yel:#ffc400;--ok:light-dark(#00773a,#4fd68a);--okbg:light-dark(#e2f3e8,#123022);--bad:light-dark(#c4291c,#ff7a6e);--badbg:light-dark(#fbe7e4,#3a1714);--line:light-dark(#cfd8d3,#2c3a33);--soft:light-dark(#f2f6f3,#151f1a);--mut:light-dark(#4b5952,#a9b9b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Overpass,"Golos Text",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+.bad{background:var(--badbg)!important;border-color:var(--bad)!important;color:var(--bad)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--sign);color:#fff}
+.hd h1{font-size:clamp(32px,5vw,50px)}
+.hd p{margin:10px 0 0;max-width:62ch;color:#e6f2ec}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.total{font-family:Overpass,sans-serif;font-weight:800;color:var(--yel);font-size:clamp(28px,4vw,40px);line-height:1;white-space:nowrap}
+.total small{display:block;font:500 14px "Golos Text",sans-serif;color:#e6f2ec;margin-top:6px}
+.route{margin-top:28px;overflow-x:auto;padding-bottom:4px}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));position:relative;min-width:600px}
+.route ol::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:15px;height:6px;background:#fff;border-radius:3px}
+.route a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;text-align:center;position:relative;padding:0 4px}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--sign);border:6px solid #fff;transition:background .4s,transform .4s}
+.route li.done .dot{background:var(--yel);transform:scale(1.12)}
+.route li.half .dot{background:linear-gradient(90deg,var(--yel) 50%,var(--sign) 50%)}
+.route b{font-family:Overpass,sans-serif;font-size:15px;line-height:1.15}
+.route span{font-size:13px;color:var(--yel);font-weight:600;white-space:nowrap;min-height:1.3em}
+.route a:focus-visible{outline:3px solid var(--yel);outline-offset:4px;border-radius:6px}
+</style>
+<header class="band hd">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Словосочетания из урока 27.11</h1>
+        <p>21 устойчивое выражение: сначала карточки, потом пары, правописание, выбор, пропуски, перевод и итоговая история. Каждый правильный ответ с первой попытки даёт очко.</p>
+      </div>
+      <div class="total" id="total">0 / 0<small>очков за маршрут</small></div>
+    </div>
+    <nav class="route" aria-label="Упражнения"><ol id="route"></ol></nav>
+  </div>
+</header>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sh h2{font-size:clamp(26px,3.4vw,34px)}
+.rn{display:inline-block;font-family:Overpass,sans-serif;font-weight:800;font-size:18px;background:var(--sign);color:var(--yel);border-radius:6px;padding:5px 10px 3px;line-height:1.2}
+.lead{margin:0 0 22px;color:var(--mut);max-width:68ch}
+.sc{margin-left:auto;font-weight:600;color:var(--mut);white-space:nowrap}
+.fc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{border:2px solid var(--ink);border-radius:14px;padding:clamp(20px,3vw,36px);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:var(--soft)}
+.card .q{font-family:Overpass,sans-serif;font-weight:800;font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.01em}
+.card .a{font-family:Overpass,sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,36px);color:var(--ok);line-height:1.1;min-height:1.1em}
+.card .k{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:42px;border:0;background:transparent;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.side{display:flex;flex-direction:column;gap:14px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sign);width:0;transition:width .3s}
+.ref{border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+.ref summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.ref table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}
+.ref td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.ref td:first-child{font-weight:600}
+.say{border:0;background:transparent;cursor:pointer;width:44px;height:44px;display:inline-grid;place-items:center;border-radius:8px;color:inherit}
+.say:hover{background:var(--soft)}
+.say[hidden]{display:none}
+.say svg{width:22px;height:22px}
+@media(max-width:760px){.fc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="s1">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A1</span><h2>Карточки</h2><span class="sc" id="sc1"></span></div>
+    <p class="lead">Прочитай фразу, произнеси перевод вслух, открой ответ. «Знаю» убирает карточку, «Ещё раз» отправляет её в конец стопки.</p>
+    <div class="fc">
+      <div class="card" aria-live="polite">
+        <div>
+          <div class="k" id="fk"></div>
+          <div class="q" id="fq"></div>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <div class="a" id="fa"></div>
+          <button class="say" id="fsay" type="button" aria-label="Произнести по-английски"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+        </div>
+        <div class="row" id="fbtns"></div>
+      </div>
+      <div class="side">
+        <div class="row">
+          <div class="seg" role="group" aria-label="Направление">
+            <button type="button" id="dirRu" aria-pressed="true">RU → EN</button>
+            <button type="button" id="dirEn" aria-pressed="false">EN → RU</button>
+          </div>
+          <button class="btn" type="button" id="fre">Перемешать заново</button>
+        </div>
+        <div><div class="meter"><i id="fm"></i></div><p style="margin:6px 0 0;font-size:14px;color:var(--mut)" id="fleft"></p></div>
+        <details class="ref">
+          <summary>Все 21 выражение</summary>
+          <table id="reft"></table>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.mb h3{margin:0 0 4px;font-size:18px}
+.mb p{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cols div{display:flex;flex-direction:column;gap:8px}
+.cols .btn{text-align:left;width:100%}
+.cols .btn.sel{background:var(--yel);border-color:var(--yel);color:#111}
+.cols .btn:disabled{cursor:default}
+.got{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.got span{background:var(--okbg);color:var(--ok);border-radius:6px;padding:3px 10px;font-weight:600;font-size:15px}
+@keyframes sh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.shake{animation:sh .35s}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="s2">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A2</span><h2>Собери пары</h2><span class="sc" id="sc2"></span></div>
+    <p class="lead">Нажми слово слева, затем подходящее справа. Глагол go встречается дважды, он подходит к двум разным концовкам.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.it{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.it .t{font-size:17px}
+.it .h{font-size:14px;color:var(--mut)}
+.it .fb{font-size:14px;min-height:0}
+.it .fb:empty{display:none}
+.it.okd{border-color:var(--ok)}
+.it.badd{border-color:var(--bad)}
+.gap{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--ink);text-align:center;font-weight:600}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="s3">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A3</span><h2>Слитно или раздельно?</h2><span class="sc" id="sc3"></span></div>
+    <p class="lead">Слитно пишем, когда два слова срослись в новое понятие (sunglasses). В большинстве случаев пишем раздельно (bus stop). Здесь есть и два слова из примечания к уроку: motorway и bus station.</p>
+    <div class="list" id="l3"></div>
+  </div>
+</section>
+
+<section class="band sec" id="s4">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A4</span><h2>Выбери по смыслу</h2><span class="sc" id="sc4"></span></div>
+    <p class="lead">Ситуации из обычного дня: дорога на работу, офис, отпуск. Выбери слово, которое стоит в паре.</p>
+    <div class="list" id="l4"></div>
+  </div>
+</section>
+
+<style>
+.tin{width:9em;max-width:100%;min-height:40px;padding:4px 8px;border:0;border-bottom:2px solid var(--ink);background:var(--soft);border-radius:4px 4px 0 0;font-weight:600}
+.tin.wide{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px}
+.tin:disabled{opacity:1}
+.mini{min-height:44px;padding:6px 12px;font-size:15px}
+</style>
+<section class="band sec" id="s5">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A5</span><h2>Впиши пропущенное слово</h2><span class="sc" id="sc5"></span></div>
+    <p class="lead">Одно слово в каждом пропуске. Enter проверяет. «Подсказка» открывает первую букву, после двух ошибок покажется ответ.</p>
+    <div class="list" id="l5"></div>
+  </div>
+</section>
+
+<section class="band sec" id="s6">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A6</span><h2>Переведи на английский</h2><span class="sc" id="sc6"></span></div>
+    <p class="lead">Напиши всё выражение целиком. Если ошибка только в пробеле или артикле, тренажёр подскажет, что исправить.</p>
+    <div class="list" id="l6"></div>
+  </div>
+</section>
+
+<style>
+.story{font-size:clamp(17px,1.6vw,19px);line-height:2.1;max-width:72ch;border-left:6px solid var(--sign);padding-left:clamp(14px,2vw,24px)}
+.story select{min-height:38px;padding:2px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--soft);font-weight:600;max-width:100%}
+.story select.ok,.story select.bad{font-weight:700}
+.fin{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.res{font-weight:600}
+.foot{color:var(--mut);font-size:14px}
+</style>
+<section class="band sec" id="s7">
+  <div class="wrap">
+    <div class="sh"><span class="rn">A7</span><h2>Один день Марка</h2><span class="sc" id="sc7"></span></div>
+    <p class="lead">Короткая история, в которой встречаются почти все выражения урока. Выбери вариант в каждом пропуске и нажми «Проверить».</p>
+    <div class="story" id="story"></div>
+    <div class="fin">
+      <button class="btn main" type="button" id="chk7">Проверить историю</button>
+      <span class="res" id="res7" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap fin" style="margin:0">
+    <button class="btn" type="button" id="resetAll">Пройти всё заново</button>
+    <span class="foot">Домашнее задание урока: выучить словосочетания. Пройди маршрут до конца, а через пару дней повтори карточки в обратную сторону.</span>
+  </div>
+</footer>
+
+<script>
+{
+const NN=[['motor','bike','motorbike','мотоцикл',1],['bus','stop','bus stop','автобусная остановка',0],['business','woman','businesswoman','деловая женщина',1],['sun','glasses','sunglasses','солнцезащитные очки',1],['coffee','shop','coffee shop','кофейня',0],['living','room','living room','гостиная',0],['hand','bag','handbag','сумочка',1],['railway','station','railway station','железнодорожный вокзал',0],['car','park','car park','парковка',0],['traffic','lights','traffic lights','светофор',0]];
+const VN=[['go','on holiday','ехать в отпуск'],['go','by train','ехать на поезде'],['speak','a foreign language','говорить на иностранном языке'],['ride','a motorbike','ездить на мотоцикле'],['play','the violin','играть на скрипке'],['earn','a lot of money','зарабатывать много денег'],['live','on the third floor','жить на третьем этаже'],['send','a lot of text messages','отправлять много сообщений'],['wear','a shirt and tie','носить рубашку и галстук'],['look after','your health','заботиться о своём здоровье'],['watch','films online','смотреть фильмы онлайн']];
+const PH=NN.map(r=>({en:r[2],ru:r[3],k:'сущ. + сущ., '+(r[4]?'слитно':'раздельно')})).concat(VN.map(r=>({en:r[0]+' '+r[1],ru:r[2],k:'глагол + сущ.'})));
+const SP=NN.concat([['motor','way','motorway','автомагистраль',1],['bus','station','bus station','автовокзал',0]]);
+const CH=[['I can\'t find my car anywhere in this car ___.',['park','stop','station'],'парковка'],['Stop! The traffic ___ are red.',['lights','lamps','signs'],'светофор'],['It\'s very sunny today. Where are my ___?',['sunglasses','handbag','motorbike'],'солнцезащитные очки'],['Let\'s meet in the coffee ___ next to the office.',['shop','room','station'],'кофейня'],['We usually watch TV in the living ___.',['room','shop','park'],'гостиная'],['I ___ a shirt and tie to work.',['wear','put','dress'],'ношу'],['He ___ a lot of money in IT.',['earns','wins','works'],'зарабатывает'],['Every summer we ___ on holiday to the sea.',['go','make','do'],'ездим в отпуск'],['I don\'t take the car to work. I go ___ train.',['by','on','with'],'на поезде'],['Do you ___ a foreign language?',['speak','talk','say'],'говоришь'],['On Sundays I ___ my motorbike out of town.',['ride','drive','go'],'езжу на мотоцикле'],['Doctors say you should look ___ your health.',['after','at','for'],'заботиться о'],['My daughter plays ___ violin.',['the','a','(ничего)'],'играет на скрипке'],['I ___ films online in the evening.',['watch','see','look'],'смотрю'],['Teenagers send a lot of text ___.',['messages','letters','notes'],'сообщений'],['We live ___ the third floor.',['on','in','at'],'на третьем этаже']];
+const GP=[['The bus ',' is right outside my house.',['stop'],'остановка'],['The train leaves from the railway ',' at 7:40.',['station'],'вокзал'],['Turn right at the traffic ','.',['lights'],'светофор'],['I left my phone in the living ','.',['room'],'гостиная'],['There\'s no space in the car ','.',['park'],'парковка'],['My wife bought a new hand',' yesterday.',['bag'],'сумочка'],['I ',' films online every evening.',['watch'],'смотрю'],['You need to look ',' your health.',['after'],'заботиться о'],['Do you ',' a lot of text messages?',['send'],'отправляешь'],['We ',' on the third floor.',['live'],'живём'],['At work I wear a shirt and ','.',['tie'],'галстук'],['Next month we go ',' holiday.',['on'],'в отпуск'],['I ',' by train every day.',['go'],'езжу']];
+const TR=[['автобусная остановка',['bus stop']],['солнцезащитные очки',['sunglasses']],['парковка',['car park']],['светофор',['traffic lights']],['кофейня',['coffee shop']],['ездить на мотоцикле',['ride a motorbike']],['говорить на иностранном языке',['speak a foreign language']],['заботиться о своём здоровье',['look after your health','look after my health','look after one\'s health','look after his health']],['зарабатывать много денег',['earn a lot of money']],['ехать в отпуск',['go on holiday']],['носить рубашку и галстук',['wear a shirt and tie']],['жить на третьем этаже',['live on the third floor']]];
+const ST='Mark is 38, and he lives {on|in|at} the third floor of an old building in the city centre. Every morning he {wears|puts|dresses} a shirt and tie. He doesn\'t take the car to work: there is never any space in the car {park|stop|room}. So he goes to the office {by|on|with} train. From the railway {station|stop|shop} he walks past two sets of traffic {lights|lamps|signs} and buys a coffee in a small coffee {shop|room|park}. His boss is a {businesswoman|womanbusiness|businesswomen}. Mark works hard and {earns|wins|works} a lot of money. In the evening he {watches|sees|looks} films online and learns to {speak|talk|say} a foreign language. His wife {sends|makes|does} him a lot of text messages, and his daughter {plays|does|makes} the violin. At weekends Mark {rides|drives|goes} his motorbike. He {looks after|looks for|looks at} his health, and every August the whole family {goes on|goes to|makes} holiday.';
+const NAMES=['Карточки','Пары','Слитно?','Выбор','Пропуски','Перевод','История'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const S={};
+const MAX=[PH.length,NN.length+VN.length,SP.length,CH.length,GP.length,TR.length,(ST.match(/\{/g)||[]).length];
+
+function upd(){
+  let tot=0,max=0;
+  $('route').innerHTML=NAMES.map((n,i)=>{const s=S[i]||{p:0,a:0};tot+=s.p;max+=MAX[i];const cls=s.a>=MAX[i]?'done':s.a>0?'half':'';return '<li class="'+cls+'"><a href="#s'+(i+1)+'"><i class="dot"></i><b>'+n+'</b><span>'+(s.a?s.p+' / '+MAX[i]:'')+'</span></a></li>'}).join('');
+  $('total').innerHTML=tot+' / '+max+'<small>очков за маршрут</small>';
+  for(let i=0;i<7;i++){const s=S[i]||{p:0,a:0};$('sc'+(i+1)).textContent=s.a?'Очки: '+s.p+' / '+MAX[i]:''}
+}
+function mark(i,p,a){S[i]={p,a};upd()}
+
+/* A1 flashcards */
+let dir='ru',q=[],cur=-1,shown=false,first={},known=0;
+function fStart(){q=shuf(PH.map((_,i)=>i));first={};known=0;mark(0,0,0);fNext()}
+function fNext(){shown=false;cur=q.length?q[0]:-1;fDraw()}
+function fDraw(){
+  const done=PH.length-q.length;
+  $('fm').style.width=(done/PH.length*100)+'%';
+  $('fleft').textContent=q.length?'Осталось карточек: '+q.length+' из '+PH.length:'Стопка пройдена';
+  if(cur<0){$('fk').textContent='Готово';$('fq').textContent='Все карточки пройдены';$('fa').textContent='С первого раза: '+known+' из '+PH.length;$('fsay').hidden=true;$('fbtns').innerHTML='<button class="btn main" type="button" data-f="again">Пройти ещё раз</button>';return}
+  const c=PH[cur];$('fsay').hidden=dir==='ru'&&!shown;
+  $('fk').textContent=c.k;
+  $('fq').textContent=dir==='ru'?c.ru:c.en;
+  $('fa').textContent=shown?(dir==='ru'?c.en:c.ru):'';
+  $('fbtns').innerHTML=shown?'<button class="btn main" type="button" data-f="know">Знаю</button><button class="btn" type="button" data-f="rep">Ещё раз</button>':'<button class="btn main" type="button" data-f="show">Показать ответ</button>';
+}
+$('fbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+  if(f==='show'){shown=true;fDraw();if(dir==='ru')say(PH[cur].en)}
+  else if(f==='know'){q.shift();if(!first[cur]){known++}first[cur]=1;mark(0,known,PH.length-q.length);fNext()}
+  else if(f==='rep'){first[cur]=1;q.push(q.shift());fNext()}
+  else if(f==='again')fStart()});
+$('fsay').addEventListener('click',()=>{if(cur>=0)say(PH[cur].en)});
+const setDir=d=>{dir=d;$('dirRu').setAttribute('aria-pressed',d==='ru');$('dirEn').setAttribute('aria-pressed',d==='en');shown=false;fDraw()};
+$('dirRu').addEventListener('click',()=>setDir('ru'));$('dirEn').addEventListener('click',()=>setDir('en'));
+$('fre').addEventListener('click',fStart);
+$('reft').innerHTML=PH.map((p,i)=>'<tr><td>'+esc(p.en)+'</td><td>'+esc(p.ru)+'</td><td style="width:44px"><button class="say" type="button" data-say="'+i+'" aria-label="Произнести '+esc(p.en)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button></td></tr>').join('');
+$('reft').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(PH[b.dataset.say].en)});
+
+/* A2 matching */
+const G=[{t:'Существительное + существительное',h:'Первое слово отвечает на «какой?», второе на «что?»',p:NN.map(r=>[r[0],r[1],r[2]])},{t:'Глагол + существительное',h:'Устойчивые выражения: глагол и то, что к нему «приклеено»',p:VN.map(r=>[r[0],r[1],r[0]+' '+r[1]])}];
+let M;
+function mStart(){M=G.map(g=>({L:shuf(g.p.map((x,i)=>i)),R:shuf(g.p.map((x,i)=>i)),dl:{},dr:{},wrong:{},sl:null,sr:null,got:[]}));mDraw();mScore()}
+function mDraw(){
+  $('mgrid').innerHTML=G.map((g,gi)=>{const m=M[gi];
+    return '<div class="mb"><h3>'+g.t+'</h3><p>'+g.h+'</p><div class="cols"><div>'+m.L.map(i=>'<button type="button" class="btn'+(m.dl[i]?' ok':'')+(m.sl===i?' sel':'')+'" data-g="'+gi+'" data-s="L" data-i="'+i+'"'+(m.dl[i]?' disabled':'')+'>'+esc(g.p[i][0])+'</button>').join('')+'</div><div>'+m.R.map(i=>'<button type="button" class="btn'+(m.dr[i]?' ok':'')+(m.sr===i?' sel':'')+'" data-g="'+gi+'" data-s="R" data-i="'+i+'"'+(m.dr[i]?' disabled':'')+'>'+esc(g.p[i][1])+'</button>').join('')+'</div></div><div class="got">'+m.got.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div>'}).join('');
+}
+function mScore(){let p=0,a=0;M.forEach(m=>{for(const k in m.dl){a++;if(!m.wrong[k])p++}});mark(1,p,a)}
+$('mgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||b.disabled)return;
+  const gi=+b.dataset.g,i=+b.dataset.i,m=M[gi],g=G[gi];
+  if(b.dataset.s==='L')m.sl=m.sl===i?null:i;else m.sr=m.sr===i?null:i;
+  if(m.sl!==null&&m.sr!==null){
+    const L=m.sl,R=m.sr;
+    if(g.p[L][0]===g.p[R][0]&&!m.dl[L]){
+      m.dl[L]=1;m.dr[R]=1;m.got.push(g.p[R][2]);
+      say(g.p[R][2]);
+      m.sl=m.sr=null;mDraw();mScore();
+    }else{
+      m.wrong[L]=1;m.sl=m.sr=null;mDraw();
+      document.querySelectorAll('#mgrid [data-g="'+gi+'"][data-s="L"][data-i="'+L+'"],#mgrid [data-g="'+gi+'"][data-s="R"][data-i="'+R+'"]').forEach(x=>{x.classList.add('bad','shake');setTimeout(()=>x.classList.remove('bad','shake'),500)});
+    }
+  }else mDraw();
+});
+
+/* generic choice lists (A3, A4) */
+function choiceList(el,idx,items){
+  const st={ans:{},p:0};
+  el.innerHTML=items.map((it,n)=>'<div class="it" data-n="'+n+'"><div class="t">'+it.t+'</div>'+(it.h?'<div class="h">'+esc(it.h)+'</div>':'')+'<div class="row">'+it.o.map((o,k)=>'<button type="button" class="btn" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="fb"></div></div>').join('');
+  el.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const box=b.closest('.it'),n=+box.dataset.n;if(st.ans[n]!==undefined)return;
+    const it=items[n],k=+b.dataset.k,ok=it.o[k]===it.c;st.ans[n]=k;if(ok)st.p++;
+    box.classList.add(ok?'okd':'badd');
+    box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(it.o[+x.dataset.k]===it.c)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+    box.querySelector('.fb').innerHTML=(ok?'<span style="color:var(--ok);font-weight:600">Верно.</span> ':'<span style="color:var(--bad);font-weight:600">Правильно: '+esc(it.c)+'.</span> ')+esc(it.f||'');
+    if(it.say)say(it.say);
+    mark(idx,st.p,Object.keys(st.ans).length)};
+  mark(idx,0,0);
+}
+function sp3(){choiceList($('l3'),2,shuf(SP).map(r=>({t:'<b>'+esc(r[0])+'</b> + <b>'+esc(r[1])+'</b>',h:r[3],o:shuf([r[0]+r[1],r[0]+' '+r[1]]),c:r[2],f:r[4]?'Новое цельное понятие, пишем слитно.':'Обычное сочетание, пишем раздельно.',say:r[2]})))}
+function ch4(){choiceList($('l4'),3,shuf(CH).map(r=>({t:esc(r[0]).replace('___','<span class="gap">___</span>'),h:r[2],o:shuf(r[1]),c:r[1][0],say:r[0].replace('___',r[1][0]==='(ничего)'?'':r[1][0])})))}
+
+/* typing lists (A5, A6) */
+function typeList(el,idx,items,wide){
+  const st={p:0,a:0,done:{},err:{}};
+  el.innerHTML=items.map((it,n)=>'<div class="it" data-n="'+n+'"><div class="t">'+(wide?'<b>'+esc(it.ru)+'</b>':esc(it.b)+'<input class="tin" id="t'+idx+'_'+n+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Пропуск: '+esc(it.h)+'">'+esc(it.a))+'</div>'+(wide?'<input class="tin wide" id="t'+idx+'_'+n+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши по-английски" aria-label="Перевод: '+esc(it.ru)+'">':'<div class="h">'+esc(it.h)+'</div>')+'<div class="row"><button type="button" class="btn mini main" data-a="chk">Проверить</button><button type="button" class="btn mini" data-a="hint">Подсказка</button></div><div class="fb"></div></div>').join('');
+  const check=box=>{const n=+box.dataset.n;if(st.done[n])return;const it=items[n],inp=box.querySelector('input'),v=norm(inp.value).replace(wide?/^to /:/^$/,'');if(!v)return;
+    const fb=box.querySelector('.fb'),okk=it.ans.some(x=>norm(x)===v);
+    if(okk){st.done[n]=1;if(!st.err[n])st.p++;st.a++;inp.disabled=true;inp.classList.add('ok');box.classList.add('okd');box.classList.remove('badd');fb.innerHTML='<span style="color:var(--ok);font-weight:600">Верно.</span>';box.querySelectorAll('button').forEach(b=>b.disabled=true);say(wide?it.ans[0]:it.b+it.ans[0]+it.a);mark(idx,st.p,st.a);return}
+    st.err[n]=(st.err[n]||0)+1;inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),700);box.classList.add('badd');
+    const a0=norm(it.ans[0]),dearticle=s=>s.replace(/\b(a|an|the)\b/g,'').replace(/\s+/g,' ').trim();
+    let msg='Пока не то.';
+    if(v.replace(/ /g,'')===a0.replace(/ /g,''))msg='Почти! Проверь, слитно или раздельно пишется это выражение.';
+    else if(wide&&dearticle(v)===dearticle(a0))msg='Почти! Проверь артикль (a / the).';
+    if(st.err[n]>=2){st.done[n]=1;st.a++;inp.disabled=true;inp.value=it.ans[0];box.querySelectorAll('button').forEach(b=>b.disabled=true);msg='Правильный ответ: <b>'+esc(it.ans[0])+'</b>. Вернись к нему в карточках.';mark(idx,st.p,st.a)}
+    fb.innerHTML='<span style="color:var(--bad)">'+msg+'</span>'};
+  el.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.it'),n=+box.dataset.n,it=items[n];
+    if(b.dataset.a==='chk')check(box);else{st.err[n]=st.err[n]||0.5;box.querySelector('.fb').innerHTML='Начинается на <b>'+esc(it.ans[0].split(' ').map(w=>w[0]).join('… ')+'…')+'</b>'+(wide?' ('+it.ans[0].split(' ').length+' сл.)':'');box.querySelector('input').focus()}};
+  el.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();check(e.target.closest('.it'))}};
+  mark(idx,0,0);
+}
+function gp5(){typeList($('l5'),4,shuf(GP).map(r=>({b:r[0],a:r[1],ans:r[2],h:r[3]})),false)}
+function tr6(){typeList($('l6'),5,shuf(TR).map(r=>({ru:r[0],ans:r[1]})),true)}
+
+/* A7 story */
+function st7(){
+  let n=0;
+  $('story').innerHTML=ST.replace(/\{([^}]+)\}|([^{]+)/g,(m,g,t)=>{if(t)return esc(t);const o=g.split('|');const id='g'+(n++);return '<select id="'+id+'" data-c="'+esc(o[0])+'" aria-label="Пропуск '+n+'"><option value="">…</option>'+shuf(o).map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>'});
+  $('res7').textContent='';$('chk7').disabled=false;mark(6,0,0);
+}
+$('story').addEventListener('change',e=>{e.target.classList.remove('ok','bad')});
+$('chk7').addEventListener('click',()=>{
+  const sel=[...document.querySelectorAll('#story select')];
+  const empty=sel.filter(s=>!s.value).length;
+  if(empty){$('res7').textContent='Заполни ещё '+empty+' '+(empty===1?'пропуск':empty<5?'пропуска':'пропусков')+'.';return}
+  let p=0;sel.forEach(s=>{const ok=s.value===s.dataset.c;s.classList.toggle('ok',ok);s.classList.toggle('bad',!ok);if(ok)p++});
+  mark(6,p,sel.length);
+  $('res7').textContent=p===sel.length?'Все '+p+' верно. Маршрут пройден!':'Верно '+p+' из '+sel.length+'. Красные пропуски можно исправить и проверить снова.';
+  if(p===sel.length)say('Well done!');
+});
+
+function all(){fStart();mStart();sp3();ch4();gp5();tr6();st7();upd()}
+$('resetAll').addEventListener('click',()=>{all();location.hash='#s1'});
+setDir('ru');all();
+}
+</script>
+</body>
+</html>
