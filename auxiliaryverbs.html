@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глаголы-помощники</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбно и понятно, как объяснение старшей подруги
+   IDEA: помощники — маленькие «пузырьки», которые встают перед героем в вопросе
+   PICTURE: облако пузырьков do / does / did / is / was / will / have
+   COLOUR and TYPE: сирень + розовый + мятный для верных ответов; Comfortaa + Nunito
+   LAYOUT: шапка, вкладки «Правило / Задание 1–3», одна колонка карточек */
+:root{color-scheme:light dark;--bg:light-dark(#f8f3ff,#1d1430);--card:light-dark(#fff,#2d2147);--ink:light-dark(#35204f,#efe6ff);--soft:light-dark(#7a6497,#bfaee0);--pink:#ff5fa2;--vio:light-dark(#8a5cf6,#b79bff);--lilac:light-dark(#ece3ff,#3c2d5e);--rose:light-dark(#ffe0ee,#542843);--ok:light-dark(#d3f4e3,#1d4a36);--bad:light-dark(#ffe0e3,#5c2229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.a{display:inline-block;background:var(--pink);color:#fff;border-radius:8px;padding:0 7px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--lilac),var(--rose));padding:26px max(5vw,16px) 70px;text-align:center}
+.top h1{margin:0;font-size:clamp(30px,6vw,46px);color:var(--vio)}
+.top p{margin:8px auto 0;color:var(--soft);font-weight:600;max-width:520px}
+.bub{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bub text{font:700 15px Comfortaa,sans-serif;fill:#fff}
+.fl{animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@media(max-width:600px){.bub{opacity:.45}}
+</style>
+<header class="top">
+  <svg class="bub" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="fl"><circle cx="70" cy="60" r="26" fill="#ff8fc0"/><text x="70" y="65" text-anchor="middle">do</text></g>
+    <g class="fl" style="animation-delay:.6s"><circle cx="150" cy="150" r="30" fill="#b48cff"/><text x="150" y="155" text-anchor="middle">does</text></g>
+    <g class="fl" style="animation-delay:1.2s"><circle cx="40" cy="160" r="22" fill="#ffb3d1"/><text x="40" y="165" text-anchor="middle">did</text></g>
+    <g class="fl" style="animation-delay:.3s"><circle cx="720" cy="55" r="26" fill="#b48cff"/><text x="720" y="60" text-anchor="middle">was</text></g>
+    <g class="fl" style="animation-delay:.9s"><circle cx="650" cy="150" r="30" fill="#ff8fc0"/><text x="650" y="155" text-anchor="middle">will</text></g>
+    <g class="fl" style="animation-delay:1.5s"><circle cx="760" cy="165" r="24" fill="#ffb3d1"/><text x="760" y="170" text-anchor="middle">are</text></g>
+    <g class="fl" style="animation-delay:.4s"><circle cx="230" cy="45" r="20" fill="#ffb3d1"/><text x="230" y="50" text-anchor="middle">is</text></g>
+    <g class="fl" style="animation-delay:1s"><circle cx="575" cy="40" r="24" fill="#b48cff"/><text x="575" y="45" text-anchor="middle">has</text></g>
+  </svg>
+  <h1>Глаголы-помощники</h1>
+  <p>Маленькие слова, без которых вопрос и отрицание «ломаются»</p>
+</header>
+
+<style>
+main{max-width:800px;margin:-46px auto 40px;padding:0 16px;position:relative}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.tab{background:var(--card);padding:8px 18px;font-weight:800;box-shadow:0 4px 14px #8a5cf633}
+.tab[aria-selected=true]{background:var(--vio);color:#fff}
+.box{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 30px #8a5cf622;border:2px dashed var(--lilac)}
+.box h2{margin:0 0 10px;font-size:26px;color:var(--vio)}
+.lead{margin:0 0 18px}
+.btn{background:var(--lilac);padding:8px 20px;font-weight:700}
+.btn.main{background:var(--vio);color:#fff}
+.score{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;color:var(--soft);font-weight:700}
+</style>
+<main>
+<nav class="tabs" role="tablist">
+  <button class="tab" data-t="rule" aria-selected="true">Правило</button>
+  <button class="tab" data-t="t1" aria-selected="false">Задание 1</button>
+  <button class="tab" data-t="t2" aria-selected="false">Задание 2</button>
+  <button class="tab" data-t="t3" aria-selected="false">Задание 3</button>
+</nav>
+
+<style>
+.formula{display:grid;gap:10px;margin:0 0 22px}
+.fx{background:var(--lilac);border-radius:18px;padding:12px 16px;font-weight:700}
+.fx b{color:var(--vio)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:22px}
+.tn{background:var(--bg);border-radius:20px;padding:14px 16px;border:2px solid var(--lilac)}
+.tn h3{margin:0 0 2px;font-size:17px}
+.tn .h{color:var(--soft);font-size:14px;margin-bottom:8px}
+.tn p{margin:3px 0;font-size:15.5px}
+.tn p span{display:inline-block;width:1.3em;font-weight:800;color:var(--vio)}
+.traps{display:grid;gap:10px}
+.trap{background:var(--rose);border-radius:18px;padding:12px 16px}
+.trap b{color:var(--pink)}
+.no{text-decoration:line-through;opacity:.7}
+</style>
+<section class="pane box" id="rule">
+  <h2>Что такое помощник?</h2>
+  <p class="lead">У каждого времени есть свой маленький глагол-помощник. Сам он почти не переводится, но именно он показывает время. В <b>вопросе</b> помощник встаёт <b>перед</b> тем, кто делает действие, а в <b>отрицании</b> к нему цепляется <b>not</b>.</p>
+  <div class="formula">
+    <div class="fx">Вопрос: (Where/What…) + <span class="a">помощник</span> + <b>кто</b> + глагол … ?</div>
+    <div class="fx">Отрицание: <b>кто</b> + <span class="a">помощник</span> + not + глагол …</div>
+  </div>
+  <div class="grid">
+    <div class="tn"><h3>Present Simple</h3><div class="h">обычно, всегда · помощник <b>do / does</b></div>
+      <p><span>+</span>She like<b>s</b> cats.</p><p><span>−</span>She <span class="a">doesn't</span> like cats.</p><p><span>?</span><span class="a">Does</span> she like cats?</p></div>
+    <div class="tn"><h3>Past Simple</h3><div class="h">было в прошлом · помощник <b>did</b></div>
+      <p><span>+</span>She play<b>ed</b> tennis.</p><p><span>−</span>She <span class="a">didn't</span> play tennis.</p><p><span>?</span><span class="a">Did</span> she play tennis?</p></div>
+    <div class="tn"><h3>Present Continuous</h3><div class="h">прямо сейчас · <b>am / is / are</b></div>
+      <p><span>+</span>She <span class="a">is</span> reading.</p><p><span>−</span>She <span class="a">isn't</span> reading.</p><p><span>?</span><span class="a">Is</span> she reading?</p></div>
+    <div class="tn"><h3>Past Continuous</h3><div class="h">шло в момент в прошлом · <b>was / were</b></div>
+      <p><span>+</span>They <span class="a">were</span> singing.</p><p><span>−</span>They <span class="a">weren't</span> singing.</p><p><span>?</span><span class="a">Were</span> they singing?</p></div>
+    <div class="tn"><h3>Future Simple</h3><div class="h">будет · помощник <b>will</b></div>
+      <p><span>+</span>He <span class="a">will</span> come.</p><p><span>−</span>He <span class="a">won't</span> come.</p><p><span>?</span><span class="a">Will</span> he come?</p></div>
+    <div class="tn"><h3>Present Perfect</h3><div class="h">уже сделано · <b>have / has</b></div>
+      <p><span>+</span>I <span class="a">have</span> finished.</p><p><span>−</span>I <span class="a">haven't</span> finished.</p><p><span>?</span><span class="a">Have</span> you finished?</p></div>
+  </div>
+  <h2>Три ловушки</h2>
+  <div class="traps">
+    <div class="trap"><b>1. Помощник «прячется».</b> В утверждении Present и Past Simple его не видно: он спрятан в окончании <b>-s</b> или <b>-ed</b>. Но в вопросе и отрицании он обязательно выходит: <span class="no">Where you live?</span> → Where <span class="a">do</span> you live?</div>
+    <div class="trap"><b>2. Помощник забирает окончание.</b> После do / does / did глагол всегда в начальной форме: <span class="no">Does she likes?</span> → Does she <b>like</b>? · <span class="no">Did you went?</span> → Did you <b>go</b>?</div>
+    <div class="trap"><b>3. To be сам себе помощник.</b> С am / is / are / was / were слово do не нужно: <span class="no">Do you are tired?</span> → <span class="a">Are</span> you tired? · <span class="no">She doesn't happy.</span> → She <span class="a">isn't</span> happy.</div>
+  </div>
+  <p style="text-align:center;margin:22px 0 0"><button class="btn main" data-go="t1">К заданиям →</button></p>
+</section>
+
+<style>
+.it{background:var(--bg);border-radius:20px;padding:14px 16px;margin-bottom:12px;border:2px solid var(--lilac)}
+.it.ok{border-color:#3cc98a}.it.bad{border-color:var(--pink)}
+.sent{font-size:19px;font-weight:700;margin-bottom:10px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--vio);text-align:center;color:var(--vio)}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{background:var(--lilac);padding:6px 16px;font-weight:700;border-radius:14px}
+.op.ok{background:var(--ok)}.op.bad{background:var(--bad)}.op:disabled{cursor:default}
+.ex{margin-top:8px;font-size:15px;color:var(--soft)}
+.ex:empty{display:none}
+.op.long{text-align:left;border-radius:16px;padding:10px 16px;width:100%}
+</style>
+<section class="pane box" id="t1" hidden>
+  <h2>Задание 1. Выбери помощника</h2>
+  <div class="score"><span>Верно: <b id="s1">0</b> из 8</span><button class="btn" data-reset="1">Начать заново</button></div>
+  <div id="l1"></div>
+</section>
+<section class="pane box" id="t2" hidden>
+  <h2>Задание 2. Где правильно?</h2>
+  <div class="score"><span>Верно: <b id="s2">0</b> из 6</span><button class="btn" data-reset="2">Начать заново</button></div>
+  <div id="l2"></div>
+</section>
+
+<style>
+.ans{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:8px;border-radius:16px;background:var(--lilac);margin-bottom:10px}
+.ans.ok{background:var(--ok)}.ans.bad{background:var(--bad)}
+.wd{background:var(--card);padding:4px 14px;border-radius:12px;font-weight:700;min-height:40px}
+.pool .wd{background:var(--rose)}
+.wd:disabled{opacity:.25;cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ru{font-weight:700;margin-bottom:8px}
+</style>
+<section class="pane box" id="t3" hidden>
+  <h2>Задание 3. Собери предложение</h2>
+  <p class="lead">Нажимай на слова по порядку. Не забудь помощника! Нажми на слово в строке, чтобы убрать его.</p>
+  <div class="score"><span>Верно: <b id="s3">0</b> из 4</span><button class="btn" data-reset="3">Начать заново</button></div>
+  <div id="l3"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const T1=[
+ ["___ you like pizza?",["Do","Does","Are"],0,"Present Simple, с you нужен do."],
+ ["Where ___ your brother live?",["do","does","is"],1,"Present Simple, brother = he, поэтому does. И live без -s."],
+ ["She ___ not watch TV yesterday.",["does","was","did"],2,"Yesterday — это прошлое, помощник did."],
+ ["They ___ playing football now.",["do","are","is"],1,"Now + -ing = Present Continuous, they → are."],
+ ["___ you at home last night?",["Did","Was","Were"],2,"Это глагол to be в прошлом: you → were. Did не нужен."],
+ ["I ___ call you tomorrow.",["will","did","am"],0,"Tomorrow — будущее, помощник will."],
+ ["What ___ you doing at 5 o'clock yesterday?",["did","were","was"],1,"Действие шло в момент в прошлом (doing): you → were."],
+ ["___ he see the film last week?",["Does","Did","Was"],1,"Last week — прошлое, Did + see (не saw)."]
+];
+const T2=[
+ ["Where you live?","Where do you live?",1,"В вопросе Present Simple нужен do."],
+ ["She doesn't likes milk.","She doesn't like milk.",1,"Does уже забрал -s, поэтому like."],
+ ["Did you go to the park?","Did you went to the park?",0,"После did глагол в начальной форме: go."],
+ ["Do you are tired?","Are you tired?",1,"To be сам себе помощник, do не нужен."],
+ ["He not played tennis.","He didn't play tennis.",1,"В отрицании нужен помощник: didn't + play."],
+ ["What is she doing?","What she is doing?",0,"В вопросе помощник встаёт перед she."]
+];
+const T3=[
+ ["Ты ходила в кино вчера?","Did you go to the cinema yesterday ?","went"],
+ ["Она не любит кофе.","She does not like coffee .","likes"],
+ ["Что ты делаешь сейчас?","What are you doing now ?","do"],
+ ["Мы не были дома.","We were not at home .","did"]
+];
+const sc=[0,0,0,0];
+const setS=n=>$('#s'+n).textContent=sc[n];
+
+/* вкладки */
+const tabs=[...document.querySelectorAll('.tab')];
+const show=id=>{tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.t===id));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==id);window.scrollTo({top:0,behavior:'smooth'})};
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+function mark(it,btns,good,right,ex){btns.forEach(x=>x.disabled=true);it.classList.add(good?'ok':'bad');it.querySelector('.ex').textContent=(good?'Верно! ':'Ой! ')+ex}
+
+function r1(){sc[1]=0;setS(1);
+  $('#l1').innerHTML=T1.map(([s,o],i)=>`<div class="it" data-i="${i}"><div class="sent">${i+1}. ${s.replace('___','<span class="gap">?</span>')}</div><div class="ops">${o.map((w,k)=>`<button class="op" data-k="${k}">${w}</button>`).join('')}</div><div class="ex"></div></div>`).join('');
+  $('#l1').querySelectorAll('.it').forEach(it=>{const [,o,a,ex]=T1[+it.dataset.i];const bs=[...it.querySelectorAll('.op')];
+    bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,good=k===a;if(good){sc[1]++;setS(1)}b.classList.add(good?'ok':'bad');bs[a].classList.add('ok');it.querySelector('.gap').textContent=o[a];mark(it,bs,good,a,ex)})});
+}
+function r2(){sc[2]=0;setS(2);
+  $('#l2').innerHTML=T2.map(([x,y],i)=>`<div class="it" data-i="${i}"><div class="ops"><button class="op long" data-k="0">${x}</button><button class="op long" data-k="1">${y}</button></div><div class="ex"></div></div>`).join('');
+  $('#l2').querySelectorAll('.it').forEach(it=>{const [,,a,ex]=T2[+it.dataset.i];const bs=[...it.querySelectorAll('.op')];
+    bs.forEach(b=>b.onclick=()=>{const good=+b.dataset.k===a;if(good){sc[2]++;setS(2)}b.classList.add(good?'ok':'bad');bs[a].classList.add('ok');mark(it,bs,good,a,ex)})});
+}
+function r3(){sc[3]=0;setS(3);
+  $('#l3').innerHTML=T3.map(([ru],i)=>`<div class="it" data-i="${i}"><div class="ru">${i+1}. ${ru}</div><div class="ans"></div><div class="pool"></div><div class="ex"></div></div>`).join('');
+  $('#l3').querySelectorAll('.it').forEach(it=>{
+    const [,en,extra]=T3[+it.dataset.i],words=en.split(' '),pool=sh([...words,extra]);let pk=[],done=false;
+    const draw=()=>{
+      it.querySelector('.ans').innerHTML=pk.map((p,j)=>`<button class="wd" data-j="${j}" ${done?'disabled':''}>${pool[p]}</button>`).join('');
+      it.querySelector('.pool').innerHTML=pool.map((w,p)=>`<button class="wd" data-p="${p}" ${pk.includes(p)||done?'disabled':''}>${w}</button>`).join('');
+      it.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pk.push(+b.dataset.p);chk()});
+      it.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{pk.splice(+b.dataset.j,1);draw()});
+    };
+    const chk=()=>{const out=pk.map(p=>pool[p]);
+      if(out.length===words.length){done=true;const good=out.join(' ')===en;if(good){sc[3]++;setS(3)}
+        it.querySelector('.ans').classList.add(good?'ok':'bad');it.classList.add(good?'ok':'bad');
+        it.querySelector('.ex').textContent=good?'Верно! Помощник на месте.':'Правильно так: '+en.replace(' ?','?').replace(' .','.')}
+      draw()};
+    draw();
+  });
+}
+document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>({1:r1,2:r2,3:r3})[b.dataset.reset]());
+r1();r2();r3();
+}
+</script>
+</body>
+</html>
