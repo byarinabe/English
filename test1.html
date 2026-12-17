@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест по уроку 16.12.26</title>
+<meta name="claude:search" content="Интерактивный тест по английскому языку на 50 минут: грамматика (времена, инфинитив и герундий, вопросы, предлоги, some/any, much/many) и лексика (слова юнита, do/make, устойчивые выражения). Ученик вводит имя, отвечает по разделам с таймером, затем получает итоговый отчёт с баллами по разделам и может посмотреть свои ошибки. Похоже на онлайн-контрольную или quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131b);--ink:light-dark(#15161c,#eceef5);--mut:light-dark(#5d6170,#a3a8ba);--blue:light-dark(#2343f5,#7187ff);--blue2:light-dark(#eef1ff,#1b2140);--line:light-dark(#dde1ee,#2b3045);--card:light-dark(#f6f7fb,#181b27);--acc:light-dark(#ff5a3c,#ff7a5f);--ok:light-dark(#11894d,#4fd08d);--okb:light-dark(#e3f6ec,#123425);--bad:light-dark(#d63a3f,#ff7b7f);--badb:light-dark(#fde8e8,#3a1a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start .band{background:var(--blue);color:#fff;padding:44px 0 40px}
+#start h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+#start .sub{margin-top:14px;font-size:17px;opacity:.9}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:rgba(255,255,255,.16);border-radius:99px;padding:6px 14px;font-weight:500}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:30px 0}
+.parts h3{font-size:16px;margin-bottom:10px;color:var(--blue)}
+.parts ol{margin:0;padding-left:22px;color:var(--mut)}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:6px 0 40px}
+.go label{flex:1 1 260px;font-weight:500}
+.go input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.btn{border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;background:var(--blue);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.hot{background:var(--acc)}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:600px){.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="start">
+  <div class="band"><div class="wrap">
+    <h1>Тест: грамматика и&nbsp;лексика</h1>
+    <p class="sub">По конспекту урока 16.12.26. Отвечай спокойно, раздел за разделом. В конце ты увидишь результат и сможешь разобрать ошибки.</p>
+    <div class="facts"><span>50 минут</span><span id="fTotal">заданий</span><span>19 разделов</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="parts">
+      <div><h3>Часть 1. Грамматика</h3><ol id="pG"></ol></div>
+      <div><h3>Часть 2. Лексика и повторение</h3><ol id="pV" start="15"></ol></div>
+    </div>
+    <form class="go" id="goForm">
+      <label for="nm">Твоё имя<input id="nm" autocomplete="off" placeholder="Например, Лиля"></label>
+      <button class="btn hot" type="submit">Начать тест</button>
+    </form>
+    <p class="note" style="margin:-24px 0 40px">Таймер запускается после нажатия «Начать». Между разделами можно переходить в любом порядке. Ответы сохраняются, даже если страница перезагрузится.</p>
+  </div>
+</section>
+
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:14px;padding:10px 0}
+.bar1 b{font-family:Unbounded,sans-serif;font-size:15px}
+#timer{margin-left:auto;font:700 20px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:10px;background:var(--blue2);color:var(--blue)}
+#timer.warn{background:var(--acc);color:#fff}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:thin}
+#chips button{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;min-height:38px;font-size:14px;white-space:nowrap}
+#chips button.done{border-color:var(--blue);color:var(--blue)}
+#chips button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+#chips button.rok{border-color:var(--ok);color:var(--ok)}
+#chips button.rbad{border-color:var(--bad);color:var(--bad)}
+#chips button.cur.rok{background:var(--ok);color:#fff}#chips button.cur.rbad{background:var(--bad);color:#fff}
+</style>
+<section id="test" class="hide">
+  <div id="top"><div class="wrap">
+    <div class="bar1"><b id="who"></b><span class="note" id="cnt"></span><span id="timer">50:00</span></div>
+    <div class="prog"><i id="pbar"></i></div>
+    <div id="chips"></div>
+  </div></div>
+
+<style>
+.sh{padding:26px 0 6px}
+.sh .part{color:var(--acc);font-weight:700;font-size:14px}
+.sh h2{font-size:clamp(24px,4vw,32px);margin:6px 0 8px}
+.sh p{margin:0;color:var(--mut)}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.q{font-size:17px;margin-bottom:10px}
+.q .n{display:inline-block;min-width:28px;color:var(--mut);font-weight:700}
+.bl{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);text-align:center;color:var(--blue);font-weight:700;padding:0 4px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;padding-left:28px}
+.ops button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;text-align:left}
+.ops button.sel{border-color:var(--blue);background:var(--blue2);color:var(--blue);font-weight:700}
+.ops button.ok{border-color:var(--ok);background:var(--okb);color:var(--ok);font-weight:700}
+.ops button.bad{border-color:var(--bad);background:var(--badb);color:var(--bad);text-decoration:line-through}
+.q input{width:150px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:700;color:var(--blue)}
+.q input.ok{border-color:var(--ok);color:var(--ok);background:var(--okb)}
+.q input.bad{border-color:var(--bad);color:var(--bad);background:var(--badb)}
+.it select{padding:8px 10px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;max-width:100%}
+.it select.ok{border-color:var(--ok);background:var(--okb)}.it select.bad{border-color:var(--bad);background:var(--badb)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mrow .q{margin:0;flex:0 0 200px}
+.fix{margin:8px 0 0 28px;font-size:14px;color:var(--ok);font-weight:700}
+.nav{display:flex;gap:10px;justify-content:space-between;padding:26px 0 50px}
+@media(max-width:600px){.ops{padding-left:0}.mrow .q{flex-basis:100%}.fix{margin-left:0}}
+</style>
+  <div class="wrap">
+    <div class="sh"><div class="part" id="sPart"></div><h2 id="sTitle"></h2><p id="sDesc"></p></div>
+    <div id="items"></div>
+    <div class="nav"><button class="btn alt" id="prev">← Назад</button><button class="btn" id="next">Дальше →</button></div>
+  </div>
+</section>
+
+<style>
+#res .band{background:var(--blue);color:#fff;padding:36px 0}
+.rcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.big{font:800 clamp(56px,12vw,96px)/1 Unbounded,sans-serif}
+.big small{font-size:.35em;opacity:.8}
+.rcard h2{font-size:clamp(22px,4vw,30px)}
+.rcard p{margin:8px 0 0;opacity:.9}
+.rows{padding:26px 0}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 56px;gap:12px;align-items:center;padding:7px 0}
+.row .tr{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:8px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.racts{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 50px}
+@media(max-width:600px){.rcard{grid-template-columns:minmax(0,1fr);gap:12px}.row{grid-template-columns:minmax(0,1fr) 50px}.row .tr{grid-column:1/-1;order:3}}
+</style>
+<section id="res" class="hide">
+  <div class="band"><div class="wrap rcard">
+    <div class="big" id="rPct"></div>
+    <div><h2 id="rHead"></h2><p id="rMeta"></p></div>
+  </div></div>
+  <div class="wrap">
+    <div class="rows" id="rRows"></div>
+    <div class="racts"><button class="btn" id="rev">Посмотреть ошибки</button><button class="btn alt" id="again">Пройти заново</button></div>
+  </div>
+</section>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(10,12,20,.55);display:grid;place-items:center;z-index:20;padding:18px}
+#modal div{background:var(--bg);border-radius:18px;padding:24px;max-width:420px;width:100%}
+#modal p{margin:0 0 18px;font-size:17px}
+#modal nav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+</style>
+<div id="modal" class="hide"><div><p id="mText"></p><nav><button class="btn alt" id="mNo">Отмена</button><button class="btn" id="mYes">Да</button></nav></div></div>
+
+<script>
+{
+/* ---------- ДАННЫЕ ТЕСТА ----------
+   Массив [вопрос, верный, неверный, ...] — выбор варианта (порядок перемешивается).
+   {i:вопрос, a:[принимаемые ответы]} — ввод с клавиатуры.
+   m:[[англ, рус], ...] — сопоставление. */
+const S=[
+{p:1,c:'Времена',t:'Времена глагола',d:'Выбери правильную форму глагола.',x:[
+['Look! The children ___ in the garden.','are playing','play','played'],
+['My dad ___ in a bank. He goes there every morning.','works','is working','has worked'],
+['I ___ my grandma last Sunday.','visited','have visited','was visiting'],
+['Don\'t worry, I ___ you with your homework!','will help','helped','am helping'],
+['At 8 pm yesterday we ___ a film.','were watching','watched','have watched'],
+['Oh no! I ___ my phone. I can\'t find it anywhere.','have lost','lost','was losing'],
+['Water ___ at 100 °C.','boils','is boiling','will boil'],
+['She ___ to Spain three times.','has been','was being','is being']]},
+{p:1,c:'PS / PC',t:'Past Simple или Past Continuous',d:'Задания 1–5: раскрой скобки и впиши глагол в нужной форме. Задания 6–8: выбери when или while.',x:[
+{i:'I ___ (cook) when you called.',a:['was cooking']},
+{i:'While we ___ (walk) in the park, it started to rain.',a:['were walking']},
+{i:'He ___ (fall) off his bike while he was riding to school.',a:['fell']},
+{i:'They ___ (play) football when the teacher came in.',a:['were playing']},
+{i:'I ___ (see) a famous footballer yesterday.',a:['saw']},
+['I was reading ___ my brother came in.','when','while'],
+['___ she was sleeping, the phone rang.','While','When'],
+['We were having dinner ___ the lights went out.','when','while']]},
+{p:1,c:'PS / PP',t:'Past Simple или Present Perfect',d:'Выбери правильный вариант. Обрати внимание на слова-маркеры.',x:[
+['I ___ him in 2007.','met','have met'],
+['___ sushi? (Ты когда-нибудь ел суши?)','Have you ever eaten','Did you ever ate','Have you ever ate'],
+['She ___ her homework. Now she can play.','has just finished','did just finish','has just finish'],
+['We ___ to the cinema last night.','went','have gone'],
+['They ___ here since 2020.','have lived','lived','live'],
+['Что значит «I have lived in Madrid for two weeks»?','Я живу в Мадриде уже две недели (и сейчас тоже)','Я жил в Мадриде две недели, но уже уехал'],
+['Какое слово-маркер относится к Past Simple?','ago','yet','since','already']]},
+{p:1,c:'to do / doing',t:'Инфинитив и герундий',d:'Выбери правильную форму.',x:[
+['I enjoy ___ football with my friends.','playing','to play','play'],
+['We decided ___ to the beach.','to go','going','go'],
+['I can ___ very fast.','swim','to swim','swimming'],
+['She\'s good at ___ pictures.','drawing','to draw','draw'],
+['___ is good for your heart.','Swimming','Swim','To swimming'],
+['I came here ___ you.','to help','helping','help'],
+['It\'s easy ___ this game.','to learn','learning','learn'],
+['I don\'t feel like ___ anything today.','doing','to do','do'],
+['Remember ___ the light when you leave!','to turn off','turning off'],
+['I remember ___ this man at the party last year.','meeting','to meet'],
+['Что значит «He stopped to buy a drink»?','Он остановился, чтобы купить напиток','Он перестал покупать напитки']]},
+{p:1,c:'-ed / -ing',t:'Прилагательные на -ed и -ing',d:'-ed — что чувствует человек, -ing — какой предмет или ситуация.',x:[
+['This book is really ___.','interesting','interested'],
+['I\'m ___. There\'s nothing to do.','bored','boring'],
+['He was ___ when he saw the present.','surprised','surprising'],
+['The lesson was long and ___.','tiring','tired'],
+['Are you ___ in football?','interested','interesting'],
+['The news was very ___.','surprising','surprised']]},
+{p:1,c:'Вопросы',t:'Вопросительные слова',d:'Посмотри на ответ и выбери вопросительное слово.',x:[
+['___ do you live? — In a seaside town.','Where','When','Which','Who'],
+['___ did you arrive? — Last night.','When','Where','How long','Why'],
+['___ brothers have you got? — Four.','How many','How much','How long','Which'],
+['___ is this ticket? — €10.','How much','How many','What','Whose'],
+['___ did you stay there? — For two weeks.','How long','When','How many','Where'],
+['___ is your best friend? — My brother.','Who','Whose','What','Which'],
+['___ do you like football? — Because it\'s exciting.','Why','What','How','When'],
+['___ bag is this? — It\'s mine.','Whose','Who\'s','Who','Which'],
+['___ calling, please? (= Who is calling?)','Who\'s','Whose','Who','What']]},
+{p:1,c:'Tag questions',t:'Разделительные вопросы',d:'Допиши «хвостик». Утверждение → отрицательный хвост, отрицание → положительный. Пиши кратко: aren\'t you, do you и т. п.',x:[
+{i:'You\'re from Spain, ___?',a:['aren\'t you']},
+{i:'Your dad plays golf, ___?',a:['doesn\'t he']},
+{i:'They watched the game, ___?',a:['didn\'t they']},
+{i:'He can ride a bike, ___?',a:['can\'t he']},
+{i:'You don\'t like fish, ___?',a:['do you']},
+{i:'She isn\'t at home, ___?',a:['is she']},
+{i:'We have finished, ___?',a:['haven\'t we']}]},
+{p:1,c:'some / any',t:'Some, any, no, every',d:'Выбери правильное слово.',x:[
+['Would you like ___ tea?','some','any'],
+['Do you have ___ brothers or sisters?','any','some'],
+['I don\'t have ___ money.','any','some','no'],
+['I\'ve got ___ money, so I can\'t buy it.','no','any','some'],
+['___ is here. Let\'s start the lesson!','Everybody','Anybody','Nobody'],
+['I can\'t find my keys ___.','anywhere','somewhere','nowhere'],
+['Everybody ___ happy today.','is','are'],
+['There\'s ___ in the fridge. It\'s empty!','nothing','anything','something'],
+['Is there ___ here who speaks Spanish?','anyone','no one','everyone']]},
+{p:1,c:'much / many',t:'Количественные слова',d:'Выбери правильное слово.',x:[
+['How ___ time do we have?','much','many'],
+['How ___ books have you got?','many','much'],
+['I\'ve got ___ friends in Madrid.','a lot of','much'],
+['There\'s ___ water in the bottle. Let\'s drink it.','a little','a few'],
+['I have ___ apples. Do you want one?','a few','a little'],
+['We don\'t have ___ homework today.','much','many']]},
+{p:1,c:'have got',t:'Have / have got и глаголы состояния',d:'Выбери правильный вариант.',x:[
+['___ you got a bike?','Have','Do','Are'],
+['___ you have a car?','Do','Have','Are'],
+['I ___ a sister.','haven\'t got','don\'t got','haven\'t'],
+['Какое предложение правильное?','I know the answer.','I am knowing the answer.'],
+['This bag ___ to my mum.','belongs','is belonging']]},
+{p:1,c:'Просьбы',t:'Вежливые просьбы. Lend и borrow',d:'Выбери правильный вариант.',x:[
+['Какая просьба самая вежливая?','Could I borrow your pen, please?','Can I have your pen?','Give me your pen.'],
+['— Would you mind helping me? — ___ (ты соглашаешься)','No, not at all.','Yes, I do.','I\'m afraid I can\'t.'],
+['— Would you mind lending me your bike? — ___ (ты вежливо отказываешь)','I\'m afraid I can\'t.','No, not at all.','Of course not.'],
+['Can you ___ me £10?','lend','borrow'],
+['Can I ___ your book?','borrow','lend'],
+['I borrowed this laptop ___ my brother.','from','to'],
+['She lent her bike ___ me.','to','from']]},
+{p:1,c:'Предлоги',t:'Предлоги',d:'Впиши один предлог.',x:[
+{i:'I come ___ Istanbul.',a:['from']},
+{i:'I live ___ Spain.',a:['in']},
+{i:'I met him ___ university.',a:['at']},
+{i:'We live ___ the first floor.',a:['on']},
+{i:'I\'m interested ___ music.',a:['in']},
+{i:'He\'s good ___ playing the guitar.',a:['at']},
+{i:'She\'s married ___ John.',a:['to']},
+{i:'I got this watch ___ my birthday.',a:['for']},
+{i:'Let\'s go ___ a run in the park.',a:['for']},
+{i:'This is a photo ___ me.',a:['of']},
+{i:'I live ___ my parents.',a:['with']}]},
+{p:1,c:'Связки',t:'Связующие слова',d:'Выбери: but, although, however, so или because.',x:[
+['I was tired, ___ I went to bed early.','so','because','although','however'],
+['I stayed at home ___ I was ill.','because','so','but','however'],
+['___ it was raining, we played football.','Although','However','So','Because'],
+['I like tea, ___ I don\'t like coffee.','but','so','because','although'],
+['It was late. ___, we kept working.','However','Although','Because','So'],
+['He studied a lot, ___ he didn\'t pass the test.','but','so','because','although']]},
+{p:1,c:'Фразы',t:'Разговорные фразы',d:'Выбери подходящую реплику.',x:[
+['— Thank you so much for your help! — ___','My pleasure.','I\'m just looking.','Is that free?'],
+['Продавец: «Can I help you?» Ты просто смотришь: ___','I\'m just looking.','My pleasure.','I\'m afraid it isn\'t.'],
+['— Is that seat free? — ___ (место занято)','I\'m afraid it isn\'t.','It\'s no problem at all.','Can I help you?'],
+['— Sorry, can you help me with this bag? — Sure! ___','It\'s no problem at all.','I\'m just looking.','Is that free?'],
+['В кафе ты видишь пустой стул и спрашиваешь: ___','Is that free?','Can I help you?','My pleasure.']]},
+{p:2,c:'Слова',t:'Слова юнита',d:'Подбери перевод к каждому слову.',m:[
+['adult','взрослый'],['age','возраст'],['heart','сердце'],['weight','вес'],['choose','выбирать'],['increase','увеличивать(ся)'],
+['often','часто'],['plenty','много, достаточно'],['during','во время'],['foreign','иностранный'],['mirror','зеркало'],['nowadays','в наши дни']]},
+{p:2,c:'Слова в контексте',t:'Слова в предложениях',d:'Выбери слово, которое подходит по смыслу.',x:[
+['Exercise is good for your ___.','heart','weight','age','mirror'],
+['My little brother is very ___ — he can\'t sit still!','active','vague','tense','foreign'],
+['She speaks Spanish and English — she\'s ___.','bilingual','fashionable','natural','independent'],
+['I\'m not sure. I only have a ___ memory of that day.','vague','active','spoken','totally'],
+['Before the exam I felt very ___.','tense','fun','plenty','apart'],
+['These jeans are very ___ this year. Everybody wears them.','fashionable','bilingual','vague','foreign'],
+['There were 50 ___ in the race.','participants','rituals','adults','mirrors'],
+['Look in the ___ — you\'ve got chocolate on your face!','mirror','balance','gulf','heart'],
+['It\'s important to have a good ___ between work and fun.','balance','weight','dash','disgust'],
+['Don\'t eat too much sugar or your ___ will increase.','weight','age','life','balance']]},
+{p:2,c:'do / make',t:'Do или make',d:'Выбери do или make для каждого выражения.',x:[
+['___ homework','do','make'],['___ a mistake','make','do'],['___ the dishes','do','make'],['___ a decision','make','do'],
+['___ a favour','do','make'],['___ money','make','do'],['___ yoga','do','make'],['___ friends','make','do'],
+['___ your best','do','make'],['___ noise','make','do'],['___ the shopping','do','make'],['___ a promise','make','do']]},
+{p:2,c:'Выражения',t:'Устойчивые выражения',d:'Выбери слово, которое завершает выражение.',x:[
+['On Sundays I have a ___ — I get up at 11!','lie-in','lie-down','sleep-in'],
+['I\'m tired. I don\'t ___ like cooking tonight.','feel','want','make'],
+['Can I try these shoes ___?','on','in','at'],
+['He\'s only 12, but he goes to school on his ___.','own','self','alone'],
+['Pay ___ attention to him — he\'s just joking.','no','not','any'],
+['Be careful! It\'s a very ___ street with lots of cars.','busy','heavy','plenty'],
+['We stayed inside because of the ___ rain.','heavy','busy','strong'],
+['On Saturday I did ___ — I just stayed in bed.','nothing','anything','something']]},
+{p:2,c:'Найди верное',t:'Повторение: найди правильное предложение',d:'В каждом задании верно только одно предложение.',x:[
+['Выбери правильное:','I saw him yesterday.','I have seen him yesterday.','I have saw him yesterday.'],
+['Выбери правильное:','She doesn\'t like coffee, does she?','She don\'t like coffee, does she?','She doesn\'t like coffee, doesn\'t she?'],
+['Выбери правильное:','Can you lend me your pen?','Can I lend your pen?','Can you borrow me your pen?'],
+['Выбери правильное:','Everybody is happy.','Everybody are happy.','Everybody be happy.'],
+['Выбери правильное:','I\'m interested in music.','I\'m interesting in music.','I\'m interested on music.'],
+['Выбери правильное:','How many friends have you got?','How much friends have you got?','How many friend have you got?']]}
+];
+
+/* ---------- подготовка ---------- */
+const LIMIT=50*60,KEY='test161226';
+const hash=s=>{let h=1779033703;for(const c of s)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return h>>>0};
+const shuf=(arr,seed)=>{const a=arr.slice();let t=seed;const r=()=>{t+=0x6D2B79F5;let x=Math.imul(t^t>>>15,1|t);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+S.forEach((s,si)=>{
+  if(s.m){const all=s.m.map(p=>p[1]);s.items=s.m.map((p,k)=>({k:'sel',q:p[0],a:p[1],o:shuf(all,hash(si+'m'))}))}
+  else s.items=s.x.map(x=>Array.isArray(x)?{k:'mc',q:x[0],a:x[1],o:x.slice(1)}:{k:'in',q:x.i,a:x.a});
+  s.items.forEach((it,k)=>{it.id=si+'_'+k;if(it.k==='mc')it.o=shuf(it.o,hash(it.id))});
+});
+const ALL=S.flatMap(s=>s.items);
+const norm=v=>String(v||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[?.!,]/g,'').replace(/\s+/g,' ').trim();
+const right=(it,v)=>it.k==='in'?it.a.some(a=>norm(a)===norm(v)):v===it.a;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+
+let st={name:'',start:0,end:0,ans:{},sec:0,rv:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+$('fTotal').textContent=ALL.length+' заданий';
+$('pG').innerHTML=S.filter(s=>s.p===1).map(s=>`<li>${esc(s.t)}</li>`).join('');
+$('pV').innerHTML=S.filter(s=>s.p===2).map(s=>`<li>${esc(s.t)}</li>`).join('');
+
+/* ---------- экраны ---------- */
+function show(){
+  const v=!st.start?'start':(st.end&&!st.rv?'res':'test');
+  for(const id of['start','test','res'])$(id).classList.toggle('hide',id!==v);
+  if(v==='test')renderSec();
+  if(v==='res')renderRes();
+}
+
+function itemHTML(it,n){
+  const v=st.ans[it.id],R=!!st.end,ok=R&&right(it,v),cls=R?(ok?'ok':'bad'):'';
+  const num=`<span class="n">${n}.</span>`;
+  const fix=R&&!ok?`<div class="fix">Верно: ${esc(it.k==='in'?it.a[0]:it.a)}</div>`:'';
+  if(it.k==='mc'){
+    const q=esc(it.q).replace('___',`<span class="bl">${v&&!R?esc(v):'&nbsp;'}</span>`);
+    const ops=it.o.map(o=>{let c='';if(R){if(o===it.a)c='ok';else if(o===v)c='bad'}else if(o===v)c='sel';
+      return `<button type="button" class="${c}" data-id="${it.id}" data-v="${esc(o)}" ${R?'disabled':''}>${esc(o)}</button>`}).join('');
+    return `<div class="it"><div class="q">${num}${q}</div><div class="ops">${ops}</div>${R&&!ok&&!v?'<div class="fix" style="color:var(--bad)">Нет ответа</div>':''}</div>`;
+  }
+  if(it.k==='in'){
+    const inp=`<input id="in_${it.id}" data-id="${it.id}" class="${cls}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${R?'disabled':''}>`;
+    return `<div class="it"><div class="q">${num}${esc(it.q).replace('___',inp)}</div>${fix}</div>`;
+  }
+  const opts=['<option value="">— выбери —</option>'].concat(it.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`)).join('');
+  return `<div class="it"><div class="mrow"><div class="q">${num}<b>${esc(it.q)}</b></div><select id="se_${it.id}" data-id="${it.id}" class="${cls}" ${R?'disabled':''}>${opts}</select></div>${fix}</div>`;
+}
+
+function renderSec(){
+  const s=S[st.sec];
+  $('who').textContent=st.name||'Тест';
+  $('sPart').textContent=(s.p===1?'Часть 1 · Грамматика':'Часть 2 · Лексика')+' · раздел '+(st.sec+1)+' из '+S.length;
+  $('sTitle').textContent=s.t;$('sDesc').textContent=s.d;
+  $('items').innerHTML=s.items.map((it,k)=>itemHTML(it,k+1)).join('');
+  $('prev').disabled=st.sec===0;$('prev').style.visibility=st.sec===0?'hidden':'visible';
+  const last=st.sec===S.length-1;
+  $('next').textContent=last?(st.end?'К результатам':'Завершить тест'):'Дальше →';
+  $('next').classList.toggle('hot',last);
+  chips();progress();tick();
+}
+function chips(){
+  $('chips').innerHTML=S.map((s,i)=>`<button type="button" data-s="${i}">${i+1}. ${esc(s.c)}</button>`).join('');
+  chipState();$('chips').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+function chipState(){
+  $('chips').querySelectorAll('button').forEach((b,i)=>{const s=S[i];let c=i===st.sec?'cur ':'';
+    if(st.end){const k=s.items.filter(it=>right(it,st.ans[it.id])).length;c+=k===s.items.length?'rok':'rbad'}
+    else if(s.items.every(it=>norm(st.ans[it.id])))c+='done';
+    b.className=c.trim()});
+}
+function progress(){
+  const n=ALL.filter(it=>norm(st.ans[it.id])).length;
+  $('pbar').style.width=(n/ALL.length*100)+'%';
+  $('cnt').textContent=st.end?'Режим разбора ошибок':`Отвечено ${n} из ${ALL.length}`;
+}
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function tick(){
+  if(!st.start)return;
+  if(st.end){$('timer').textContent=fmt((st.end-st.start)/1000);$('timer').classList.remove('warn');return}
+  const left=LIMIT-(Date.now()-st.start)/1000;
+  $('timer').textContent=fmt(left);$('timer').classList.toggle('warn',left<=300);
+  if(left<=0)finish();
+}
+const tmr=setInterval(tick,1000);
+
+function finish(){st.end=Date.now();st.rv=0;save();hideModal();show();scrollTo(0,0)}
+
+function renderRes(){
+  const per=S.map(s=>({s,k:s.items.filter(it=>right(it,st.ans[it.id])).length}));
+  const tot=per.reduce((a,b)=>a+b.k,0),pct=Math.round(tot/ALL.length*100);
+  const lvl=pct>=90?'Отлично!':pct>=75?'Хороший результат':pct>=55?'Неплохо, но есть что повторить':'Нужно повторить материал';
+  const d=new Date(st.start);
+  $('rPct').innerHTML=pct+'<small>%</small>';
+  $('rHead').textContent=(st.name?st.name+': ':'')+lvl;
+  $('rMeta').textContent=`Правильных ответов: ${tot} из ${ALL.length} · время: ${fmt((st.end-st.start)/1000)} · ${d.toLocaleDateString('ru-RU')}`;
+  $('rRows').innerHTML=per.map(({s,k})=>{const p=k/s.items.length*100,col=p>=75?'var(--ok)':p>=50?'var(--acc)':'var(--bad)';
+    return `<div class="row"><span>${esc(s.t)}</span><div class="tr"><i style="width:${p}%;background:${col}"></i></div><b>${k}/${s.items.length}</b></div>`}).join('');
+}
+
+/* ---------- модальное окно ---------- */
+let onYes=null;
+function ask(text,yes,fn){$('mText').textContent=text;$('mYes').textContent=yes;onYes=fn;$('modal').classList.remove('hide');$('mYes').focus()}
+function hideModal(){$('modal').classList.add('hide');onYes=null}
+$('mNo').onclick=hideModal;$('mYes').onclick=()=>onYes&&onYes();
+
+/* ---------- события ---------- */
+$('goForm').addEventListener('submit',e=>{e.preventDefault();st.name=$('nm').value.trim();st.start=Date.now();st.end=0;st.ans={};st.sec=0;save();show();scrollTo(0,0)});
+$('items').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b||st.end)return;
+  st.ans[b.dataset.id]=b.dataset.v;save();
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+  const bl=b.closest('.it').querySelector('.bl');if(bl)bl.textContent=b.dataset.v;
+  chipState();progress();
+});
+$('items').addEventListener('input',e=>{const t=e.target;if(!t.dataset.id||st.end)return;st.ans[t.dataset.id]=t.value;save();chipState();progress()});
+$('items').addEventListener('change',e=>{const t=e.target;if(!t.dataset.id||st.end)return;st.ans[t.dataset.id]=t.value;save();chipState();progress()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;st.sec=+b.dataset.s;save();renderSec();scrollTo(0,0)});
+$('prev').onclick=()=>{if(st.sec>0){st.sec--;save();renderSec();scrollTo(0,0)}};
+$('next').onclick=()=>{
+  if(st.sec<S.length-1){st.sec++;save();renderSec();scrollTo(0,0);return}
+  if(st.end){st.rv=0;save();show();scrollTo(0,0);return}
+  const left=ALL.filter(it=>!norm(st.ans[it.id])).length;
+  ask(left?`Без ответа осталось заданий: ${left}. Всё равно завершить тест?`:'Все задания выполнены. Завершить тест и посмотреть результат?','Завершить',finish);
+};
+$('rev').onclick=()=>{st.rv=1;st.sec=0;save();show();scrollTo(0,0)};
+$('again').onclick=()=>ask('Начать тест заново? Текущие ответы и результат будут стёрты.','Начать заново',()=>{st={name:st.name,start:0,end:0,ans:{},sec:0,rv:0};save();hideModal();$('nm').value=st.name;show();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key==='Escape')hideModal()});
+
+/* ---------- запуск ---------- */
+function boot(data){
+  if(data&&data.start)st=data;
+  else{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')st=Object.assign(st,x)}catch(e){}}
+  $('nm').value=st.name||'';
+  show();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

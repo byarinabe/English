@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Prep Units 1–6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: clear, energetic match-day training before a test; a little Christmas at the end.
+IDEA: a training-session board: warm-up, three drills, a friendly match (mock test), then the song.
+PICTURE: the live countdown board with current drill and next one.
+COLOUR and TYPE: pine #0f3b2e board, snow white, holly red #e23b3b accent, gold #ffcf3f warnings; Barlow Condensed + Inter.
+LAYOUT: board on top, plan list, cheat sheet by unit, mock test, song card.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f1f6f3,#08170f);--ink:light-dark(#0c231a,#eaf4ee);--muted:light-dark(#4d6b5d,#9fbdaf);--card:light-dark(#fff,#0f2a1f);--line:light-dark(#d2e3da,#1f4335);--board:#0f3b2e;--red:#e23b3b;--gold:#ffcf3f;--ok:#2e9a5e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3,.digits,.stage{font-family:"Barlow Condensed",Inter,sans-serif}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
+h2{font-size:32px;line-height:1.05;margin:0 0 6px}
+h3{font-size:22px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.top{background:var(--board);color:#fff}
+.top .sub{color:#bcd9cc}
+.board{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.clock{background:#0a2c21;border-radius:18px;padding:22px 24px;box-shadow:inset 0 -6px 0 #062017,0 14px 30px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.now{font-size:15px;color:#bcd9cc}
+.stage{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.05;margin:2px 0 0}
+.ru{color:#d5ece2;margin:4px 0 0}
+.digits{font-size:clamp(88px,15vw,170px);font-weight:700;line-height:.95;margin:10px 0 6px;font-variant-numeric:tabular-nums;transition:color .3s}
+.clock.warn .digits{color:var(--gold)}
+.clock.alarm .digits{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.bar{height:10px;background:#1a4d3d;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:9px;transition:width .3s linear}
+.side{display:grid;gap:12px;grid-template-rows:auto auto 1fr}
+.tile{background:#165242;border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1}
+.tile span{color:#bcd9cc;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;background:#fff;color:#0c231a}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--red);color:#fff;min-width:130px}
+button.ghost{background:transparent;color:#fff;border:2px solid #3f8070}
+.note{font-size:13px;color:#bcd9cc;margin:8px 0 0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 66px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer}
+.row .t{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;white-space:nowrap}
+.row .n{font-weight:700}
+.row .d{color:var(--muted);font-size:15px}
+.row .m{text-align:right;white-space:nowrap;color:var(--muted)}
+.row.cur{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.row.cur .t{color:var(--red)}
+.row.done{opacity:.5}.row.done .n{text-decoration:line-through}
+.rules{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--muted);font-size:15px}
+.rules b{color:var(--ink)}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.u .k{font-size:13px;font-weight:700;color:var(--red)}
+.u ul{margin:6px 0 0;padding-left:18px}
+.u li{margin:3px 0}
+.u .v{margin-top:8px;font-size:14px;color:var(--muted)}
+.ex{color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.qq p{margin:0 0 8px;font-weight:600}
+.qq .o{display:flex;flex-wrap:wrap;gap:6px}
+.qq .o button{min-height:44px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600}
+.qq .o button.sel{border-color:var(--board);background:var(--board);color:#fff}
+.qq.right .o button.sel{background:var(--ok);border-color:var(--ok)}
+.qq.wrong .o button.sel{background:var(--red);border-color:var(--red)}
+.qq.wrong .o button.ans{border-color:var(--ok)}
+.qq .tag{font-size:12px;font-weight:700;color:var(--muted)}
+.res{font-weight:700;margin-left:6px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.qbar button{background:var(--red);color:#fff}
+.qbar button.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.song{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lyr{background:var(--board);color:#fff;border-radius:18px;padding:20px 24px;font-size:clamp(19px,2.3vw,24px);line-height:1.45;font-weight:600}
+.lyr small{display:block;font-size:13px;color:#bcd9cc;font-weight:500;margin-bottom:8px}
+.words{display:grid;gap:8px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.w b{display:block}
+.w span{color:var(--muted);font-size:15px}
+@media(max-width:900px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.board,.song{grid-template-columns:minmax(0,1fr)}.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.units{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:74px minmax(0,1fr)}.row .m{display:none}.row .t{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.clock.alarm .digits{animation:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>Test prep · Units 1–6</h1>
+    <p class="sub">Grammar and vocabulary training before the test, and a Christmas song at the end. 50 minutes.</p>
+    <div class="board">
+      <section class="clock" id="clock" aria-live="polite">
+        <div class="now" id="now"></div>
+        <p class="stage" id="stage"></p>
+        <p class="ru" id="ru"></p>
+        <div class="digits" id="digits">05:00</div>
+        <div class="bar"><i id="bar"></i></div>
+      </section>
+      <div class="side">
+        <div class="tile"><span>Next</span><b id="next">—</b></div>
+        <div class="tile"><span>Until the end of the lesson</span><b id="total">50:00</b></div>
+        <div>
+          <div class="btns">
+            <button class="go" id="play">▶ Start</button>
+            <button class="ghost" id="skip">Next ⏭</button>
+            <button class="ghost" id="reset">Reset</button>
+            <button class="ghost" id="float">📌 Float</button>
+          </div>
+          <p class="note" id="msg">Пробел — старт/пауза, → — следующий этап. Нажмите на строку плана, чтобы перейти к ней.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h2>Today’s plan</h2>
+      <p class="sub">Тест на следующем уроке: грамматика и лексика юнитов 1–6.</p>
+      <ol class="list" id="plan"></ol>
+      <div class="rules"><span><b>One tab:</b> только урок</span><span><b>Camera:</b> включена</span><span><b>Phone:</b> убран</span><span><b>Break:</b> на 21-й минуте</span></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Cheat sheet · что будет на тесте</h2>
+      <p class="sub">По учебнику Empower A2, юниты 1–6. Примеры придуманы для урока.</p>
+      <div class="units" id="units"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Mini test · 20 questions</h2>
+      <p class="sub">Пробный тест: выберите ответ в каждом вопросе и нажмите «Проверить». Ошибки — список для повторения дома.</p>
+      <div class="quiz" id="quiz"></div>
+      <div class="qbar"><button id="check">Проверить</button><button class="sec" id="again">Сначала</button><span class="res" id="res"></span></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Christmas song · Jingle Bells</h2>
+      <p class="sub">Припев традиционной песни (James Lord Pierpont, 1857). Сначала слова, потом поём вместе.</p>
+      <div class="song">
+        <div class="lyr"><small>Chorus</small>Jingle bells, jingle bells,<br>Jingle all the way!<br>Oh, what fun it is to ride<br>In a one-horse open sleigh, hey!<br><br>Jingle bells, jingle bells,<br>Jingle all the way!<br>Oh, what fun it is to ride<br>In a one-horse open sleigh!</div>
+        <div class="words" id="words"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const S=[
+ {n:"Warm-up · 12C phrases",m:5,d:"Устно: Have you? / Do you? / Are you? / Did you?, вопросы в отеле и в турцентре"},
+ {n:"Drill 1 · Units 1–2",m:7,d:"be (+ − ?), present simple (do / does), страны, национальности, профессии"},
+ {n:"Drill 2 · Units 3–4",m:7,d:"always / never, have got, a / an / some / any, much / many / a lot of, еда"},
+ {n:"Break",m:2,d:"2 минуты отдыха"},
+ {n:"Drill 3 · Units 5–6",m:8,d:"there is / are, mine / Tom’s, was / were, past simple, семья, мебель, город"},
+ {n:"Mini test",m:10,d:"20 вопросов на экране, потом разбираем ошибки"},
+ {n:"Finish",m:3,d:"Что повторить к тесту + домашка"},
+ {n:"Christmas song",m:8,d:"Jingle Bells: слова, перевод, поём вместе"}
+];
+const U=[
+ {k:"Unit 1 · People",g:["<b>be:</b> I’m / he’s / they’re · I’m not / isn’t / aren’t","<b>Questions:</b> Are you…? — Yes, I am. / No, I’m not.","<b>Is he…?</b> — Yes, he is. / No, he isn’t."],v:"Countries and nationalities (Spain → Spanish, France → French), adjectives (friendly, quiet, kind)"},
+ {k:"Unit 2 · Work and study",g:["<b>Present simple:</b> I work / she work<b>s</b>","<b>Negative:</b> don’t / doesn’t + verb","<b>Questions:</b> Do you…? / Does she…? — Yes, she does."],v:"Jobs (nurse, waiter, pilot), studying (take an exam, revise), time (half past, quarter to)"},
+ {k:"Unit 3 · Daily life",g:["<b>Frequency:</b> always, usually, often, sometimes, never","<b>Перед глаголом:</b> I often play… · <b>после be:</b> He is never late.","<b>have got:</b> I’ve got / she’s got · Have you got…? — Yes, I have."],v:"Time expressions (every day, once a week), common verbs, technology (laptop, charger, headphones)"},
+ {k:"Unit 4 · Food",g:["<b>Countable / uncountable:</b> an apple, two eggs · milk, bread, rice","<b>some</b> (+) · <b>any</b> (− ?)","<b>many</b> + countable, <b>much</b> + uncountable, <b>a lot of</b> + both"],v:"Food (beans, cheese, meat, vegetables), cooking (boil, fry, bake)"},
+ {k:"Unit 5 · Places",g:["<b>there is</b> + one, <b>there are</b> + many · Is there…? / Are there…?","<b>Possessive pronouns:</b> mine, yours, his, hers, ours, theirs","<b>’s:</b> Tom’s bag, my parents’ car"],v:"Places in a city (library, museum, pharmacy, stadium), furniture (sofa, fridge, shelf, wardrobe)"},
+ {k:"Unit 6 · Family",g:["<b>was / were:</b> I was, they were · wasn’t / weren’t · Were you…?","<b>Past simple regular:</b> play → played, watch → watched","<b>Irregular:</b> go → went, buy → bought, have → had, see → saw"],v:"Family (uncle, aunt, cousin, grandparents), years and dates (in 2015, on 3rd May)"}
+];
+const Q=[
+ ["Unit 1","My friend Carlos ___ from Spain.",["is","are","am"],0],
+ ["Unit 1","Are they doctors? — No, they ___.",["aren’t","isn’t","don’t"],0],
+ ["Unit 1","She’s from France. She’s ___.",["French","France","Frances"],0],
+ ["Unit 2","My brother ___ football every Saturday.",["plays","play","playing"],0],
+ ["Unit 2","___ your sister speak English?",["Does","Do","Is"],0],
+ ["Unit 2","I ___ like fish.",["don’t","doesn’t","not"],0],
+ ["Unit 2","He works in a hospital and helps doctors. He’s a ___.",["nurse","waiter","pilot"],0],
+ ["Unit 3","Which sentence is correct?",["He is never late.","He never is late.","Never he is late."],0],
+ ["Unit 3","___ you got a laptop?",["Have","Has","Do"],0],
+ ["Unit 3","She ___ got a phone.",["hasn’t","haven’t","doesn’t"],0],
+ ["Unit 4","Is there ___ milk in the fridge?",["any","a","many"],0],
+ ["Unit 4","How ___ apples do you want?",["many","much","a lot"],0],
+ ["Unit 4","I’d like ___ egg, please.",["an","a","some"],0],
+ ["Unit 5","There ___ two chairs in the kitchen.",["are","is","be"],0],
+ ["Unit 5","Is this your bag? — Yes, it’s ___.",["mine","my","me"],0],
+ ["Unit 5","You can borrow books in a ___.",["library","pharmacy","bank"],0],
+ ["Unit 6","Yesterday I ___ at home.",["was","were","am"],0],
+ ["Unit 6","We ___ to the beach last summer.",["went","goed","go"],0],
+ ["Unit 6","She ___ TV last night.",["watched","watch","watches"],0],
+ ["Unit 6","Your mother’s brother is your ___.",["uncle","cousin","nephew"],0]
+];
+const W=[["jingle","звенеть (звон колокольчиков)"],["all the way","всю дорогу"],["what fun it is","как же весело"],["to ride","ехать, кататься"],["one-horse","запряжённый одной лошадью"],["open sleigh","открытые сани"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const starts=[];let acc=0;for(const s of S){starts.push(acc);acc+=s.m}
+let i=0,left=S[0].m*60,run=false,end=0,timer=null,ac=null,pip=null,finished=false;
+
+$("plan").innerHTML=S.map((s,k)=>`<li class="row" data-k="${k}" tabindex="0"><span class="t">${starts[k]}–${starts[k]+s.m}</span><span><span class="n">${esc(s.n)}</span><br><span class="d">${esc(s.d)}</span></span><span class="m">${s.m} min</span></li>`).join("");
+$("units").innerHTML=U.map(u=>`<div class="u"><div class="k">${esc(u.k)}</div><ul>${u.g.map(g=>`<li>${g}</li>`).join("")}</ul><div class="v"><b>Vocabulary:</b> ${esc(u.v)}</div></div>`).join("");
+$("words").innerHTML=W.map(([e,r])=>`<div class="w"><b>${esc(e)}</b><span>${esc(r)}</span></div>`).join("");
+
+let qs=[],sel=[];
+function buildQuiz(){
+  qs=Q.map(([u,q,o,a])=>{const opts=shuf(o.map((t,k)=>({t,ok:k===a})));return {u,q,opts}});
+  sel=qs.map(()=>-1);
+  $("quiz").innerHTML=qs.map((x,k)=>`<div class="qq" id="q${k}"><span class="tag">${k+1} · ${esc(x.u)}</span><p>${esc(x.q)}</p><div class="o">${x.opts.map((o,j)=>`<button data-q="${k}" data-j="${j}">${esc(o.t)}</button>`).join("")}</div></div>`).join("");
+  $("res").textContent="";
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.q,j=+b.dataset.j;const box=$("q"+k);if(box.classList.contains("right")||box.classList.contains("wrong"))return;sel[k]=j;box.querySelectorAll("button").forEach((x,n)=>x.classList.toggle("sel",n===j))});
+$("check").onclick=()=>{
+  let ok=0;const miss=[];
+  qs.forEach((x,k)=>{const box=$("q"+k);box.classList.remove("right","wrong");if(sel[k]<0)return;const r=x.opts[sel[k]].ok;box.classList.add(r?"right":"wrong");if(r)ok++;else{miss.push(x.u);box.querySelectorAll("button").forEach((b,n)=>{if(x.opts[n].ok)b.classList.add("ans")})}});
+  const blank=sel.filter(v=>v<0).length;
+  const rep=[...new Set(miss)];
+  $("res").textContent=`${ok} / ${qs.length}`+(blank?` · без ответа: ${blank}`:"")+(rep.length?` · повторить: ${rep.join(", ")}`:" · отлично!");
+};
+$("again").onclick=buildQuiz;
+buildQuiz();
+
+function beep(n){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=k%2?660:880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+k*0.28;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.start(t);o.stop(t+.25)}}catch(e){}}
+function render(){
+  const s=S[i],dur=s.m*60,txt=fmt(left);
+  $("digits").textContent=finished?"00:00":txt;
+  $("stage").textContent=finished?"Lesson complete!":s.n;
+  $("ru").textContent=finished?"Отличная работа. Merry Christmas!":s.d;
+  $("now").textContent=finished?"All steps done":`Step ${i+1} of ${S.length} · ${starts[i]}–${starts[i]+s.m} min`;
+  $("next").textContent=finished?"—":(S[i+1]?S[i+1].n+" · "+S[i+1].m+" min":"End of lesson");
+  let rest=finished?0:left;for(let k=i+1;k<S.length&&!finished;k++)rest+=S[k].m*60;
+  $("total").textContent=fmt(rest);
+  $("bar").style.width=(finished?100:(1-left/dur)*100)+"%";
+  const c=$("clock");c.classList.toggle("warn",!finished&&left<=60&&left>10);c.classList.toggle("alarm",!finished&&left<=10&&left>0);
+  $("play").textContent=run?"❚❚ Pause":"▶ Start";
+  document.querySelectorAll(".row").forEach((r,k)=>{r.classList.toggle("cur",!finished&&k===i);r.classList.toggle("done",finished||k<i)});
+  document.title=finished?"Test Prep Units 1–6":txt+" · "+s.n;
+  if(pip&&!pip.closed){const d=pip.document;d.getElementById("pd").textContent=finished?"00:00":txt;d.getElementById("pn").textContent=finished?"Done":s.n;d.getElementById("pd").style.color=left<=10?"#e23b3b":left<=60?"#ffcf3f":"#fff"}
+}
+function tick(){
+  if(!run)return;
+  left=(end-Date.now())/1000;
+  if(left<=0){
+    if(i<S.length-1){i++;left=S[i].m*60;end=Date.now()+left*1000;beep(3)}
+    else{left=0;run=false;finished=true;clearInterval(timer);beep(5)}
+  }
+  render();
+}
+function start(){if(finished)return;run=true;end=Date.now()+left*1000;clearInterval(timer);timer=setInterval(tick,250);beep(1);render()}
+function pause(){run=false;clearInterval(timer);render()}
+function go(k){finished=false;i=k;left=S[k].m*60;if(run)end=Date.now()+left*1000;render()}
+$("play").onclick=()=>run?pause():start();
+$("skip").onclick=()=>{if(i<S.length-1){go(i+1);beep(1)}};
+$("reset").onclick=()=>{pause();go(0)};
+$("plan").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)go(+r.dataset.k)});
+$("plan").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest(".row");if(r)go(+r.dataset.k)}});
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button,.row"))return;if(e.code==="Space"){e.preventDefault();run?pause():start()}else if(e.key==="ArrowRight"){$("skip").click()}});
+$("float").onclick=async()=>{
+  try{
+    if(!window.documentPictureInPicture)throw 0;
+    pip=await documentPictureInPicture.requestWindow({width:300,height:150});
+    pip.document.body.style.cssText="margin:0;background:#0f3b2e;color:#fff;font-family:Inter,sans-serif;display:grid;place-content:center;text-align:center;height:100vh";
+    pip.document.body.innerHTML='<div id="pn" style="font-size:16px;color:#bcd9cc"></div><div id="pd" style="font:700 64px/1 Barlow Condensed,Inter,sans-serif"></div>';
+    render();
+  }catch(err){$("msg").textContent="Плавающее окно здесь недоступно. Откройте страницу в отдельной вкладке Chrome на компьютере, или просто покажите эту вкладку в Meet."}
+};
+render();
+}
+</script>
+</body>
+</html>
