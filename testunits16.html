@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Units 1–6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, clear exam paper with a sporty scoreboard; no hints during the test.
+IDEA: an exam booklet in six parts with a match clock ticking in the header.
+PICTURE: the question sheet itself; at the end a result card like a final scoreboard.
+COLOUR and TYPE: pine #0f3b2e header, white paper, holly red #e23b3b accent, gold #ffcf3f for low time; Barlow Condensed + Inter.
+LAYOUT: sticky header with clock and parts, one part per screen, result card at the end.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f1f6f3,#08170f);--ink:light-dark(#0c231a,#eaf4ee);--muted:light-dark(#4d6b5d,#9fbdaf);--card:light-dark(#fff,#0f2a1f);--line:light-dark(#d2e3da,#1f4335);--board:#0f3b2e;--red:#e23b3b;--gold:#ffcf3f;--ok:#2e9a5e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:"Barlow Condensed",Inter,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.top{position:sticky;top:0;z-index:5;background:var(--board);color:#fff;padding:10px 0}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.logo{font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.clock{font-family:"Barlow Condensed";font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.clock.warn{color:var(--gold)}.clock.alarm{color:var(--red)}
+.parts{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.parts div{flex:1 0 auto;min-width:96px;text-align:center;font-size:13px;font-weight:700;padding:5px 8px;border-radius:20px;background:#1a4d3d;color:#bcd9cc}
+.parts .on{background:var(--red);color:#fff}.parts .ok{background:var(--ok);color:#fff}
+main{padding:20px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 4px}
+.muted{color:var(--muted)}
+button{font:700 17px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input{font:600 17px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.info div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.info b{display:block;font-family:"Barlow Condensed";font-size:22px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.qn{font-size:13px;font-weight:700;color:var(--muted)}
+.qt{font-weight:600;margin:2px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-height:46px;font-weight:600;text-align:left}
+.opts button.sel{background:var(--board);border-color:var(--board);color:#fff}
+.fill{width:min(100%,260px)}
+.slots{min-height:54px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:2px dashed var(--line);border-radius:12px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile{background:var(--board);color:#fff;min-height:44px;padding:0 12px;border-radius:10px;font-weight:600}
+.slots .tile{background:var(--red)}
+.clr{background:transparent;color:var(--muted);border:2px solid var(--line);min-height:40px;margin-top:8px;font-size:15px}
+.text{background:var(--bg);border-left:6px solid var(--red);border-radius:12px;padding:14px 18px;margin:10px 0 6px;line-height:1.7}
+.warnbox{margin-top:12px;font-weight:700;color:var(--red);min-height:24px}
+.rep{max-width:680px;margin:0 auto;border:4px solid var(--board);border-radius:22px;overflow:hidden;background:var(--card)}
+.rep header{background:var(--board);color:#fff;padding:16px 20px}
+.rep header h2{margin:0;color:var(--gold)}
+.rep .body{padding:16px 20px}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.badge{width:104px;height:104px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;font-family:"Barlow Condensed";font-size:34px;font-weight:700;line-height:1}
+.badge small{font-size:13px;font-family:Inter;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.kv small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.kv b{font-family:"Barlow Condensed";font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.mtr{height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:60px}
+.mtr i{display:block;height:100%;background:var(--ok)}
+.errs{font-size:14px;margin:6px 0 0;padding-left:18px}
+.errs li{margin:3px 0}
+.small{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.info,.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.lvl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hud"><div class="logo">TEST · Units 1–6</div><div class="clock" id="clock">45:00</div></div>
+  <div class="parts" id="parts"></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+{
+const TIME=45*60;
+// [unit, question, options (first = correct)]
+const PARTS=[
+ {id:"vocab",name:"1 · Vocabulary",ru:"Выбери правильное слово.",type:"pick",items:[
+  [1,"He’s from Brazil. He’s ___.",["Brazilian","Brazil","Brazilish"]],
+  [1,"She talks to everyone and smiles a lot. She’s very ___.",["friendly","quiet","busy"]],
+  [2,"A ___ flies planes.",["pilot","waiter","nurse"]],
+  [2,"A ___ brings food to your table in a restaurant.",["waiter","engineer","farmer"]],
+  [2,"I’ve got an exam tomorrow, so I need to ___ tonight.",["revise","fail","forget"]],
+  [2,"7:30 — It’s ___ seven.",["half past","half to","quarter past"]],
+  [3,"My phone battery is low. Where’s my ___?",["charger","keyboard","screen"]],
+  [3,"I listen to music with my ___.",["headphones","charger","laptop"]],
+  [3,"I go swimming ___ a week — on Monday and Thursday.",["twice","two","second"]],
+  [4,"You ___ eggs in hot water.",["boil","bake","cut"]],
+  [4,"Potatoes and onions are ___.",["vegetables","fruit","meat"]],
+  [5,"You can buy medicine at a ___.",["pharmacy","library","stadium"]],
+  [5,"I keep my clothes in a ___.",["wardrobe","fridge","cooker"]],
+  [6,"Your father’s father is your ___.",["grandfather","uncle","cousin"]],
+  [6,"My aunt’s son is my ___.",["cousin","nephew","brother"]]]},
+ {id:"gram",name:"2 · Grammar",ru:"Выбери правильный вариант.",type:"pick",items:[
+  [1,"I ___ from Russia.",["am","is","are"]],
+  [1,"My parents ___ teachers.",["are","is","am"]],
+  [1,"Is Leo your friend? — Yes, he ___.",["is","’s","does"]],
+  [1,"We ___ late. We’re on time!",["aren’t","isn’t","don’t"]],
+  [2,"My sister ___ in a shop.",["works","work","working"]],
+  [2,"He ___ coffee.",["doesn’t drink","don’t drink","doesn’t drinks"]],
+  [2,"Where ___ your grandparents live?",["do","does","are"]],
+  [2,"Does Anna like football? — No, she ___.",["doesn’t","don’t","isn’t"]],
+  [3,"Which sentence is correct?",["I always get up at seven.","I get always up at seven.","Always I get up at seven."]],
+  [3,"She is ___ tired after school.",["often","ever","once"]],
+  [3,"They ___ got a big house.",["have","has","are"]],
+  [3,"___ your brother got a bike?",["Has","Have","Does"]],
+  [4,"I’d like ___ apple, please.",["an","a","some"]],
+  [4,"We haven’t got ___ cheese.",["any","some","a"]],
+  [4,"How ___ sugar do you want?",["much","many","a lot"]],
+  [4,"There are ___ people in the park.",["a lot of","much","a"]],
+  [5,"___ there a cinema near here?",["Is","Are","Has"]],
+  [5,"This isn’t my phone. It’s ___.",["yours","your","you"]],
+  [6,"Where ___ you yesterday?",["were","was","did"]],
+  [6,"I ___ a great film last night.",["saw","seed","see"]]]},
+ {id:"fill",name:"3 · Fill in",ru:"Впиши одно слово. Глагол в скобках поставь в нужную форму.",type:"fill",items:[
+  [1,"___ your teacher English? — No, she’s Russian.",["is"]],
+  [2,"My dad ___ (watch) TV every evening.",["watches"]],
+  [3,"She ___ got two brothers.",["has"]],
+  [3,"He is ___ late. He is late 0% of the time.",["never"]],
+  [4,"Is there ___ milk in the fridge?",["any"]],
+  [5,"There ___ three bedrooms in my flat.",["are"]],
+  [5,"This is ___ bag. (Tom)",["tom's"]],
+  [6,"Yesterday I ___ (go) to the park.",["went"]],
+  [6,"We ___ (play) football last Saturday.",["played"]],
+  [6,"My grandparents ___ (be) at home last night.",["were"]]]},
+ {id:"fix",name:"4 · Correct sentence",ru:"Только одно предложение правильное. Найди его.",type:"pick",items:[
+  [2,"",["She works in a bank.","She work in a bank.","She working in a bank."]],
+  [2,"",["Does he like football?","Does he likes football?","Do he like football?"]],
+  [3,"",["Have you got a pet?","Do you got a pet?","Has you got a pet?"]],
+  [4,"",["How much money have you got?","How many money have you got?","How much moneys have you got?"]],
+  [4,"",["I’d like some water.","I’d like a water.","I’d like waters."]],
+  [5,"",["There are two cafés.","There is two cafés.","There are two café."]],
+  [5,"Whose is this bag?",["It’s mine.","It’s my.","It’s me."]],
+  [6,"",["I went to school.","I goed to school.","I wented to school."]]]},
+ {id:"order",name:"5 · Word order",ru:"Нажимай на слова по порядку и собери предложение.",type:"order",items:[
+  [2,"Does your brother play tennis?"],
+  [3,"I usually go to bed at ten."],
+  [3,"Have you got a laptop?"],
+  [4,"There isn’t any milk in the fridge."],
+  [5,"Is there a library near your house?"],
+  [6,"We were at the stadium yesterday."]]},
+ {id:"read",name:"6 · Reading",ru:"Прочитай текст и выбери True или False.",type:"pick",text:"My name is Pablo and I’m from Valencia in Spain. I’m twelve. My dad is a doctor and my mum is a teacher. I’ve got one sister, Lucía. She’s sixteen and she’s very clever. I usually get up at half past seven and go to school by bus. I love football and I play every Saturday. I don’t like fish, but I eat a lot of vegetables. Last summer we were in London for a week. We went to a big museum and I bought a toy red bus for my bedroom shelf!",items:[
+  ["R","Pablo is from Spain.",["True","False"]],
+  ["R","Pablo’s mum is a doctor.",["False","True"]],
+  ["R","Lucía is older than Pablo.",["True","False"]],
+  ["R","Pablo plays football every day.",["False","True"]],
+  ["R","Pablo doesn’t like fish.",["True","False"]],
+  ["R","The family were in London for a month.",["False","True"]]]}
+];
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]/g,"").replace(/\s+/g," ").trim();
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const total=PARTS.reduce((a,p)=>a+p.items.length,0);
+const St={name:"",part:-1,t0:0,end:0,timer:null,ans:PARTS.map(p=>p.items.map(()=>null)),done:false,warned:false};
+PARTS.forEach(p=>{if(p.type==="pick")p.view=p.items.map(it=>shuf(it[2]));if(p.type==="order")p.view=p.items.map(it=>shuf(it[1].split(" ")))});
+
+function hud(){
+  document.getElementById("parts").innerHTML=PARTS.map((p,k)=>`<div class="${St.done||k<St.part?"ok":k===St.part?"on":""}">${esc(p.name)}</div>`).join("");
+}
+function tick(){
+  const left=(St.end-Date.now())/1000,c=document.getElementById("clock");
+  c.textContent=fmt(left);c.className="clock"+(left<=60?" alarm":left<=300?" warn":"");
+  if(left<=0&&!St.done){clearInterval(St.timer);finish(true)}
+}
+function start(){
+  app.innerHTML=`<div class="card"><h1>Test: Units 1–6</h1>
+  <p>Грамматика и лексика юнитов 1–6 учебника Empower A2. 6 частей, ${total} заданий, <b>45 минут</b>.</p>
+  <div class="info"><div><b>${total}</b>заданий</div><div><b>45 мин</b>на весь тест</div><div><b>6 частей</b>по порядку</div></div>
+  <p class="muted">Во время теста подсказок нет. После каждой части нажми «Дальше»: вернуться к ней будет нельзя. Когда время кончится, тест закончится сам. В конце появится результат: сделай скриншот и отправь Арине.</p>
+  <label for="nm"><b>Как тебя зовут?</b></label><div class="row"><input id="nm" autocomplete="off" placeholder="Имя"><button id="go" disabled>Начать тест</button></div></div>`;
+  const nm=document.getElementById("nm"),go=document.getElementById("go");
+  nm.oninput=()=>go.disabled=nm.value.trim().length<2;
+  nm.onkeydown=e=>{if(e.key==="Enter"&&!go.disabled)go.click()};
+  go.onclick=()=>{St.name=nm.value.trim().slice(0,30);St.t0=Date.now();St.end=St.t0+TIME*1000;St.timer=setInterval(tick,500);tick();show(0)};
+  hud();
+}
+function show(k){
+  St.part=k;St.warned=false;hud();window.scrollTo(0,0);
+  const p=PARTS[k],A=St.ans[k];
+  let h=`<div class="card"><h2>${esc(p.name)}</h2><p class="muted" style="margin:0 0 8px">${esc(p.ru)}</p>`;
+  if(p.text)h+=`<div class="text">${esc(p.text)}</div>`;
+  p.items.forEach((it,i)=>{
+    const n=`<div class="qn">${i+1} / ${p.items.length}</div>`;
+    if(p.type==="pick")h+=`<div class="q">${n}${it[1]?`<div class="qt">${esc(it[1])}</div>`:""}<div class="opts">${p.view[i].map((o,j)=>`<button data-i="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+    else if(p.type==="fill"){const parts=it[1].split("___");h+=`<div class="q">${n}<div class="qt">${esc(parts[0])}<input class="fill" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ответ ${i+1}">${esc(parts[1]||"")}</div></div>`}
+    else h+=`<div class="q">${n}<div class="slots" id="s${i}"></div><div class="tiles" id="t${i}"></div><button class="clr" data-c="${i}">Сбросить</button></div>`;
+  });
+  h+=`<div class="row"><button id="nx">${k<PARTS.length-1?"Дальше →":"Закончить тест"}</button></div><div class="warnbox" id="wb"></div></div>`;
+  app.innerHTML=h;
+  if(p.type==="pick")app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;A[i]=b.dataset.o;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))});
+  if(p.type==="fill")app.querySelectorAll(".fill").forEach(inp=>inp.oninput=()=>{A[+inp.dataset.i]=inp.value.trim()||null});
+  if(p.type==="order"){
+    const picked=p.items.map(()=>[]);
+    const draw=i=>{const pool=p.view[i].map((w,k)=>({w,k}));const used=picked[i];
+      document.getElementById("s"+i).innerHTML=used.map((k,j)=>`<button class="tile" data-i="${i}" data-j="${j}">${esc(p.view[i][k])}</button>`).join("");
+      document.getElementById("t"+i).innerHTML=pool.filter(x=>!used.includes(x.k)).map(x=>`<button class="tile" data-i="${i}" data-k="${x.k}">${esc(x.w)}</button>`).join("");
+      A[i]=used.length===p.view[i].length?used.map(k=>p.view[i][k]).join(" "):null};
+    p.items.forEach((_,i)=>draw(i));
+    app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.c!==undefined){picked[+b.dataset.c]=[];draw(+b.dataset.c);return}
+      if(!b.classList.contains("tile"))return;const i=+b.dataset.i;
+      if(b.dataset.k!==undefined)picked[i].push(+b.dataset.k);else picked[i].splice(+b.dataset.j,1);draw(i)});
+  }
+  document.getElementById("nx").onclick=()=>{
+    const blank=A.filter(v=>v==null).length;
+    if(blank&&!St.warned){St.warned=true;document.getElementById("wb").textContent=`Без ответа: ${blank}. Нажми ещё раз, если всё равно хочешь идти дальше.`;return}
+    if(k<PARTS.length-1)show(k+1);else finish(false);
+  };
+}
+function correct(p,i){const it=p.items[i];return p.type==="pick"?it[2][0]:p.type==="fill"?it[2][0]:it[1]}
+function check(p,i,a){
+  if(a==null)return false;const it=p.items[i];
+  if(p.type==="pick")return a===it[2][0];
+  if(p.type==="fill")return it[2].some(x=>norm(x)===norm(a));
+  return norm(a)===norm(it[1]);
+}
+function finish(timeout){
+  St.done=true;clearInterval(St.timer);hud();document.getElementById("clock").textContent="FINISH";document.getElementById("clock").className="clock";window.scrollTo(0,0);
+  const used=Math.min(TIME,Math.round((Date.now()-St.t0)/1000));
+  let score=0;const byPart=[],byUnit={},errs=[];
+  PARTS.forEach((p,k)=>{let s=0;p.items.forEach((it,i)=>{const ok=check(p,i,St.ans[k][i]);const u=it[0];byUnit[u]=byUnit[u]||{s:0,t:0};byUnit[u].t++;if(ok){s++;byUnit[u].s++}else errs.push({p:p.name.split(" · ")[1],q:it[1]||"Correct sentence",a:St.ans[k][i],c:correct(p,i)})});byPart.push(s);score+=s});
+  const pct=Math.round(score/total*100);
+  const L=pct>=90?["A2","Отлично: материал юнитов 1–6 усвоен уверенно."]:pct>=75?["A1+ / A2","Хорошо: основа есть, несколько тем стоит повторить."]:pct>=55?["A1+","Неплохо, но есть пробелы в части тем."]:pct>=35?["A1","Нужно повторить грамматику юнитов 1–6."]:["ниже A1","Темы юнитов 1–6 пока не усвоены, нужно пройти их заново."];
+  const units=[1,2,3,4,5,6].map(u=>({u,...byUnit[u]})).filter(x=>x.t);
+  const weak=units.filter(x=>x.s/x.t<0.7).map(x=>"Unit "+x.u);if(byUnit.R.s/byUnit.R.t<0.7)weak.push("Reading");
+  const d=new Date(),date=d.toLocaleDateString("ru-RU"),time=d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const code=(St.name+date+score+used).split("").reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,11).toString(36).toUpperCase().slice(0,6);
+  app.innerHTML=`<div class="rep"><header><h2>Result · Test Units 1–6</h2><div>${esc(St.name)} · ${date}, ${time}${timeout?" · время вышло":""}</div></header><div class="body">
+  <div class="lvl"><div class="badge">${esc(L[0])}<small>уровень</small></div><div><b style="font-size:20px">${score} / ${total} · ${pct}%</b><br>${esc(L[1])}</div></div>
+  <div class="kv"><div><small>Баллы</small><b>${score}/${total}</b></div><div><small>Процент</small><b>${pct}%</b></div><div><small>Время</small><b>${fmt(used)}</b></div></div>
+  <table><thead><tr><th>Часть</th><th class="n">Баллы</th></tr></thead><tbody>${PARTS.map((p,k)=>`<tr><td>${esc(p.name)}</td><td class="n">${byPart[k]} / ${p.items.length}</td></tr>`).join("")}</tbody></table>
+  <table style="margin-top:12px"><thead><tr><th>Юнит</th><th></th><th class="n">Верно</th></tr></thead><tbody>${units.map(x=>`<tr><td>Unit ${x.u}</td><td style="width:45%"><div class="mtr"><i style="width:${Math.round(x.s/x.t*100)}%"></i></div></td><td class="n">${x.s} / ${x.t}</td></tr>`).join("")}<tr><td>Reading</td><td><div class="mtr"><i style="width:${Math.round(byUnit.R.s/byUnit.R.t*100)}%"></i></div></td><td class="n">${byUnit.R.s} / ${byUnit.R.t}</td></tr></tbody></table>
+  <p style="margin:12px 0 0"><b>Повторить:</b> ${weak.length?esc(weak.join(", ")):"все юниты на хорошем уровне!"}</p>
+  ${errs.length?`<p style="margin:10px 0 0"><b>Ошибки (${errs.length}):</b></p><ul class="errs">${errs.map(e=>`<li>${esc(e.p)}: ${esc(e.q)} → ${e.a==null?"нет ответа":"«"+esc(e.a)+"»"} · верно «${esc(e.c)}»</li>`).join("")}</ul>`:""}
+  <p class="small">Уровень примерный: он показывает, как усвоены грамматика и лексика юнитов 1–6, а не полный уровень языка (без аудирования, письма и речи). Номер отчёта: ${code}</p></div></div>
+  <p class="muted" style="text-align:center">Сделай скриншот результата и отправь Арине 📸</p>`;
+}
+start();
+}
+</script>
+</body>
+</html>
