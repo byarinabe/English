@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The best! Игра на превосходную степень</title>
+<style>
+:root{--bg:#FBF8F1;--ink:#1E2A44;--txt:#33415C;--mut:#5B6B80;--acc:#F4A340;--acc2:#A8500F;--ok:#1D6B4F;--okbg:#DDF1E7;--bad:#8A2B2B;--badbg:#F8DEDE;--card:#FFFDF8;--line:#D7E0EA;--alt:#EAF1F7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Nunito","Segoe UI",Arial,sans-serif;color:var(--txt);font-size:18px}
+header{background:var(--ink);color:#FBF8F1;padding:18px 20px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:#C9D6E6;font-size:16px}
+.score{float:right;background:#2E3D5C;border-radius:20px;padding:6px 14px;font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;background:var(--alt)}
+nav button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--ink);color:#FBF8F1;border-color:var(--ink)}
+nav button.done{border-color:var(--ok)}
+nav button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:860px;margin:0 auto;padding:20px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.instr{background:#FDE7CC;border-left:6px solid var(--acc);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:var(--ink)}
+h2{color:var(--ink);margin:0 0 10px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;min-height:110px}
+.lcard.open{border-color:var(--ok);background:#F4FBF7}
+.lcard b{color:var(--ink);font-size:20px}
+.lcard .back{display:none;margin-top:8px}
+.lcard.open .back{display:block}
+.ex{color:var(--ok);font-weight:700}
+.q{font-size:24px;color:var(--ink);font-weight:800;margin:6px 0}
+.hint{color:var(--mut);font-size:16px;margin-bottom:10px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:19px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--acc)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:12px;font-weight:700;min-height:26px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.btn{background:var(--ink);color:#FBF8F1;border:none;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;margin-top:12px}
+.btn.sec{background:var(--alt);color:var(--ink)}
+input[type=text]{font:inherit;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;max-width:360px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.lives{font-size:24px}
+.wrongsent{color:var(--bad);font-size:21px;font-weight:700;text-decoration:line-through}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:16px}
+.mist li{margin-bottom:6px;font-size:16px}
+.speak{border:none;background:var(--alt);border-radius:8px;padding:4px 8px;cursor:pointer;font-size:16px}
+</style>
+</head>
+<body>
+<header><span class="score">⭐ <span id="pts">0</span></span><h1>The best! 🥇</h1><p>Превосходная степень: the -est, the most, the best · около 10 минут</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const LEARN=[
+["самый = the -est","Короткие слова: tall → the tallest, old → the oldest, fast → the fastest","The giraffe is the tallest animal."],
+["Удвоение и -y","big → the biggest, hot → the hottest, happy → the happiest, funny → the funniest","This is the biggest room in my house."],
+["Длинные слова: the most","interesting → the most interesting, beautiful → the most beautiful","Maths is the most interesting subject for me."],
+["Исключения","good → the best, bad → the worst","Football is the best sport!"],
+["Всегда the + где","in my family, in my class, in the world","My dad is the tallest in my family."]
+];
+const FORMS=[
+["tall","самый высокий","the tallest",["the taller","the most tall"]],
+["big","самый большой","the biggest",["the bigest","the most big"]],
+["happy","самый счастливый","the happiest",["the happyest","the most happy"]],
+["good","самый лучший","the best",["the goodest","the most good"]],
+["bad","самый плохой","the worst",["the baddest","the most bad"]],
+["beautiful","самый красивый","the most beautiful",["the beautifulest","the more beautiful"]],
+["fast","самый быстрый","the fastest",["the most fast","the faster"]],
+["interesting","самый интересный","the most interesting",["the interestingest","the more interesting"]]
+];
+const SPELL=[
+["old","самый старый","the oldest"],["hot","самый жаркий","the hottest"],["funny","самый смешной","the funniest"],["nice","самый приятный","the nicest"],["difficult","самый трудный","the most difficult"]
+];
+const SENT=[
+["I am ___ person in my class.","Я самый высокий в классе.","the tallest",["taller","tallest"]],
+["Grandpa took us to the ___ restaurant in town.","Дедушка повёл нас в лучший ресторан города.","best",["better","good"]],
+["The cheetah is ___ land animal.","Гепард — самое быстрое животное на суше.","the fastest",["the faster","the most fast"]],
+["The blue whale is ___ animal in the world.","Синий кит — самое большое животное в мире.","the biggest",["the bigger","the most big"]],
+["Maths is ___ subject for me.","Математика — самый интересный предмет для меня.","the most interesting",["the interestingest","more interesting"]],
+["My dad is ___ in my family.","Папа самый весёлый в семье.","the funniest",["the funnyest","the most funny"]],
+["It was ___ day of my life.","Это был худший день в моей жизни.","the worst",["the baddest","the most bad"]],
+["My sister ___ the youngest in our family.","Сестра самая младшая в семье.","is",["are","am"]]
+];
+const FIX=[];
+const LEVELS=[
+{id:"learn",name:"1. Learn"},{id:"forms",name:"2. Форма"},{id:"spell",name:"3. Напиши"},
+{id:"sent",name:"4. Предложения"},{id:"boss",name:"5. Босс 👾"},{id:"report",name:"6. Отчёт"}
+];
+const S={cur:"learn",done:{},res:{},pts:0,mist:[],seen:new Set(),lives:3,bossTries:0,name:""};
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(/___/g,"blank"));u.lang="en-GB";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function addPts(n){S.pts+=n;document.getElementById("pts").textContent=S.pts}
+function logMist(level,q,chose,right){q=q.replace(" → ?","");const k=level+"|"+q+"|"+chose;if(S.seen.has(k))return;S.seen.add(k);S.mist.push({level,q,chose,right})}
+function unlocked(i){return i===0||S.done[LEVELS[i-1].id]}
+function nav(){const n=document.getElementById("nav");n.innerHTML="";LEVELS.forEach((l,i)=>{const b=document.createElement("button");b.textContent=(unlocked(i)?"":"🔒 ")+l.name+(S.done[l.id]?" ✓":"");b.disabled=!unlocked(i);if(S.cur===l.id)b.className="on";else if(S.done[l.id])b.className="done";b.onclick=()=>go(l.id);n.appendChild(b)})}
+function go(id){S.cur=id;nav();({learn:learn,forms:()=>choiceLevel("forms"),spell:spellLevel,sent:()=>choiceLevel("sent"),fix:()=>choiceLevel("fix"),boss:boss,report:report})[id]();window.scrollTo(0,0)}
+function finish(id,right,total){S.done[id]=true;S.res[id]=[right,total];const i=LEVELS.findIndex(l=>l.id===id);nav();const m=document.getElementById("main");m.insertAdjacentHTML("beforeend",`<div class="box"><h2>Уровень пройден! 🎉</h2><p>Верно с первого раза: <b>${right} из ${total}</b>.</p><button class="btn" id="nx">Дальше: ${esc(LEVELS[i+1].name)} →</button></div>`);document.getElementById("nx").onclick=()=>go(LEVELS[i+1].id)}
+
+function learn(){const m=document.getElementById("main");const opened=new Set();
+m.innerHTML=`<div class="instr">Нажми на каждую карточку, прочитай правило и пример. Кнопка 🔊 читает пример вслух. Когда откроешь все 5 карточек, откроется следующий уровень.</div><div class="bar"><i id="lb" style="width:0"></i></div><p id="lc">Открыто: 0 из ${LEARN.length}</p><div class="grid" id="g"></div>`;
+const g=document.getElementById("g");LEARN.forEach((c,i)=>{const d=document.createElement("div");d.className="lcard";d.innerHTML=`<b>${c[0]}</b><div class="back"><p>${c[1]}</p><p class="ex">${c[2]} <button class="speak" title="Слушать">🔊</button></p></div>`;
+d.onclick=e=>{if(e.target.classList.contains("speak")){say(d.querySelector(".ex").textContent.replace("🔊",""));return}d.classList.add("open");if(!opened.has(i)){opened.add(i);addPts(1)}document.getElementById("lb").style.width=(opened.size/LEARN.length*100)+"%";document.getElementById("lc").textContent=`Открыто: ${opened.size} из ${LEARN.length}`;if(opened.size===LEARN.length&&!S.done.learn)finish("learn",LEARN.length,LEARN.length)};g.appendChild(d)})}
+
+function makeQ(kind,item){
+if(kind==="forms")return{text:`${item[0]} → ?`,hint:`Подсказка: «${item[1]}»`,right:item[2],opts:shuf([item[2],...item[3]]),label:"Форма",key:item[0]};
+if(kind==="sent")return{text:item[0],hint:`По-русски: ${item[1]}`,right:item[2],opts:shuf([item[2],...item[3]]),label:"Предложения",key:item[0]};
+if(kind==="fix")return{text:item[0],wrong:true,hint:"В предложении ошибка. Выбери правильный вариант.",right:item[1],opts:shuf([item[1],...item[2]]),label:"Ошибка",key:item[0]};
+if(kind==="spell")return{text:`${item[0]} → ?`,hint:`Подсказка: «${item[1]}». Напиши вместе с the.`,right:item[2],typed:true,label:"Напиши",key:item[0]}}
+function norm(t){return t.trim().toLowerCase().replace(/\s+/g," ")}
+
+function renderQ(q,box,onDone){
+box.innerHTML=`${q.wrong?`<p class="wrongsent">${esc(q.text)}</p>`:`<p class="q">${esc(q.text)} <button class="speak" title="Слушать">🔊</button></p>`}<p class="hint">${esc(q.hint)}</p>`+
+(q.typed?`<input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Пиши здесь"><br><button class="btn" id="chk">Проверить</button>`:`<div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`)+`<div class="fb" id="fb"></div>`;
+const sp=box.querySelector(".speak");if(sp)sp.onclick=()=>say(q.text);
+const fb=box.querySelector("#fb");let answered=false;
+function after(ok,chose){answered=true;if(ok){fb.className="fb ok";fb.textContent="Верно! 👍";addPts(2)}else{fb.className="fb no";fb.textContent="Неверно. Правильно: "+q.right;logMist(q.label,q.text,chose,q.right)}
+const b=document.createElement("button");b.className="btn";b.textContent="Дальше →";b.onclick=()=>onDone(ok);box.appendChild(b);b.focus()}
+if(q.typed){const ti=box.querySelector("#ti");ti.focus();const chk=()=>{if(answered)return;const v=ti.value;if(!norm(v))return;ti.disabled=true;box.querySelector("#chk").disabled=true;after(norm(v)===norm(q.right),v.trim())};box.querySelector("#chk").onclick=chk;ti.onkeydown=e=>{if(e.key==="Enter")chk()}}
+else box.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{if(answered)return;const ok=btn.textContent===q.right;btn.classList.add(ok?"right":"wrong");if(!ok)box.querySelectorAll(".opt").forEach(x=>{if(x.textContent===q.right)x.classList.add("right")});after(ok,btn.textContent)})}
+
+const INSTR={forms:"Выбери, как сказать «самый». Под словом есть перевод-подсказка. Только один вариант верный.",sent:"Вставь слово в предложение. Перевод подскажет смысл. Только один вариант верный.",fix:"Красное предложение с ошибкой. Выбери, как сказать правильно.",spell:"Напиши «самый» сам, вместе с the: the oldest, the most difficult. Нажми «Проверить» или Enter."};
+function runList(id,qs){const m=document.getElementById("main");let i=0,right=0;
+m.innerHTML=`<div class="instr">${INSTR[id]}</div><div class="bar"><i id="pb" style="width:0"></i></div><p id="pc"></p><div class="box" id="qb"></div>`;
+const step=()=>{if(i>=qs.length){document.getElementById("qb").remove();finish(id,right,qs.length);return}document.getElementById("pb").style.width=(i/qs.length*100)+"%";document.getElementById("pc").textContent=`Вопрос ${i+1} из ${qs.length}`;renderQ(qs[i],document.getElementById("qb"),ok=>{if(ok)right++;i++;step()})};step()}
+function choiceLevel(id){const src={forms:FORMS,sent:SENT,fix:FIX}[id];runList(id,shuf(src).map(x=>makeQ(id,x)))}
+function spellLevel(){runList("spell",shuf(SPELL).map(x=>makeQ("spell",x)))}
+
+function boss(){const m=document.getElementById("main");S.lives=3;S.bossTries++;
+const pool=shuf([...shuf(FORMS).slice(0,2).map(x=>makeQ("forms",x)),...shuf(SPELL).slice(0,1).map(x=>makeQ("spell",x)),...shuf(SENT).slice(0,3).map(x=>makeQ("sent",x))]).map(q=>Object.assign(q,{label:"Босс · "+q.label}));
+let i=0,right=0;
+m.innerHTML=`<div class="instr">Босс 👾: 6 вопросов из всех уровней. У тебя 3 жизни. Если потеряешь все, босс начнётся заново.</div><p class="lives" id="lv"></p><div class="bar"><i id="pb" style="width:0"></i></div><div class="box" id="qb"></div>`;
+const lv=()=>document.getElementById("lv").textContent="Жизни: "+"❤️".repeat(S.lives)+"🤍".repeat(3-S.lives)+`   Вопрос ${Math.min(i+1,6)} из 6`;
+const step=()=>{lv();if(i>=pool.length){document.getElementById("qb").remove();S.bossLives=S.lives;addPts(10);finish("boss",right,pool.length);return}document.getElementById("pb").style.width=(i/pool.length*100)+"%";
+renderQ(pool[i],document.getElementById("qb"),ok=>{if(ok)right++;else S.lives--;i++;if(S.lives<=0){document.getElementById("qb").innerHTML=`<h2>Босс победил 😵</h2><p>Ничего страшного! Повтори правила и попробуй ещё раз.</p><button class="btn" id="again">Сразиться снова</button> <button class="btn sec" id="rules">Посмотреть правила</button>`;document.getElementById("again").onclick=boss;document.getElementById("rules").onclick=()=>go("learn");document.getElementById("lv").textContent="Жизни: 🤍🤍🤍";return}step()})};step()}
+
+function report(){const m=document.getElementById("main");const d=new Date();const date=d.toLocaleDateString("ru-RU");
+const rows=LEVELS.filter(l=>S.res[l.id]).map(l=>`<tr><td>${esc(l.name)}</td><td>${S.res[l.id][0]} из ${S.res[l.id][1]}</td></tr>`).join("");
+const mist=S.mist.length?`<ol class="mist">${S.mist.map(x=>`<li><b>${esc(x.level)}:</b> ${esc(x.q)} → выбрал «${esc(x.chose)}», верно «${esc(x.right)}»</li>`).join("")}</ol>`:"<p>Ошибок не было 🎉</p>";
+m.innerHTML=`<div class="box"><h2>Отчёт 📋</h2><p>Имя: <input type="text" id="nm" placeholder="Напиши своё имя" value="${esc(S.name)}"></p><p>Дата: <b>${date}</b></p><p>Очки: <b>${S.pts}</b> · Жизни у босса: <b>${"❤️".repeat(S.bossLives||0)}</b> · Попыток босса: <b>${S.bossTries}</b></p><table><tr><th>Уровень</th><th>Верно с первого раза</th></tr>${rows}</table></div>
+<div class="box"><h2>Ошибки в игре: ${S.mist.length}</h2>${mist}</div>
+<div class="box"><h2>Устное задание 🗣️</h2><p>Подготовь 4 предложения <b>«The best in my family»</b>: кто самый высокий, кто самый весёлый, кто лучше всех играет в футбол, какой предмет самый интересный.</p><p class="ex">Например: My dad is the tallest in my family. My sister is the funniest. I am the best at football. Maths is the most interesting subject for me.</p><p>Скажи их вслух 2 раза дома, а в начале следующего урока расскажи учителю без текста.</p></div>
+<div class="instr"><b>Сделай скриншот этой страницы</b> (с прокруткой, если она длинная) и отправь учителю.</div>`;
+document.getElementById("nm").oninput=e=>S.name=e.target.value;S.done.report=true;nav()}
+go("learn");
+</script>
+</body>
+</html>
