@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE everyday learning for a 17-year-old: quick, clean, sporty, no cartoon
+   IDEA a word-order rail: every question runs Q → A → S → V like stations on one line
+   PICTURE the live task card; built questions light up in the four QASI colours
+   COLOUR white or night ground, black ink; cobalt Q, vermilion A, amber S, green V
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT one wide card under a short header; on phones tiles wrap, buttons full width */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f1f2f4);--mut:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e3e4e7,#2a2e36);--card:light-dark(#f4f5f7,#161a21);--Q:light-dark(#2344ff,#7088ff);--A:light-dark(#e63a12,#ff7a55);--S:#ffb400;--V:light-dark(#0a8f4e,#3ccf87);--ok:light-dark(#0a8f4e,#3ccf87);--bad:light-dark(#d4202b,#ff6670)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--Q);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink);padding:22px max(5vw,16px) 6px;max-width:1000px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+.rail{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rail span{padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;color:#fff}
+.rail .S{color:#111}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.modes button{border:2px solid var(--line);background:none;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;display:flex;gap:8px;align-items:center}
+.modes button small{color:var(--mut);font-weight:500;font-size:13px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes button[aria-pressed=true] small{color:inherit;opacity:.7}
+.Qb{background:var(--Q)}.Ab{background:var(--A)}.Sb{background:var(--S)}.Vb{background:var(--V)}
+</style>
+<header class="top">
+  <h1>Question Builder</h1>
+  <p>Общие и специальные вопросы в Present Simple. Порядок слов в вопросе всегда один и тот же:</p>
+  <div class="rail" aria-label="Формула QASI"><span class="Qb">Q · вопр. слово</span><span class="Ab">A · do / does</span><span class="Sb S">S · кто</span><span class="Vb">V · глагол без -s</span></div>
+  <nav class="modes" id="modes" aria-label="Задание"></nav>
+</header>
+
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(5vw,16px) 48px}
+.game{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:440px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--mut)}
+.bar b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums;margin-left:4px}
+.prog{display:flex;gap:4px;flex:1 1 160px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.bad{background:var(--bad)}.prog i.cur{background:var(--ink)}
+.task{font-size:14px;color:var(--mut);margin:0}
+.q{font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+.q .gap{display:inline-block;min-width:3.4em;border-bottom:4px solid var(--ink);text-align:center}
+.ans{font-size:18px;margin:0;color:var(--mut)}
+.ans b{color:var(--ink)}
+.line{min-height:76px;border:2px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg)}
+.line:empty::before{content:"Нажимай на слова по порядку";color:var(--mut);font-size:15px;padding-left:4px}
+.line.ok{border-style:solid;border-color:var(--ok)}.line.bad{border-style:solid;border-color:var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.tile{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:48px;font-size:20px;font-weight:700;transition:transform .12s}
+.tile:hover:not(:disabled){border-color:var(--ink)}
+.tile:active:not(:disabled){transform:scale(.96)}
+.tile:disabled{cursor:default}
+.tile.q{border-color:var(--Q)}.tile.a{border-color:var(--A)}.tile.s{border-color:var(--S)}.tile.v{border-color:var(--V)}
+.tile.x{border-color:var(--bad);text-decoration:line-through}
+.qm{font-size:24px;font-weight:800;color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:60px;font-size:20px;font-weight:700;text-align:left;display:flex;gap:12px;align-items:center;transition:transform .12s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt kbd{font:600 12px Archivo,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.fb{min-height:64px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fb p{margin:0;max-width:60ch}
+.v.ok{color:var(--ok);font-weight:800}.v.bad{color:var(--bad);font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:48px;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+@media(max-width:520px){.row .btn{flex:1 1 auto}}
+.cq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.cq span{padding:3px 10px;border-radius:8px;font-weight:700;color:#fff}
+.cq .s{color:#111}.cq .o{background:none;color:var(--ink);border:1px solid var(--line)}
+.cq .q{background:var(--Q)}.cq .a{background:var(--A)}.cq .s{background:var(--S)}.cq .v{background:var(--V)}
+.end .big{font-size:clamp(64px,10vw,104px);font-weight:800;font-stretch:112%;line-height:1}
+.end .big small{font-size:.35em;color:var(--mut)}
+.mist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mist li{background:var(--bg);border-radius:12px;padding:10px 14px;border-left:6px solid var(--bad)}
+.mist s{color:var(--bad)}.mist b{color:var(--ok)}
+.stamp{font-size:13px;color:var(--mut);margin:0}
+</style>
+<main class="wrap"><section class="game" id="game" aria-live="polite"></section></main>
+
+<script>
+{
+// Собери вопрос: токены "слово:тег", _ = пробел внутри плитки; x = лишнее слово-ловушка
+const BUILD=[
+ ['Where:q do:a you:s live:v','does'],['What_time:q does:a school:s start:v','starts'],
+ ['What_music:q does:a your_sister:s like:v','likes'],['How_often:q do:a you:s meet:v your_friends:o','does'],
+ ['Which_position:q does:a he:s play:v','plays'],['Why:q do:a they:s study:v English:o','does'],
+ ['What:q do:a you:s do:v at_the_weekend:o','does'],['Who:q lives:v with_you:o','does'],
+ ['Does:a your_brother:s play:v the_guitar:o','Do'],['Do:a your_parents:s work:v at_the_weekend:o','Does'],
+ ['How:q does:a she:s get:v to_school:o','gets'],['Who:q do:a you:s live:v with:o','does'],
+ ['When:q does:a the_match:s start:v','starts'],['How_many_lessons:q do:a you:s have:v on_Monday:o','does']];
+// Вопросительное слово: [вопрос, ответ, слово]
+const WORDS=[
+ ['___ do you get up?',"At 7 o'clock.",'What time'],['___ do you live with?','My parents and my sister.','Who'],
+ ['___ do you go on holiday?','We often go to Spain.','Where'],['___ do you like Spain?',"Because it's always sunny.",'Why'],
+ ['___ do you get to school?','I always walk.','How'],['___ do you go to the gym?','Three times a week.','How often'],
+ ['___ do you do on Sundays?',"I don't do much. I relax.",'What'],['___ team do you support?','Real Madrid.','Which'],
+ ['___ phone is this?',"It's my brother's.",'Whose'],['___ brothers do you have?','Two.','How many'],
+ ['___ do you go to bed?','Usually late, around midnight.','When'],['___ does your sister live?','In London.','Where'],
+ ['___ cooks dinner in your family?','My mum does.','Who'],['___ does he go to the gym?','Because he wants to be strong.','Why'],
+ ['___ you like pizza?','Yes, I do.','Do'],['___ your brother play the guitar?',"No, he doesn't.",'Does'],
+ ['___ they live near you?','Yes, they do.','Do'],['___ the film start?','At 8 pm.','What time']];
+const ALLW=['What','What time','When','Where','Who','Why','How','How often','How many','Which','Whose','Do','Does'];
+const CLASH={'What time':['When'],'When':['What time'],'Do':['Does'],'Does':['Do']};
+const MEAN={'What':'что — вещь или действие','What time':'во сколько — время по часам','When':'когда — время вообще','Where':'где, куда — место','Who':'кто, с кем — человек','Why':'почему — причина, ответ с because','How':'как — способ','How often':'как часто — always, twice a week','How many':'сколько — количество','Which':'какой из нескольких — выбор','Whose':'чей — владелец','Do':'общий вопрос с I, you, we, they — ответ Yes / No','Does':'общий вопрос с he, she, it — ответ Yes / No'};
+// Найди ошибку: [верный, неверный, неверный, почему]
+const FIX=[
+ ['Where do you live?','Where you live?','Where does you live?','Нужен помощник do, а с you — именно do.'],
+ ['Does she like coffee?','Does she likes coffee?','Do she like coffee?','С she — does, а глагол без -s: -s уже «ушла» в does.'],
+ ['What time does he get up?','What time do he get up?','What time does he gets up?','He → does, глагол get без -s.'],
+ ["Why don't you like football?","Why you don't like football?","Why doesn't you like football?",'В отрицательном вопросе don\'t стоит сразу после Why, перед you.'],
+ ['Who lives with you?','Who live with you?','Who do you lives with?','Who — подлежащее: do не нужен, у глагола остаётся -s.'],
+ ['How often do you play tennis?','How often you play tennis?','How often do you plays tennis?','После How often нужен do, глагол без -s.'],
+ ['Does your brother work?','Do your brother work?','Does your brother works?','Your brother = he → does + work.'],
+ ['What does she do at the weekend?','What does she does at the weekend?','What she does at the weekend?','Does + she + do: второй глагол без -s.'],
+ ['Which team do they support?','Which team they support?','Which team does they support?','They → do, и do стоит перед they.'],
+ ['How do you get to school?','How you get to school?','How do you gets to school?','Q + do + you + get: без помощника нельзя, -s не нужна.']];
+const MODES=[{id:'build',n:'Собери вопрос'},{id:'word',n:'Вопросительное слово'},{id:'fix',n:'Найди ошибку'}];
+const LEN=8;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let best={};try{best=JSON.parse(localStorage.getItem('qb-best')||'{}')}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('qb-best',JSON.stringify(best))}catch(e){}};
+const toks=s=>s.split(' ').map(p=>{const[t,g]=p.split(':');return{t:t.replace(/_/g,' '),g}});
+
+function mkBuild(it){
+  const right=toks(it[0]);
+  const tiles=shuf([...right.map(x=>({...x})),{t:it[1],g:'x'}]).map((x,i)=>({...x,id:i}));
+  return {kind:'build',src:it,right,tiles,chosen:[]};
+}
+function mkWord(it){
+  const [q,a,w]=it,bad=CLASH[w]||[];
+  const pool=shuf(ALLW.filter(x=>x!==w&&!bad.includes(x)));
+  let opts=[w];
+  if(w==='Do'||w==='Does')opts.push(w==='Do'?'Does':'Do');
+  for(const x of pool){if(opts.length>=4)break;if(!opts.includes(x))opts.push(x)}
+  return {kind:'word',src:it,ans:w,opts:shuf(opts)};
+}
+function mkFix(it){return {kind:'fix',src:it,ans:it[0],opts:shuf(it.slice(0,3))}}
+const make=(m,it)=>m==='build'?mkBuild(it):m==='word'?mkWord(it):mkFix(it);
+const SRC={build:BUILD,word:WORDS,fix:FIX};
+
+let st={};
+function start(mode,list){
+  st={mode,i:0,score:0,streak:0,top:0,res:[],done:false,
+      qs:list||shuf(SRC[mode]).slice(0,LEN).map(it=>make(mode,it))};
+  renderModes();show();
+}
+function renderModes(){
+  $('#modes').innerHTML=MODES.map(m=>`<button type="button" data-m="${m.id}" aria-pressed="${st.mode===m.id}">${m.n}${best[m.id]!=null?`<small>рекорд ${best[m.id]}/${LEN}</small>`:''}</button>`).join('');
+}
+function head(){
+  const p=st.qs.map((_,i)=>`<i class="${i<st.res.length?(st.res[i].ok?'ok':'bad'):i===st.i?'cur':''}"></i>`).join('');
+  return `<div class="bar"><span>Задание<b>${Math.min(st.i+1,st.qs.length)}/${st.qs.length}</b></span><div class="prog">${p}</div><span>Серия<b>${st.streak}</b></span></div>`;
+}
+const colored=right=>`<div class="cq">${right.map(x=>`<span class="${x.g}">${esc(x.t)}</span>`).join('')}<span class="o">?</span></div>`;
+
+function show(){
+  const q=st.qs[st.i];st.answered=false;
+  let body='';
+  if(q.kind==='build'){
+    body=`<p class="task">Собери вопрос. Одно слово лишнее.</p>
+     <div class="line" id="line"></div><div class="pool" id="pool"></div>
+     <div class="row"><button class="btn" id="check" type="button" disabled>Проверить</button><button class="btn ghost" id="reset" type="button">Сбросить</button></div>`;
+  }else if(q.kind==='word'){
+    body=`<p class="task">Какое слово пропущено? Подсказка — в ответе.</p>
+     <p class="q">${esc(q.src[0]).replace('___','<span class="gap">?</span>')}</p><p class="ans">— <b>${esc(q.src[1])}</b></p>
+     <div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join('')}</div>`;
+  }else{
+    body=`<p class="task">Только один вопрос написан без ошибок. Найди его.</p>
+     <div class="opts one">${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join('')}</div>`;
+  }
+  $('#game').innerHTML=head()+body+`<div class="fb" id="fb"></div>`;
+  if(q.kind==='build')drawBuild();
+}
+function drawBuild(){
+  const q=st.qs[st.i];
+  $('#line').innerHTML=q.chosen.map(id=>{const t=q.tiles[id];return `<button type="button" class="tile${st.answered?(' '+(t.g==='x'?'x':t.g)):''}" data-back="${id}" ${st.answered?'disabled':''}>${esc(t.t)}</button>`}).join('')+(q.chosen.length?'<span class="qm">?</span>':'');
+  $('#pool').innerHTML=q.tiles.filter(t=>!q.chosen.includes(t.id)).map(t=>`<button type="button" class="tile" data-add="${t.id}" ${st.answered?'disabled':''}>${esc(t.t)}</button>`).join('');
+  const c=$('#check');if(c)c.disabled=st.answered||!q.chosen.length;
+}
+function explainBuild(q){
+  const g=q.right.map(x=>x.g).join('');
+  if(!q.right.some(x=>x.g==='a'))return 'Who здесь — подлежащее (кто делает), поэтому do не нужен, а у глагола остаётся -s.';
+  if(q.right[0].g==='a')return `Общий вопрос: сразу ${esc(q.right[0].t)} → кто → глагол без -s.`;
+  return 'Вопросительное слово → do / does → кто → глагол без -s.';
+}
+function finishQ(ok,html){
+  const q=st.qs[st.i];st.answered=true;
+  if(ok){st.score++;st.streak++;st.top=Math.max(st.top,st.streak)}else st.streak=0;
+  const last=st.i===st.qs.length-1;
+  $('#fb').innerHTML=`<div>${html}</div><button class="btn" id="next" type="button">${last?'Итоги':'Дальше'} ↵</button>`;
+  $('#game .bar').outerHTML=head();
+  $('#next').focus({preventScroll:true});
+}
+function checkBuild(){
+  const q=st.qs[st.i];if(st.answered||!q.chosen.length)return;
+  const built=q.chosen.map(id=>q.tiles[id].t),want=q.right.map(x=>x.t);
+  const ok=built.join(' ')===want.join(' ');
+  const extra=q.chosen.map(id=>q.tiles[id]).find(t=>t.g==='x');
+  st.res.push({q,ok,pick:built.join(' ')+'?',want:want.join(' ')+'?'});
+  st.answered=true;drawBuild();
+  $('#line').classList.add(ok?'ok':'bad');
+  const msg=ok?`<p><span class="v ok">${rnd(['Точно.','Есть!','Чисто.','Верно.'])}</span> ${explainBuild(q)}</p>`
+   :`<p><span class="v bad">Не так.</span> ${extra?`Лишнее слово здесь — <b>${esc(extra.t)}</b>. `:''}${explainBuild(q)}</p>`;
+  finishQ(ok,msg+colored(q.right));
+}
+function pick(i){
+  const q=st.qs[st.i];if(st.answered||st.done||q.kind==='build')return;
+  const p=q.opts[i],ok=p===q.ans;
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
+  const why=q.kind==='word'?`<b>${esc(q.ans)}</b> — ${esc(MEAN[q.ans])}.`:esc(q.src[3]);
+  st.res.push({q,ok,pick:p,want:q.ans});
+  finishQ(ok,`<p><span class="v ${ok?'ok':'bad'}">${ok?rnd(['Точно.','Есть!','Верно.']):'Мимо.'}</span> ${why}</p>`);
+}
+function next(){if(!st.answered)return;if(st.i>=st.qs.length-1)return finish();st.i++;show()}
+function finish(){
+  st.done=true;
+  const n=st.res.length,sc=st.score;
+  const isBest=best[st.mode]==null||sc>best[st.mode];if(isBest){best[st.mode]=sc;saveBest()}
+  const bad=st.res.filter(r=>!r.ok);
+  const name=MODES.find(m=>m.id===st.mode).n,d=new Date();
+  const ctx=r=>r.q.kind==='word'?`${r.q.src[0]} — ${r.q.src[1]}`:'';
+  $('#game').innerHTML=`<div class="end"><p class="task">${esc(name)}: итоги</p>
+   <div class="big">${sc}<small> / ${n}</small></div>
+   <p>${Math.round(sc/n*100)}% · лучшая серия ${st.top}${isBest?' · новый рекорд':''}</p></div>
+   ${bad.length?`<h2 style="font-size:22px">Разбор ошибок</h2><ul class="mist">${bad.map(r=>`<li>${ctx(r)?esc(ctx(r))+'<br>':''}<s>${esc(r.pick)}</s> → <b>${esc(r.want)}</b></li>`).join('')}</ul>`:'<p><b>Ни одной ошибки.</b> Переходи к следующему заданию.</p>'}
+   <div class="row"><button class="btn" id="again" type="button">Ещё раунд</button>${bad.length?'<button class="btn ghost" id="redo" type="button">Только ошибки</button>':''}</div>
+   <p class="stamp">${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}. Сделай скриншот этого экрана и отправь преподавателю.</p>`;
+  renderModes();
+}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.m)});
+$('#game').addEventListener('click',e=>{
+  const q=st.qs[st.i];
+  const add=e.target.closest('[data-add]');if(add&&!st.answered){q.chosen.push(+add.dataset.add);return drawBuild()}
+  const back=e.target.closest('[data-back]');if(back&&!st.answered){q.chosen=q.chosen.filter(id=>id!==+back.dataset.back);return drawBuild()}
+  if(e.target.closest('#reset')&&!st.answered){q.chosen=[];return drawBuild()}
+  if(e.target.closest('#check'))return checkBuild();
+  const o=e.target.closest('.opt');if(o)return pick(+o.dataset.i);
+  if(e.target.closest('#next'))return next();
+  if(e.target.closest('#again'))return start(st.mode);
+  if(e.target.closest('#redo'))return start(st.mode,shuf(st.res.filter(r=>!r.ok).map(r=>make(st.mode,r.q.src))));
+});
+document.addEventListener('keydown',e=>{
+  if(st.done)return;
+  const q=st.qs[st.i],n=parseInt(e.key,10);
+  if(q.kind!=='build'&&n>=1&&n<=q.opts.length&&!st.answered){e.preventDefault();pick(n-1)}
+  else if(e.key==='Enter'){
+    if(st.answered&&document.activeElement?.id!=='next'){e.preventDefault();next()}
+    else if(!st.answered&&q.kind==='build'&&q.chosen.length){e.preventDefault();checkBuild()}
+  }
+  else if(e.key==='Backspace'&&q.kind==='build'&&!st.answered&&q.chosen.length){e.preventDefault();q.chosen.pop();drawBuild()}
+});
+start('build');
+}
+</script>
+</body>
+</html>
