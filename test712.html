@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Units 7–12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, clear exam paper with a sporty scoreboard; no hints during the test.
+IDEA: an exam booklet in six parts with a match clock ticking in the header.
+PICTURE: the question sheet itself; at the end a result card like a final scoreboard.
+COLOUR and TYPE: pine #0f3b2e header, white paper, holly red #e23b3b accent, gold #ffcf3f for low time; Barlow Condensed + Inter.
+LAYOUT: sticky header with clock and parts, one part per screen, result card at the end.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f1f6f3,#08170f);--ink:light-dark(#0c231a,#eaf4ee);--muted:light-dark(#4d6b5d,#9fbdaf);--card:light-dark(#fff,#0f2a1f);--line:light-dark(#d2e3da,#1f4335);--board:#0f3b2e;--red:#e23b3b;--gold:#ffcf3f;--ok:#2e9a5e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:"Barlow Condensed",Inter,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.top{position:sticky;top:0;z-index:5;background:var(--board);color:#fff;padding:10px 0}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.logo{font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.clock{font-family:"Barlow Condensed";font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.clock.warn{color:var(--gold)}.clock.alarm{color:var(--red)}
+.parts{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.parts div{flex:1 0 auto;min-width:96px;text-align:center;font-size:13px;font-weight:700;padding:5px 8px;border-radius:20px;background:#1a4d3d;color:#bcd9cc}
+.parts .on{background:var(--red);color:#fff}.parts .ok{background:var(--ok);color:#fff}
+main{padding:20px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 4px}
+.muted{color:var(--muted)}
+button{font:700 17px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input{font:600 17px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.info div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.info b{display:block;font-family:"Barlow Condensed";font-size:22px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.qn{font-size:13px;font-weight:700;color:var(--muted)}
+.qt{font-weight:600;margin:2px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-height:46px;font-weight:600;text-align:left}
+.opts button.sel{background:var(--board);border-color:var(--board);color:#fff}
+.fill{width:min(100%,260px)}
+.slots{min-height:54px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:2px dashed var(--line);border-radius:12px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile{background:var(--board);color:#fff;min-height:44px;padding:0 12px;border-radius:10px;font-weight:600}
+.slots .tile{background:var(--red)}
+.clr{background:transparent;color:var(--muted);border:2px solid var(--line);min-height:40px;margin-top:8px;font-size:15px}
+.text{background:var(--bg);border-left:6px solid var(--red);border-radius:12px;padding:14px 18px;margin:10px 0 6px;line-height:1.7}
+.warnbox{margin-top:12px;font-weight:700;color:var(--red);min-height:24px}
+.rep{max-width:680px;margin:0 auto;border:4px solid var(--board);border-radius:22px;overflow:hidden;background:var(--card)}
+.rep header{background:var(--board);color:#fff;padding:16px 20px}
+.rep header h2{margin:0;color:var(--gold)}
+.rep .body{padding:16px 20px}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.badge{width:104px;height:104px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;font-family:"Barlow Condensed";font-size:34px;font-weight:700;line-height:1}
+.badge small{font-size:13px;font-family:Inter;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.kv small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.kv b{font-family:"Barlow Condensed";font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.mtr{height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:60px}
+.mtr i{display:block;height:100%;background:var(--ok)}
+.errs{font-size:14px;margin:6px 0 0;padding-left:18px}
+.errs li{margin:3px 0}
+.small{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.info,.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.lvl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hud"><div class="logo">TEST · Units 7–12</div><div class="clock" id="clock">50:00</div></div>
+  <div class="parts" id="parts"></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+{
+const TIME=50*60;
+// [unit, question, options (first = correct)]
+const PARTS=[
+ {id:"vocab",name:"1 · Vocabulary",ru:"Выбери правильное слово.",type:"pick",items:[
+  [7,"We went to the airport ___ taxi.",["by","on","with"]],
+  [7,"The seats were soft and big. The train was very ___.",["comfortable","crowded","slow"]],
+  [7,"I don’t take the bus. I go to school on ___.",["foot","feet","walk"]],
+  [8,"I ___ yoga every morning.",["do","play","go"]],
+  [8,"You kick a ball with your ___.",["foot","hand","neck"]],
+  [8,"He’s very ___ — 1 metre 95!",["tall","short","curly"]],
+  [9,"These shoes are too small. Have you got a bigger ___?",["size","price","card"]],
+  [9,"Can I ___ these jeans, please?",["try on","take on","put"]],
+  [9,"It’s cold outside. Wear a warm ___.",["jumper","T-shirt","swimsuit"]],
+  [10,"I can’t ___ a call — there’s no signal.",["make","do","send"]],
+  [10,"I need to ___ online and check the bus times.",["go","make","take"]],
+  [10,"3,000 = three ___",["thousand","thousands","hundred"]],
+  [11,"There are four people in this ___: a singer, two guitarists and a drummer.",["band","song","concert"]],
+  [11,"We went to a ___ and listened to live music.",["concert","album","singer"]],
+  [12,"The Sahara is a very big ___.",["desert","lake","island"]]]},
+ {id:"gram",name:"2 · Grammar",ru:"Выбери правильный вариант.",type:"pick",items:[
+  [7,"Where ___ you go last summer?",["did","do","were"]],
+  [7,"She ___ the film. It was boring.",["didn’t like","didn’t liked","not liked"]],
+  [7,"___ you take a lot of photos on holiday?",["Did","Were","Do"]],
+  [7,"I hate ___ up early.",["getting","get","to getting"]],
+  [8,"___ you speak French? — Yes, a little.",["Can","Are","Does"]],
+  [8,"When she was little, she ___ ride a bike. She learned at ten.",["couldn’t","can’t","didn’t could"]],
+  [8,"My dad ___ work on Saturdays. It’s his day off.",["doesn’t have to","don’t have to","hasn’t to"]],
+  [8,"Do you have ___ wear a uniform at school?",["to","for","—"]],
+  [9,"What ___ you doing right now?",["are","do","is"]],
+  [9,"Look! She ___ a red dress today.",["’s wearing","wears","wear"]],
+  [9,"Listen! Someone ___ the piano.",["is playing","plays","play"]],
+  [10,"A plane is ___ than a train.",["faster","more fast","fastest"]],
+  [10,"This is the ___ day of my life!",["happiest","happyest","most happy"]],
+  [10,"My English is ___ now than last year.",["better","gooder","more good"]],
+  [10,"It’s the most ___ phone in the shop.",["expensive","expensivest","more expensive"]],
+  [11,"I ___ been to Italy twice.",["have","has","am"]],
+  [11,"Has she ever ___ a horse?",["ridden","rode","ride"]],
+  [11,"We ___ to a concert last Friday.",["went","have been","have gone"]],
+  [12,"Look at the clouds! It’s going ___ rain.",["to","for","—"]],
+  [12,"You ___ drink water from the river. It’s dirty.",["shouldn’t","should","don’t should"]]]},
+ {id:"fill",name:"3 · Fill in",ru:"Впиши слово или поставь глагол в скобках в нужную форму (можно 1–2 слова).",type:"fill",items:[
+  [7,"I ___ (not / go) to the party yesterday.",["didn't go","did not go"]],
+  [7,"She loves ___ (swim) in the sea.",["swimming"]],
+  [8,"I ___ swim when I was five, but now I can.",["couldn't","could not"]],
+  [8,"He ___ to get up at six every day. (have)",["has"]],
+  [9,"Look! The children ___ (play) football.",["are playing","'re playing"]],
+  [10,"Moscow is ___ (big) than Kursk.",["bigger"]],
+  [10,"This is the ___ (bad) day ever!",["worst"]],
+  [11,"Have you ever ___ (see) a whale?",["seen"]],
+  [11,"I ___ (buy) these trainers last week.",["bought"]],
+  [12,"You ___ take an umbrella. It’s raining. (совет)",["should"]]]},
+ {id:"fix",name:"4 · Correct sentence",ru:"Только одно предложение правильное. Найди его.",type:"pick",items:[
+  [7,"",["Did you go to the cinema?","Did you went to the cinema?","Do you went to the cinema?"]],
+  [7,"",["I don’t mind waiting.","I don’t mind wait.","I don’t mind to waiting."]],
+  [8,"",["She can swim very well.","She can swims very well.","She cans swim very well."]],
+  [9,"",["I’m wearing a jacket at the moment.","I wear a jacket at the moment.","I wearing a jacket at the moment."]],
+  [10,"",["My brother is taller than me.","My brother is more tall than me.","My brother is tallest than me."]],
+  [11,"",["I saw him yesterday.","I have seen him yesterday.","I seen him yesterday."]],
+  [11,"",["Have you ever been to Spain?","Did you ever been to Spain?","Have you ever went to Spain?"]],
+  [12,"",["You should see a doctor.","You should to see a doctor.","You should seeing a doctor."]]]},
+ {id:"order",name:"5 · Word order",ru:"Нажимай на слова по порядку и собери предложение.",type:"order",items:[
+  [7,"Where did you go last weekend?"],
+  [8,"Do you have to wear a uniform?"],
+  [9,"What are you doing at the moment?"],
+  [10,"This is the best café in town."],
+  [11,"Have you ever eaten Japanese food?"],
+  [12,"We are going to travel by train."]]},
+ {id:"read",name:"6 · Reading",ru:"Прочитай текст и выбери True или False.",type:"pick",text:"Hi, I’m Marta. Last summer my family and I went to Scotland. We didn’t fly — we went by train, and it was very comfortable. Scotland has got beautiful mountains and lakes. My brother can’t swim, so he didn’t go into the lake, but I did. I love walking, so I walked a lot! I’ve been to Scotland twice now, and it’s my favourite country. Right now I’m sitting in my room and writing this blog. Next summer we’re going to visit Ireland. I think it’s going to be greener than Scotland!",items:[
+  ["R","Marta’s family flew to Scotland.",["False","True"]],
+  ["R","The train was comfortable.",["True","False"]],
+  ["R","Marta’s brother swam in the lake.",["False","True"]],
+  ["R","Marta has been to Scotland two times.",["True","False"]],
+  ["R","Marta is writing a blog now.",["True","False"]],
+  ["R","Next summer they’re going to visit Wales.",["False","True"]]]}
+];
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]/g,"").replace(/\s+/g," ").trim();
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const total=PARTS.reduce((a,p)=>a+p.items.length,0);
+const St={name:"",part:-1,t0:0,end:0,timer:null,ans:PARTS.map(p=>p.items.map(()=>null)),done:false,warned:false};
+PARTS.forEach(p=>{if(p.type==="pick")p.view=p.items.map(it=>shuf(it[2]));if(p.type==="order")p.view=p.items.map(it=>shuf(it[1].split(" ")))});
+
+function hud(){
+  document.getElementById("parts").innerHTML=PARTS.map((p,k)=>`<div class="${St.done||k<St.part?"ok":k===St.part?"on":""}">${esc(p.name)}</div>`).join("");
+}
+function tick(){
+  const left=(St.end-Date.now())/1000,c=document.getElementById("clock");
+  c.textContent=fmt(left);c.className="clock"+(left<=60?" alarm":left<=300?" warn":"");
+  if(left<=0&&!St.done){clearInterval(St.timer);finish(true)}
+}
+function start(){
+  app.innerHTML=`<div class="card"><h1>Test: Units 7–12</h1>
+  <p>Вторая часть теста: грамматика и лексика юнитов 7–12 учебника Empower A2. 6 частей, ${total} заданий, <b>50 минут</b>.</p>
+  <div class="info"><div><b>${total}</b>заданий</div><div><b>50 мин</b>на весь тест</div><div><b>6 частей</b>по порядку</div></div>
+  <p class="muted">Во время теста подсказок нет. После каждой части нажми «Дальше»: вернуться к ней будет нельзя. Когда время кончится, тест закончится сам. В конце появится результат: сделай скриншот и отправь Арине.</p>
+  <label for="nm"><b>Как тебя зовут?</b></label><div class="row"><input id="nm" autocomplete="off" placeholder="Имя"><button id="go" disabled>Начать тест</button></div></div>`;
+  const nm=document.getElementById("nm"),go=document.getElementById("go");
+  nm.oninput=()=>go.disabled=nm.value.trim().length<2;
+  nm.onkeydown=e=>{if(e.key==="Enter"&&!go.disabled)go.click()};
+  go.onclick=()=>{St.name=nm.value.trim().slice(0,30);St.t0=Date.now();St.end=St.t0+TIME*1000;St.timer=setInterval(tick,500);tick();show(0)};
+  hud();
+}
+function show(k){
+  St.part=k;St.warned=false;hud();window.scrollTo(0,0);
+  const p=PARTS[k],A=St.ans[k];
+  let h=`<div class="card"><h2>${esc(p.name)}</h2><p class="muted" style="margin:0 0 8px">${esc(p.ru)}</p>`;
+  if(p.text)h+=`<div class="text">${esc(p.text)}</div>`;
+  p.items.forEach((it,i)=>{
+    const n=`<div class="qn">${i+1} / ${p.items.length}</div>`;
+    if(p.type==="pick")h+=`<div class="q">${n}${it[1]?`<div class="qt">${esc(it[1])}</div>`:""}<div class="opts">${p.view[i].map((o,j)=>`<button data-i="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+    else if(p.type==="fill"){const parts=it[1].split("___");h+=`<div class="q">${n}<div class="qt">${esc(parts[0])}<input class="fill" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ответ ${i+1}">${esc(parts[1]||"")}</div></div>`}
+    else h+=`<div class="q">${n}<div class="slots" id="s${i}"></div><div class="tiles" id="t${i}"></div><button class="clr" data-c="${i}">Сбросить</button></div>`;
+  });
+  h+=`<div class="row"><button id="nx">${k<PARTS.length-1?"Дальше →":"Закончить тест"}</button></div><div class="warnbox" id="wb"></div></div>`;
+  app.innerHTML=h;
+  if(p.type==="pick")app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;A[i]=b.dataset.o;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))});
+  if(p.type==="fill")app.querySelectorAll(".fill").forEach(inp=>inp.oninput=()=>{A[+inp.dataset.i]=inp.value.trim()||null});
+  if(p.type==="order"){
+    const picked=p.items.map(()=>[]);
+    const draw=i=>{const pool=p.view[i].map((w,k)=>({w,k}));const used=picked[i];
+      document.getElementById("s"+i).innerHTML=used.map((k,j)=>`<button class="tile" data-i="${i}" data-j="${j}">${esc(p.view[i][k])}</button>`).join("");
+      document.getElementById("t"+i).innerHTML=pool.filter(x=>!used.includes(x.k)).map(x=>`<button class="tile" data-i="${i}" data-k="${x.k}">${esc(x.w)}</button>`).join("");
+      A[i]=used.length===p.view[i].length?used.map(k=>p.view[i][k]).join(" "):null};
+    p.items.forEach((_,i)=>draw(i));
+    app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.c!==undefined){picked[+b.dataset.c]=[];draw(+b.dataset.c);return}
+      if(!b.classList.contains("tile"))return;const i=+b.dataset.i;
+      if(b.dataset.k!==undefined)picked[i].push(+b.dataset.k);else picked[i].splice(+b.dataset.j,1);draw(i)});
+  }
+  document.getElementById("nx").onclick=()=>{
+    const blank=A.filter(v=>v==null).length;
+    if(blank&&!St.warned){St.warned=true;document.getElementById("wb").textContent=`Без ответа: ${blank}. Нажми ещё раз, если всё равно хочешь идти дальше.`;return}
+    if(k<PARTS.length-1)show(k+1);else finish(false);
+  };
+}
+function correct(p,i){const it=p.items[i];return p.type==="pick"?it[2][0]:p.type==="fill"?it[2][0]:it[1]}
+function check(p,i,a){
+  if(a==null)return false;const it=p.items[i];
+  if(p.type==="pick")return a===it[2][0];
+  if(p.type==="fill")return it[2].some(x=>norm(x)===norm(a));
+  return norm(a)===norm(it[1]);
+}
+function finish(timeout){
+  St.done=true;clearInterval(St.timer);hud();document.getElementById("clock").textContent="FINISH";document.getElementById("clock").className="clock";window.scrollTo(0,0);
+  const used=Math.min(TIME,Math.round((Date.now()-St.t0)/1000));
+  let score=0;const byPart=[],byUnit={},errs=[];
+  PARTS.forEach((p,k)=>{let s=0;p.items.forEach((it,i)=>{const ok=check(p,i,St.ans[k][i]);const u=it[0];byUnit[u]=byUnit[u]||{s:0,t:0};byUnit[u].t++;if(ok){s++;byUnit[u].s++}else errs.push({p:p.name.split(" · ")[1],q:it[1]||"Correct sentence",a:St.ans[k][i],c:correct(p,i)})});byPart.push(s);score+=s});
+  const pct=Math.round(score/total*100);
+  const L=pct>=90?["A2","Отлично: материал юнитов 7–12 усвоен уверенно."]:pct>=75?["A2−","Хорошо: основа есть, несколько тем стоит повторить."]:pct>=55?["A1+","Неплохо, но есть пробелы в части тем."]:pct>=35?["A1","Нужно повторить грамматику юнитов 7–12."]:["ниже A1","Темы юнитов 7–12 пока не усвоены, нужно пройти их заново."];
+  const units=[7,8,9,10,11,12].map(u=>({u,...byUnit[u]})).filter(x=>x.t);
+  const weak=units.filter(x=>x.s/x.t<0.7).map(x=>"Unit "+x.u);if(byUnit.R.s/byUnit.R.t<0.7)weak.push("Reading");
+  const d=new Date(),date=d.toLocaleDateString("ru-RU"),time=d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const code=(St.name+date+score+used).split("").reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,11).toString(36).toUpperCase().slice(0,6);
+  app.innerHTML=`<div class="rep"><header><h2>Result · Test Units 7–12</h2><div>${esc(St.name)} · ${date}, ${time}${timeout?" · время вышло":""}</div></header><div class="body">
+  <div class="lvl"><div class="badge">${esc(L[0])}<small>уровень</small></div><div><b style="font-size:20px">${score} / ${total} · ${pct}%</b><br>${esc(L[1])}</div></div>
+  <div class="kv"><div><small>Баллы</small><b>${score}/${total}</b></div><div><small>Процент</small><b>${pct}%</b></div><div><small>Время</small><b>${fmt(used)}</b></div></div>
+  <table><thead><tr><th>Часть</th><th class="n">Баллы</th></tr></thead><tbody>${PARTS.map((p,k)=>`<tr><td>${esc(p.name)}</td><td class="n">${byPart[k]} / ${p.items.length}</td></tr>`).join("")}</tbody></table>
+  <table style="margin-top:12px"><thead><tr><th>Юнит</th><th></th><th class="n">Верно</th></tr></thead><tbody>${units.map(x=>`<tr><td>Unit ${x.u}</td><td style="width:45%"><div class="mtr"><i style="width:${Math.round(x.s/x.t*100)}%"></i></div></td><td class="n">${x.s} / ${x.t}</td></tr>`).join("")}<tr><td>Reading</td><td><div class="mtr"><i style="width:${Math.round(byUnit.R.s/byUnit.R.t*100)}%"></i></div></td><td class="n">${byUnit.R.s} / ${byUnit.R.t}</td></tr></tbody></table>
+  <p style="margin:12px 0 0"><b>Повторить:</b> ${weak.length?esc(weak.join(", ")):"все юниты на хорошем уровне!"}</p>
+  ${errs.length?`<p style="margin:10px 0 0"><b>Ошибки (${errs.length}):</b></p><ul class="errs">${errs.map(e=>`<li>${esc(e.p)}: ${esc(e.q)} → ${e.a==null?"нет ответа":"«"+esc(e.a)+"»"} · верно «${esc(e.c)}»</li>`).join("")}</ul>`:""}
+  <p class="small">Уровень примерный: он показывает, как усвоены грамматика и лексика юнитов 7–12, а не полный уровень языка (без аудирования, письма и речи). Номер отчёта: ${code}</p></div></div>
+  <p class="muted" style="text-align:center">Сделай скриншот результата и отправь Арине 📸</p>`;
+}
+start();
+}
+</script>
+</body>
+</html>

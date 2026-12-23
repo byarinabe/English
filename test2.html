@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест, часть 2</title>
+<meta name="claude:search" content="Интерактивный тест по английскому языку на 50 минут, часть 2: грамматика (относительные местоимения, степени сравнения, so/such, Past Perfect, пассивный залог, модальные глаголы, условные предложения) и лексика (прилагательные, чувства, спорт, части тела, одежда, болезни, события жизни, новости). Ученик вводит имя, отвечает по разделам с таймером, затем получает итоговый отчёт с баллами по разделам и может посмотреть свои ошибки. Похоже на онлайн-контрольную или quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131b);--ink:light-dark(#15161c,#eceef5);--mut:light-dark(#5d6170,#a3a8ba);--blue:light-dark(#2343f5,#7187ff);--blue2:light-dark(#eef1ff,#1b2140);--line:light-dark(#dde1ee,#2b3045);--card:light-dark(#f6f7fb,#181b27);--acc:light-dark(#ff5a3c,#ff7a5f);--ok:light-dark(#11894d,#4fd08d);--okb:light-dark(#e3f6ec,#123425);--bad:light-dark(#d63a3f,#ff7b7f);--badb:light-dark(#fde8e8,#3a1a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start .band{background:var(--blue);color:#fff;padding:44px 0 40px}
+#start h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+#start .sub{margin-top:14px;font-size:17px;opacity:.9}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:rgba(255,255,255,.16);border-radius:99px;padding:6px 14px;font-weight:500}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:30px 0}
+.parts h3{font-size:16px;margin-bottom:10px;color:var(--blue)}
+.parts ol{margin:0;padding-left:22px;color:var(--mut)}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:6px 0 40px}
+.go label{flex:1 1 260px;font-weight:500}
+.go input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.btn{border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;background:var(--blue);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.hot{background:var(--acc)}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:600px){.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="start">
+  <div class="band"><div class="wrap">
+    <h1>Тест, часть&nbsp;2</h1>
+    <p class="sub">По конспекту урока 21.12.26: грамматика и лексика. Отвечай спокойно, раздел за разделом. В конце ты увидишь результат и сможешь разобрать ошибки.</p>
+    <div class="facts"><span>50 минут</span><span id="fTotal">заданий</span><span id="fSec">разделы</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="parts">
+      <div><h3>Грамматика</h3><ol id="pG"></ol></div>
+      <div><h3>Лексика</h3><ol id="pV"></ol></div>
+    </div>
+    <form class="go" id="goForm">
+      <label for="nm">Твоё имя<input id="nm" autocomplete="off" placeholder="Имя и фамилия"></label>
+      <button class="btn hot" type="submit">Начать тест</button>
+    </form>
+    <p class="note" style="margin:-24px 0 40px">Таймер запускается после нажатия «Начать». Между разделами можно переходить в любом порядке. Ответы сохраняются, даже если страница перезагрузится.</p>
+  </div>
+</section>
+
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:14px;padding:10px 0}
+.bar1 b{font-family:Unbounded,sans-serif;font-size:15px}
+#timer{margin-left:auto;font:700 20px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:10px;background:var(--blue2);color:var(--blue)}
+#timer.warn{background:var(--acc);color:#fff}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:thin}
+#chips button{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;min-height:38px;font-size:14px;white-space:nowrap}
+#chips button.done{border-color:var(--blue);color:var(--blue)}
+#chips button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+#chips button.rok{border-color:var(--ok);color:var(--ok)}
+#chips button.rbad{border-color:var(--bad);color:var(--bad)}
+#chips button.cur.rok{background:var(--ok);color:#fff}#chips button.cur.rbad{background:var(--bad);color:#fff}
+</style>
+<section id="test" class="hide">
+  <div id="top"><div class="wrap">
+    <div class="bar1"><b id="who"></b><span class="note" id="cnt"></span><span id="timer">50:00</span></div>
+    <div class="prog"><i id="pbar"></i></div>
+    <div id="chips"></div>
+  </div></div>
+
+<style>
+.sh{padding:26px 0 6px}
+.sh .part{color:var(--acc);font-weight:700;font-size:14px}
+.sh h2{font-size:clamp(24px,4vw,32px);margin:6px 0 8px}
+.sh p{margin:0;color:var(--mut)}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.q{font-size:17px;margin-bottom:10px}
+.q .n{display:inline-block;min-width:28px;color:var(--mut);font-weight:700}
+.bl{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);text-align:center;color:var(--blue);font-weight:700;padding:0 4px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;padding-left:28px}
+.ops button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;text-align:left}
+.ops button.sel{border-color:var(--blue);background:var(--blue2);color:var(--blue);font-weight:700}
+.ops button.ok{border-color:var(--ok);background:var(--okb);color:var(--ok);font-weight:700}
+.ops button.bad{border-color:var(--bad);background:var(--badb);color:var(--bad);text-decoration:line-through}
+.q input{width:150px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:700;color:var(--blue)}
+.q input.ok{border-color:var(--ok);color:var(--ok);background:var(--okb)}
+.q input.bad{border-color:var(--bad);color:var(--bad);background:var(--badb)}
+.it select{padding:8px 10px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;max-width:100%}
+.it select.ok{border-color:var(--ok);background:var(--okb)}.it select.bad{border-color:var(--bad);background:var(--badb)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mrow .q{margin:0;flex:0 0 200px}
+.fix{margin:8px 0 0 28px;font-size:14px;color:var(--ok);font-weight:700}
+.nav{display:flex;gap:10px;justify-content:space-between;padding:26px 0 50px}
+@media(max-width:600px){.ops{padding-left:0}.mrow .q{flex-basis:100%}.fix{margin-left:0}}
+</style>
+  <div class="wrap">
+    <div class="sh"><div class="part" id="sPart"></div><h2 id="sTitle"></h2><p id="sDesc"></p></div>
+    <div id="items"></div>
+    <div class="nav"><button class="btn alt" id="prev">← Назад</button><button class="btn" id="next">Дальше →</button></div>
+  </div>
+</section>
+
+<style>
+#res .band{background:var(--blue);color:#fff;padding:36px 0}
+.rcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.big{font:800 clamp(56px,12vw,96px)/1 Unbounded,sans-serif}
+.big small{font-size:.35em;opacity:.8}
+.rcard h2{font-size:clamp(22px,4vw,30px)}
+.rcard p{margin:8px 0 0;opacity:.9}
+.rows{padding:26px 0}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 56px;gap:12px;align-items:center;padding:7px 0}
+.row .tr{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:8px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.racts{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 50px}
+@media(max-width:600px){.rcard{grid-template-columns:minmax(0,1fr);gap:12px}.row{grid-template-columns:minmax(0,1fr) 50px}.row .tr{grid-column:1/-1;order:3}}
+</style>
+<section id="res" class="hide">
+  <div class="band"><div class="wrap rcard">
+    <div class="big" id="rPct"></div>
+    <div><h2 id="rHead"></h2><p id="rMeta"></p></div>
+  </div></div>
+  <div class="wrap">
+    <div class="rows" id="rRows"></div>
+    <div class="racts"><button class="btn" id="rev">Посмотреть ошибки</button><button class="btn alt" id="again">Пройти заново</button></div>
+  </div>
+</section>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(10,12,20,.55);display:grid;place-items:center;z-index:20;padding:18px}
+#modal div{background:var(--bg);border-radius:18px;padding:24px;max-width:420px;width:100%}
+#modal p{margin:0 0 18px;font-size:17px}
+#modal nav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+</style>
+<div id="modal" class="hide"><div><p id="mText"></p><nav><button class="btn alt" id="mNo">Отмена</button><button class="btn" id="mYes">Да</button></nav></div></div>
+
+<script>
+{
+/* ---------- ДАННЫЕ ТЕСТА ----------
+   Массив [вопрос, верный, неверный, ...] — выбор варианта (порядок перемешивается).
+   {i:вопрос, a:[принимаемые ответы]} — ввод с клавиатуры.
+   m:[[англ, рус], ...] — сопоставление. */
+const S=[
+{p:1,c:'who / which / where',t:'Относительные местоимения',d:'Выбери who, which, that или where.',x:[
+['I met a man ___ was from my hometown.','who','which','where'],
+['We bought a house ___ cost £300,000.','which','who','where'],
+['The hotel ___ we stayed was wonderful.','where','which','who'],
+['This is the girl ___ won the race.','who','which','where'],
+['I\'ve lost the book ___ you gave me.','that','who','where'],
+['That\'s the café ___ we first met.','where','which','who'],
+['I have a dog ___ loves swimming.','which','who','where']]},
+{p:1,c:'-er / -est',t:'Степени сравнения',d:'Впиши прилагательное из скобок в нужной форме. Если нужно, не забудь the или more.',x:[
+{i:'My car is ___ than yours. (fast)',a:['faster']},
+{i:'This is ___ room in the hotel. (large)',a:['the largest']},
+{i:'I feel ___ today than yesterday. (happy)',a:['happier']},
+{i:'July is ___ month of the year. (hot)',a:['the hottest']},
+{i:'This book is ___ than the film. (interesting)',a:['more interesting']},
+{i:'Your English is ___ than mine. (good)',a:['better']},
+{i:'It was ___ day of my life. (bad)',a:['the worst']},
+{i:'My house is ___ from school than yours. (far)',a:['further','farther']}]},
+{p:1,c:'as / than',t:'Конструкции сравнения',d:'Выбери правильный вариант.',x:[
+['He is as tall ___ his father.','as','than','that'],
+['She is younger ___ me.','than','as','that'],
+['This film is ___ interesting as the book.','not as','not more','no as'],
+['He is the best student ___ the class.','in','of','than'],
+['This is the most beautiful city ___ all.','of','in','than']]},
+{p:1,c:'so / such',t:'So, such, so many, so much',d:'So + прилагательное, such + существительное.',x:[
+['It was ___ hot yesterday!','so','such','so much'],
+['It was ___ a nice day.','such','so','so many'],
+['They are ___ nice people.','such','such a','so'],
+['There were ___ people at the concert.','so many','so much','such'],
+['There was ___ noise that I couldn\'t sleep.','so much','so many','such a'],
+['It\'s ___ bad weather today.','such','such a','so'],
+['It was so hot ___ we stayed inside.','that','than','as']]},
+{p:1,c:'Past Perfect',t:'Past Perfect',d:'Задания 1–4: раскрой скобки (had + V3). Задания 5–7: выбери вариант.',x:[
+{i:'When I arrived, the film ___ (start).',a:['had started','had already started']},
+{i:'By the time we got there, they ___ (already / leave).',a:['had already left']},
+{i:'She ___ (never / see) the sea before that trip.',a:['had never seen']},
+{i:'After he ___ (finish) work, he went home.',a:['had finished']},
+['Before he went home, he ___ his work.','had finished','has finished','finishes'],
+['When we arrived at the station, the train ___.','had left','has left','leaves'],
+['«When I got home, my mum had cooked dinner.» Что случилось раньше?','Мама приготовила ужин','Я пришёл домой']]},
+{p:1,c:'Passive',t:'Страдательный залог (Passive Voice)',d:'Выбери правильную форму: be в нужном времени + V3.',x:[
+['English ___ all over the world.','is spoken','speaks','is speaking'],
+['The house ___ in 1990.','was built','built','is built'],
+['The results ___ tomorrow.','will be announced','will announce','are announced'],
+['Look! The road ___ right now.','is being repaired','is repairing','repairs'],
+['The room ___ when I arrived.','was being cleaned','was cleaning','is being cleaned'],
+['The letter ___ already. You\'ll get it soon.','has been sent','has sent','was sending'],
+['The project ___ by Friday.','will have been finished','will have finished','will be finishing'],
+['This work must ___ today.','be done','do','been done'],
+['Shakespeare wrote Hamlet. → Hamlet ___ by Shakespeare.','was written','wrote','is writing']]},
+{p:1,c:'Модальные',t:'Модальные глаголы',d:'Выбери правильный вариант. Помни: don\'t have to — не обязан, mustn\'t — нельзя.',x:[
+['I ___ swim when I was five.','could','can','must'],
+['You ___ smoke here. It\'s forbidden!','mustn\'t','don\'t have to','can'],
+['Tomorrow is Sunday, so I ___ get up early.','don\'t have to','mustn\'t','can\'t'],
+['You look ill. You ___ see a doctor.','should','shouldn\'t','can\'t'],
+['She ___ wear a uniform at work.','has to','have to','has'],
+['I ___ work late yesterday.','had to','must','have to'],
+['___ you have to work on Saturday?','Do','Are','Have'],
+['He isn\'t answering, but his car is here. He ___ be at home.','must','should','has to'],
+['___ you open the window, please? (вежливая просьба)','Could','Must','Should'],
+['He ___ speak three languages.','can','cans','can to']]},
+{p:1,c:'If',t:'Условные предложения',d:'Задания 1–4: раскрой скобки. Задания 5–7: выбери вариант.',x:[
+{i:'If it ___ (rain) tomorrow, we will stay at home.',a:['rains']},
+{i:'If you study hard, you ___ (pass) the exam.',a:['will pass','\'ll pass']},
+{i:'If I ___ (have) more money, I would travel the world.',a:['had']},
+{i:'If I were rich, I ___ (buy) a big house.',a:['would buy','\'d buy']},
+['If I ___ you, I would talk to her.','were','am','will be'],
+['If she ___ late again, the teacher will be angry.','is','will be','were'],
+['Какое предложение о реально возможной ситуации?','If it snows tomorrow, we\'ll go skiing.','If it snowed in July, we\'d go skiing.']]},
+{p:1,c:'bring / take',t:'Bring / take, come / go',d:'Bring и come — сюда, к говорящему. Take и go — туда, от говорящего.',x:[
+['___ me a cup of tea, please.','Bring','Take'],
+['___ this book to the library, please.','Take','Bring'],
+['___ here! I want to show you something.','Come','Go'],
+['I ___ to school every day.','go','come'],
+['Don\'t forget to ___ an umbrella when you go out.','take','bring'],
+['Can you ___ your guitar to my house tonight? I\'m having a party.','bring','take']]},
+{p:1,c:'Найди верное',t:'Повторение: найди правильное предложение',d:'В каждом задании верно только одно предложение.',x:[
+['Выбери правильное:','The man who lives next door is a doctor.','The man which lives next door is a doctor.','The man where lives next door is a doctor.'],
+['Выбери правильное:','She is taller than me.','She is more taller than me.','She is tallest than me.'],
+['Выбери правильное:','It was such a nice day.','It was such nice day.','It was so a nice day.'],
+['Выбери правильное:','If I see him, I will tell him.','If I will see him, I will tell him.','If I saw him, I will tell him.'],
+['Выбери правильное:','You don\'t have to come, but you can.','You mustn\'t come, but you can.','You don\'t must come, but you can.'],
+['Выбери правильное:','The bridge was built in 1900.','The bridge was build in 1900.','The bridge built in 1900.']]},
+{p:2,c:'Прилагательные',t:'Прилагательные',d:'Подбери перевод к каждому слову.',m:[
+['reliable','надёжный'],['polite','вежливый'],['rude','грубый'],['miserable','несчастный'],['delicious','вкусный'],
+['spicy','острый (о еде)'],['salty','солёный'],['unique','уникальный'],['fascinating','увлекательный'],['well-known','известный']]},
+{p:2,c:'Антонимы',t:'Антонимы',d:'Выбери слово с противоположным значением.',x:[
+['boring ↔ ___','interesting','noisy','awful'],
+['noisy ↔ ___','quiet','rude','slow'],
+['rude ↔ ___','polite','clever','warm'],
+['stupid ↔ ___','clever','dirty','sad'],
+['dirty ↔ ___','clean','cool','glad'],
+['miserable ↔ ___','happy','frightened','normal'],
+['slow ↔ ___','fast','large','salty'],
+['cold ↔ ___','hot','quiet','pleased']]},
+{p:2,c:'Чувства',t:'Чувства и эмоции',d:'Выбери подходящее слово.',x:[
+['I miss my family and my country. I feel ___.','homesick','jealous','proud'],
+['My son won the competition. I\'m so ___ of him!','proud','lonely','upset'],
+['I have an important exam tomorrow and I can\'t relax. I\'m ___.','nervous','delighted','amazed'],
+['She has no friends in the new city. She feels ___.','lonely','proud','angry'],
+['I expected a great film, but it was boring. I was ___.','disappointed','delighted','jealous'],
+['My sister has a new car and I don\'t. I\'m a bit ___.','jealous','proud','homesick'],
+['Too much work and no rest — I\'m really ___.','stressed','delighted','amazed']]},
+{p:2,c:'Спорт',t:'Спорт и активности',d:'Подбери перевод.',m:[
+['boxing','бокс'],['horse-riding','верховая езда'],['motor racing','автогонки'],['mountaineering','альпинизм'],
+['gymnastics','гимнастика'],['skiing','катание на лыжах'],['surfing','сёрфинг'],['cycling','велоспорт']]},
+{p:2,c:'Тело',t:'Части тела',d:'Подбери перевод.',m:[
+['forehead','лоб'],['eyebrow','бровь'],['cheek','щека'],['chin','подбородок'],['tongue','язык'],
+['shoulder','плечо'],['elbow','локоть'],['wrist','запястье'],['knee','колено'],['heel','пятка']]},
+{p:2,c:'Одежда',t:'Одежда и аксессуары',d:'Выбери подходящее слово.',x:[
+['You wear a watch on your ___.','wrist','ankle','neck'],
+['You wear a scarf around your ___.','neck','waist','knee'],
+['When you swim in a pool, you wear ___ to protect your eyes.','goggles','sunglasses','gloves'],
+['It\'s raining! Don\'t forget your ___.','umbrella','slippers','belt'],
+['When you ride a bike, wear a ___ to protect your head.','helmet','cap','scarf'],
+['In the evening I put on my pyjamas and ___.','slippers','boots','goggles'],
+['For an office job, men often wear a ___.','shirt and tie','track suit','sports vest'],
+['Put on your ___ — your hands are freezing!','gloves','socks','earrings']]},
+{p:2,c:'Болезни',t:'Болезни и симптомы',d:'Выбери подходящий вариант.',x:[
+['I have a ___. I have to blow my nose all the time.','runny nose','sore throat','rash'],
+['It hurts when I swallow. I\'ve got a ___.','sore throat','backache','burn'],
+['I ate some old fish yesterday. I think I\'ve got ___.','food poisoning','a sprained ankle','a bruise'],
+['I\'ve got a ___. I need to go to the dentist.','toothache','headache','earache'],
+['I keep ___ — I think I\'m allergic to cats.','sneezing','swallowing','weighing'],
+['I hit my leg on the table and now I have a big blue ___.','bruise','rash','cough'],
+['Как сказать «У меня болит спина»?','My back hurts.','My back is hurt.','I have back hurts.'],
+['Как сказать «Я плохо себя чувствую»?','I don\'t feel well.','I am not feel well.','I don\'t feel good health.']]},
+{p:2,c:'Аптека',t:'Лекарства и аптека',d:'Выбери подходящее слово.',x:[
+['You can buy medicine at a ___.','pharmacy','library','bakery'],
+['The doctor gives you a ___, and you take it to the chemist\'s.','prescription','painkiller','bandage'],
+['I\'ve cut my finger. Have you got a ___?','plaster','pill','prescription'],
+['My head hurts terribly. Can I have a ___?','painkiller','bandage','plaster'],
+['Take two ___ three times a day.','tablets','plasters','bandages'],
+['I can\'t eat nuts. I\'m ___ to them.','allergic','allergy','allergies']]},
+{p:2,c:'События жизни',t:'Рождение, брак, смерть',d:'Выбери подходящее слово.',x:[
+['She\'s ___. The baby is due in May.','pregnant','engaged','divorced'],
+['I ___ born in 2009.','was','am','were'],
+['The baby ___ 3.5 kilos when he was born.','weighed','weight','weigh'],
+['They\'re ___. The wedding is next summer.','engaged','divorced','widowed'],
+['They were married for ten years, but now they\'re ___.','divorced','engaged','single'],
+['Her grandfather ___ last year.','died','dead','death'],
+['Many people came to the ___ to say goodbye.','funeral','birth','bridesmaid']]},
+{p:2,c:'Новости',t:'Хорошие и плохие новости',d:'Выбери подходящую реплику.',x:[
+['— We\'ve got engaged! — ___','Congratulations!','What a shame!','I\'m so sorry.'],
+['— We lost Grandpa last week. — ___','I\'m so sorry.','Congratulations!','Give her my love.'],
+['— I can\'t come to the party, I\'m ill. — Oh, ___','what a shame!','congratulations!','give her my love.'],
+['— My sister has just had a baby! — Congratulations! ___','Give her my love.','What a shame.','I\'m so sorry.'],
+['They\'ve been arguing a lot, and they\'ve decided to ___.','split up','get engaged','be a bridesmaid'],
+['___ about Tom and Kate? — No, what happened?','Have you heard','Have you listened','Do you hear']]},
+{p:2,c:'Риск',t:'Риск и случайность',d:'Выбери подходящее слово.',x:[
+['Getting heads five times ___ is not easy.','in a row','on average','lack of'],
+['___, people sleep about 8 hours a night.','On average','In a row','Lack of'],
+['What a ___! We have the same birthday!','coincidence','gambler','lack'],
+['Putting all your money into one company is very ___.','risky','logical','average'],
+['Let\'s ___ a coin to decide who goes first.','flip','confuse','double'],
+['He spends every evening at the casino. He\'s a real ___.','gambler','coincidence','average'],
+['The price has ___. It was £5, now it\'s £10.','doubled','flipped','confused']]}
+];
+
+/* ---------- подготовка ---------- */
+const LIMIT=50*60,KEY='test211226-p2';
+const hash=s=>{let h=1779033703;for(const c of s)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return h>>>0};
+const shuf=(arr,seed)=>{const a=arr.slice();let t=seed;const r=()=>{t+=0x6D2B79F5;let x=Math.imul(t^t>>>15,1|t);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+S.forEach((s,si)=>{
+  if(s.m){const all=s.m.map(p=>p[1]);s.items=s.m.map((p,k)=>({k:'sel',q:p[0],a:p[1],o:shuf(all,hash(si+'m'))}))}
+  else s.items=s.x.map(x=>Array.isArray(x)?{k:'mc',q:x[0],a:x[1],o:x.slice(1)}:{k:'in',q:x.i,a:x.a});
+  s.items.forEach((it,k)=>{it.id=si+'_'+k;if(it.k==='mc')it.o=shuf(it.o,hash(it.id))});
+});
+const ALL=S.flatMap(s=>s.items);
+const norm=v=>String(v||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[?.!,]/g,'').replace(/\s+/g,' ').trim();
+const right=(it,v)=>it.k==='in'?it.a.some(a=>norm(a)===norm(v)):v===it.a;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+
+let st={name:'',start:0,end:0,ans:{},sec:0,rv:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+$('fTotal').textContent=ALL.length+' заданий';{const n=S.length,m=n%10,h=n%100;$('fSec').textContent=n+' '+(m===1&&h!==11?'раздел':m>=2&&m<=4&&(h<12||h>14)?'раздела':'разделов')}$('pV').start=S.filter(s=>s.p===1).length+1;
+$('pG').innerHTML=S.filter(s=>s.p===1).map(s=>`<li>${esc(s.t)}</li>`).join('');
+$('pV').innerHTML=S.filter(s=>s.p===2).map(s=>`<li>${esc(s.t)}</li>`).join('');
+
+/* ---------- экраны ---------- */
+function show(){
+  const v=!st.start?'start':(st.end&&!st.rv?'res':'test');
+  for(const id of['start','test','res'])$(id).classList.toggle('hide',id!==v);
+  if(v==='test')renderSec();
+  if(v==='res')renderRes();
+}
+
+function itemHTML(it,n){
+  const v=st.ans[it.id],R=!!st.end,ok=R&&right(it,v),cls=R?(ok?'ok':'bad'):'';
+  const num=`<span class="n">${n}.</span>`;
+  const fix=R&&!ok?`<div class="fix">Верно: ${esc(it.k==='in'?it.a[0]:it.a)}</div>`:'';
+  if(it.k==='mc'){
+    const q=esc(it.q).replace('___',`<span class="bl">${v&&!R?esc(v):'&nbsp;'}</span>`);
+    const ops=it.o.map(o=>{let c='';if(R){if(o===it.a)c='ok';else if(o===v)c='bad'}else if(o===v)c='sel';
+      return `<button type="button" class="${c}" data-id="${it.id}" data-v="${esc(o)}" ${R?'disabled':''}>${esc(o)}</button>`}).join('');
+    return `<div class="it"><div class="q">${num}${q}</div><div class="ops">${ops}</div>${R&&!ok&&!v?'<div class="fix" style="color:var(--bad)">Нет ответа</div>':''}</div>`;
+  }
+  if(it.k==='in'){
+    const inp=`<input id="in_${it.id}" data-id="${it.id}" class="${cls}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${R?'disabled':''}>`;
+    return `<div class="it"><div class="q">${num}${esc(it.q).replace('___',inp)}</div>${fix}</div>`;
+  }
+  const opts=['<option value="">— выбери —</option>'].concat(it.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`)).join('');
+  return `<div class="it"><div class="mrow"><div class="q">${num}<b>${esc(it.q)}</b></div><select id="se_${it.id}" data-id="${it.id}" class="${cls}" ${R?'disabled':''}>${opts}</select></div>${fix}</div>`;
+}
+
+function renderSec(){
+  const s=S[st.sec];
+  $('who').textContent=st.name||'Тест';
+  $('sPart').textContent=(s.p===1?'Грамматика':'Лексика')+' · раздел '+(st.sec+1)+' из '+S.length;
+  $('sTitle').textContent=s.t;$('sDesc').textContent=s.d;
+  $('items').innerHTML=s.items.map((it,k)=>itemHTML(it,k+1)).join('');
+  $('prev').disabled=st.sec===0;$('prev').style.visibility=st.sec===0?'hidden':'visible';
+  const last=st.sec===S.length-1;
+  $('next').textContent=last?(st.end?'К результатам':'Завершить тест'):'Дальше →';
+  $('next').classList.toggle('hot',last);
+  chips();progress();tick();
+}
+function chips(){
+  $('chips').innerHTML=S.map((s,i)=>`<button type="button" data-s="${i}">${i+1}. ${esc(s.c)}</button>`).join('');
+  chipState();$('chips').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+function chipState(){
+  $('chips').querySelectorAll('button').forEach((b,i)=>{const s=S[i];let c=i===st.sec?'cur ':'';
+    if(st.end){const k=s.items.filter(it=>right(it,st.ans[it.id])).length;c+=k===s.items.length?'rok':'rbad'}
+    else if(s.items.every(it=>norm(st.ans[it.id])))c+='done';
+    b.className=c.trim()});
+}
+function progress(){
+  const n=ALL.filter(it=>norm(st.ans[it.id])).length;
+  $('pbar').style.width=(n/ALL.length*100)+'%';
+  $('cnt').textContent=st.end?'Режим разбора ошибок':`Отвечено ${n} из ${ALL.length}`;
+}
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function tick(){
+  if(!st.start)return;
+  if(st.end){$('timer').textContent=fmt((st.end-st.start)/1000);$('timer').classList.remove('warn');return}
+  const left=LIMIT-(Date.now()-st.start)/1000;
+  $('timer').textContent=fmt(left);$('timer').classList.toggle('warn',left<=300);
+  if(left<=0)finish();
+}
+const tmr=setInterval(tick,1000);
+
+function finish(){st.end=Date.now();st.rv=0;save();hideModal();show();scrollTo(0,0)}
+
+function renderRes(){
+  const per=S.map(s=>({s,k:s.items.filter(it=>right(it,st.ans[it.id])).length}));
+  const tot=per.reduce((a,b)=>a+b.k,0),pct=Math.round(tot/ALL.length*100);
+  const lvl=pct>=90?'Отлично!':pct>=75?'Хороший результат':pct>=55?'Неплохо, но есть что повторить':'Нужно повторить материал';
+  const d=new Date(st.start);
+  $('rPct').innerHTML=pct+'<small>%</small>';
+  $('rHead').textContent=(st.name?st.name+': ':'')+lvl;
+  $('rMeta').textContent=`Правильных ответов: ${tot} из ${ALL.length} · время: ${fmt((st.end-st.start)/1000)} · ${d.toLocaleDateString('ru-RU')}`;
+  $('rRows').innerHTML=per.map(({s,k})=>{const p=k/s.items.length*100,col=p>=75?'var(--ok)':p>=50?'var(--acc)':'var(--bad)';
+    return `<div class="row"><span>${esc(s.t)}</span><div class="tr"><i style="width:${p}%;background:${col}"></i></div><b>${k}/${s.items.length}</b></div>`}).join('');
+}
+
+/* ---------- модальное окно ---------- */
+let onYes=null;
+function ask(text,yes,fn){$('mText').textContent=text;$('mYes').textContent=yes;onYes=fn;$('modal').classList.remove('hide');$('mYes').focus()}
+function hideModal(){$('modal').classList.add('hide');onYes=null}
+$('mNo').onclick=hideModal;$('mYes').onclick=()=>onYes&&onYes();
+
+/* ---------- события ---------- */
+$('goForm').addEventListener('submit',e=>{e.preventDefault();st.name=$('nm').value.trim();st.start=Date.now();st.end=0;st.ans={};st.sec=0;save();show();scrollTo(0,0)});
+$('items').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b||st.end)return;
+  st.ans[b.dataset.id]=b.dataset.v;save();
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+  const bl=b.closest('.it').querySelector('.bl');if(bl)bl.textContent=b.dataset.v;
+  chipState();progress();
+});
+$('items').addEventListener('input',e=>{const t=e.target;if(!t.dataset.id||st.end)return;st.ans[t.dataset.id]=t.value;save();chipState();progress()});
+$('items').addEventListener('change',e=>{const t=e.target;if(!t.dataset.id||st.end)return;st.ans[t.dataset.id]=t.value;save();chipState();progress()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;st.sec=+b.dataset.s;save();renderSec();scrollTo(0,0)});
+$('prev').onclick=()=>{if(st.sec>0){st.sec--;save();renderSec();scrollTo(0,0)}};
+$('next').onclick=()=>{
+  if(st.sec<S.length-1){st.sec++;save();renderSec();scrollTo(0,0);return}
+  if(st.end){st.rv=0;save();show();scrollTo(0,0);return}
+  const left=ALL.filter(it=>!norm(st.ans[it.id])).length;
+  ask(left?`Без ответа осталось заданий: ${left}. Всё равно завершить тест?`:'Все задания выполнены. Завершить тест и посмотреть результат?','Завершить',finish);
+};
+$('rev').onclick=()=>{st.rv=1;st.sec=0;save();show();scrollTo(0,0)};
+$('again').onclick=()=>ask('Начать тест заново? Текущие ответы и результат будут стёрты.','Начать заново',()=>{st={name:st.name,start:0,end:0,ans:{},sec:0,rv:0};save();hideModal();$('nm').value=st.name;show();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key==='Escape')hideModal()});
+
+/* ---------- запуск ---------- */
+function boot(data){
+  if(data&&data.start)st=data;
+  else{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')st=Object.assign(st,x)}catch(e){}}
+  $('nm').value=st.name||'';
+  show();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
