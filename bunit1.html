@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City or countryside</title>
+<meta name="claude:search" content="Интерактивный урок английского: to be, порядок слов и Present Simple на лексике про город и деревню. Ученик отвечает по клику, собирает предложения, читает текст и говорит по вопросам; есть вкладка с домашним тестом и отчётом. Фиолетовая с оранжевым страница с рисунком города и деревни. Урок-тренажёр, тест, grammar practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1129);--ink:light-dark(#21153a,#f5f0fc);--soft:light-dark(#f2ebfb,#2b1d44);--mid:light-dark(#665a7d,#c2b5da);--blue:#5b2a9d;--yel:#ff9d3c;--red:light-dark(#c9341d,#ff8a73);--ok:light-dark(#12704a,#6fdcab);--okb:light-dark(#dcf5e9,#143c30);--nob:light-dark(#fde5e0,#47201c);--line:light-dark(#d3c4ea,#5a4385)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(28px,4.4vw,42px);line-height:1.08;font-weight:700}h3{font-size:20px;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:12px}
+h1{font-size:20px;font-weight:700}
+.tabs{display:flex;gap:8px}.tabs button{background:transparent;border-color:#b795e8;color:#fff}
+.tabs button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#171a33;font-weight:500}
+nav{background:var(--soft)}nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav button{flex:none;border-color:transparent;background:transparent;font-size:15px;padding:6px 12px}
+nav button[aria-current]{background:var(--blue);color:#fff}
+.pic{display:block;width:100%;height:clamp(220px,34vw,400px)}
+main .wrap{padding-block:28px 40px;display:grid;gap:22px}
+.lead{color:var(--mid);max-width:66ch}
+.rule{background:var(--yel);color:#171a33;border-radius:14px;padding:18px 20px;display:grid;gap:8px;font-size:18px}
+.rule b{font-weight:700}.rule s{color:#7d1408}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 24px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.q{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:12px}
+.q p.t{font-size:20px;font-weight:500;line-height:1.35}
+.o{display:flex;flex-wrap:wrap;gap:8px}.o.v{display:grid}.o.v button{text-align:left}
+.good{background:var(--okb)!important;border-color:var(--ok)!important;color:var(--ok);font-weight:500}
+.bad{background:var(--nob)!important;border-color:var(--red)!important;color:var(--red);text-decoration:line-through}
+.why{font-size:16px}.why b{color:var(--ok)}.why.n b:first-child{color:var(--red)}
+.slot{min-height:52px;border-bottom:3px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding-bottom:6px;align-items:center}
+.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}.go:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{display:grid;gap:8px;align-content:start}.two button{overflow-wrap:anywhere;padding-inline:10px}
+.two button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#171a33}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.say li{background:var(--blue);color:#fff;border-radius:14px;padding:18px;font-size:21px;font-weight:500;line-height:1.3}
+.say small{display:block;font-size:16px;font-weight:400;color:#eadcff;margin-top:8px}
+.text{font-size:20px;line-height:1.65;max-width:68ch;display:grid;gap:12px}
+.hl i{font-style:normal;background:var(--yel);color:#171a33;border-radius:4px;padding:0 4px}.hl u{text-decoration:none;background:var(--blue);color:#fff;border-radius:4px;padding:0 4px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.big{font-size:56px;font-weight:700;line-height:1}
+.rows{display:grid;gap:10px}.rows>div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 56px;gap:12px;align-items:center}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;background:var(--red)}.bar .f{background:var(--ok)}
+.err{padding-left:20px;margin:0;display:grid;gap:8px}
+@media(max-width:600px){.rows>div{grid-template-columns:1fr 48px}.rows .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<header><div class="wrap"><h1>City or countryside</h1><div class="tabs"><button id="t-les">На уроке</button><button id="t-home">Дома</button></div></div></header>
+<nav aria-label="Этапы урока"><div class="wrap" id="nav"></div></nav>
+<div id="pic"><svg class="pic" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Слева ночной город, справа деревня с холмами и рекой">
+<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#18206a"/><stop offset="1" stop-color="#4a4fb8"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-color="#ffcf33"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient><clipPath id="c"><path d="M0 0H640L560 420H0Z"/></clipPath></defs>
+<path fill="url(#d)" d="M0 0H1200V420H0Z"/><circle cx="1030" cy="100" r="52" fill="#fff6d6"/>
+<path fill="#c9d77a" d="M520 270C680 170 800 200 900 245S1100 170 1200 215V420H520Z"/>
+<path fill="#7fae4c" d="M500 330C660 240 800 290 930 300S1120 260 1200 285V420H500Z"/>
+<path fill="#58a5cf" d="M905 300C860 335 1010 350 940 385 925 395 900 405 880 420H1010C1050 390 1070 370 1010 345 975 330 935 325 940 300Z"/>
+<path fill="#4b8138" d="M540 395C700 345 800 365 890 420H540Z"/>
+<path fill="#fff" d="M735 250h90v75h-90z"/><path fill="#e3dcc8" d="M797 250h28v75h-28z"/><path fill="#e8452c" d="M722 253l58-48 58 48z"/><path fill="#26348b" d="M750 280h22v45h-22z"/><path fill="#58a5cf" d="M787 272h22v20h-22z"/>
+<path fill="#6b4a2c" d="M1093 235h12v65h-12z"/><circle cx="1099" cy="205" r="46" fill="#4b8138"/><circle cx="1086" cy="193" r="28" fill="#6d9f45"/>
+<path fill="#6b4a2c" d="M672 268h9v45h-9z"/><circle cx="676" cy="250" r="30" fill="#4b8138"/>
+<g clip-path="url(#c)"><path fill="url(#n)" d="M0 0H640V420H0Z"/><circle cx="110" cy="80" r="26" fill="#f4f0d8"/>
+<path fill="#373f9f" d="M0 190h70v-40h75v60h60v-95h80v70h70v-50h75v80h60v-60h80v-40h70v305H0Z"/>
+<path fill="#11174f" d="M20 235h95v185H20zM150 170h85v250h-85zM265 225h100v195H265zM395 145h80v275h-80zM500 240h110v180H500z"/>
+<path fill="#0a0e38" d="M95 235h20v185H95zM215 170h20v250h-20zM345 225h20v195h-20zM455 145h20v275h-20z"/>
+<path stroke="#ffcf33" stroke-width="12" stroke-dasharray="10 13" d="M34 262H90M34 292H90M164 200H210M164 230H210M164 290H210M280 255H340M280 315H340M408 175H450M408 205H450M408 265H450M408 295H450M514 270H590M514 300H590"/>
+<path fill="#2a2f45" d="M0 365H640V420H0Z"/><path stroke="#fff" stroke-width="4" stroke-dasharray="34 24" d="M0 393H640"/>
+<path fill="#e8452c" d="M300 335h150q10 0 10 10v42H290v-42q0-10 10-10z"/><path fill="#cfe7f5" d="M304 345h30v18h-30zM342 345h30v18h-30zM380 345h30v18h-30zM418 345h32v18h-32z"/><circle cx="325" cy="388" r="12" fill="#0a0e38"/><circle cx="425" cy="388" r="12" fill="#0a0e38"/>
+<path fill="#ffcf33" d="M170 372l14-20h48l16 20h14v18H160v-18z"/><circle cx="184" cy="391" r="10" fill="#0a0e38"/><circle cx="240" cy="391" r="10" fill="#0a0e38"/></g>
+<path stroke="#fff" stroke-width="8" d="M640 0L560 420"/>
+<text x="300" y="75" font-size="44" font-weight="700" fill="#fff" font-family="Rubik,sans-serif">City</text><text x="672" y="75" font-size="44" font-weight="700" fill="#171a33" font-family="Rubik,sans-serif">Countryside</text></svg></div>
+<main><div class="wrap" id="v"></div></main>
+<script>{
+const T={be:'To be',ord:'Порядок слов',mix:'Be или действие',s:'Окончание -s',neg:"Don't / doesn't",qu:'Вопросы do / does',w:'Слова',r:'Чтение'};
+// c: выбор [id, тема, вопрос, варианты, верный, пояснение]; b: сборка [id, тема, перевод, слова, ответ]
+const c=(id,k,t,o,a,y,v)=>({id,k,t,o,a,y,v}),b=(id,k,t,s,r)=>({id,k,t,s,r});
+const words=[['countryside','сельская местность'],['village','деревня'],['neighbour','сосед'],['traffic','поток машин, пробки'],['public transport','общественный транспорт'],['crowded','многолюдный, забитый людьми'],['noisy','шумный'],['quiet','тихий']],ro=[5,2,7,0,6,3,1,4];
+const TF=['True','False'];
+const L=[
+{id:'start',n:'Разминка',h:'Ответь полным предложением',say:[['How old are you?','I am …'],['Are you tired today?','Yes, I am. / No, I am not.'],['Is your school big or small?','My school is …'],['Where are your parents now?','They are …']]},
+{id:'be',n:'To be',h:'To be: кто, какой, где',rule:`<div class="forms"><span>I <b>am</b></span><span>he / she / it <b>is</b></span><span>you / we / they <b>are</b></span></div><p>Предложение: кто + <b>am / is / are</b> + остальное. Вопрос: <b>am / is / are</b> + кто?</p>`,q:[
+c('e1','be','My brother ___ at home now.',['am','is','are'],1,'my brother = he, поэтому is'),
+c('e2','be','My friends and I ___ in the same class.',['am','is','are'],2,'my friends and I = we, поэтому are'),
+c('e3','be','___ your parents at work today?',['Are','Is','Am'],0,'your parents = they, поэтому are'),
+c('e4','be','The streets ___ noisy at night.',['is','am','are'],2,'the streets = they, поэтому are'),
+c('e5','ord','«Мой город небольшой.»',['My city not is big.',"My city isn't big.","My city doesn't big."],1,'not стоит после is: is not = isn’t',1),
+b('e6','ord','«Моя школа рядом с парком.»',['is','near the park','my school'],'my school is near the park.'),
+b('e7','ord','«Ты сегодня устал?»',['tired','you','today','are'],'are you tired today?'),
+b('e8','ord','«Мы не в Москве.»',['not','in Moscow','we','are'],'we are not in Moscow.')]},
+{id:'words',n:'Слова',h:'Город и деревня: 8 слов',lead:'Нажми на английское слово, потом на перевод.',match:1,say:[['The city is …','noisy, crowded'],['The countryside is …','quiet'],['The buses are …','crowded']],st:'Теперь скажи вслух и добавь своё'},
+{id:'action',n:'Be или действие',h:'Есть действие? Тогда am / is / are не нужны',rule:`<div class="forms"><span>Какой? Где? Кто?<br>I <b>am</b> hungry. They <b>are</b> at home.</span><span>Что делает?<br>I <b>live</b> here. We <b>play</b> football.</span><span>Вместе нельзя:<br><s>I am live here.</s></span></div>`,q:[
+c('x1','mix','«Я живу в деревне.»',['I live in a village.','I am live in a village.'],0,'live — действие, am не нужен',1),
+c('x2','mix','«Мой город шумный.»',['My city noisy.','My city is noisy.'],1,'какой? — шумный. Действия нет, нужен is',1),
+c('x3','mix','«Мы ездим в школу на автобусе.»',['We are go to school by bus.','We go to school by bus.'],1,'go — действие, are не нужен',1),
+c('x4','mix','«Они дома.»',['They are at home.','They at home.'],0,'где? — дома. Действия нет, нужен are',1),
+c('x5','mix','«Мои соседи играют в футбол по субботам.»',['My neighbours are play football on Saturdays.','My neighbours play football on Saturdays.'],1,'play — действие, are не нужен',1),
+c('x6','mix','«Я голодный.»',['I am hungry.','I hungry.'],0,'какой? — голодный. Действия нет, нужен am',1)]},
+{id:'s',n:'He, she, it',h:'He, she, it: добавь -s',rule:`<div class="forms"><span>I / you / we / they <b>live</b></span><span>he / she / it <b>lives</b></span></div><p>go → go<b>es</b>, watch → watch<b>es</b>, study → stud<b>ies</b>, have → <b>has</b></p><p>Present Simple говорит о том, что бывает обычно: every day, on Mondays, after school.</p>`,q:[
+c('s1','s','My sister ___ in a big city.',['live','lives'],1,'my sister = she, нужна -s'),
+c('s2','s','My parents ___ in an office.',['work','works'],0,'my parents = they, без -s'),
+c('s3','s','Tom ___ TV after school.',['watch','watchs','watches'],2,'Tom = he; после ch пишем -es'),
+c('s4','s','She ___ English on Mondays.',['studies','studys','study'],0,'study → studies: y меняется на i'),
+c('s5','s','Our neighbour ___ a dog.',['have','has','haves'],1,'our neighbour = he / she; have → has'),
+c('s6','s','The bus ___ at seven o’clock.',['leave','leaves'],1,'the bus = it, нужна -s'),
+c('s7','s','We ___ the city centre.',['love','loves'],0,'we — без -s'),
+c('s8','s','My friend ___ to school by metro.',['gos','go','goes'],2,'my friend = he / she; go → goes')]},
+{id:'do',n:'Do / does',h:'Не и вопросы: зови do или does',rule:`<div class="forms"><span>I / you / we / they<br><b>don’t</b> live · <b>Do</b> you live…?</span><span>he / she / it<br><b>doesn’t</b> live · <b>Does</b> he live…?</span></div><p>-s уже спряталась в do<b>es</b>, поэтому глагол без -s: <s>He doesn’t lives</s></p>`,q:[
+c('d1','neg','I ___ live in a village.',["don't","doesn't",'am not'],0,"live — действие, с I берём don't"),
+c('d2','neg','My city ___ have a metro.',["isn't","don't","doesn't"],2,"my city = it, поэтому doesn't"),
+c('d3','neg',"He doesn't ___ public transport.",['likes','like'],1,"после doesn't глагол без -s"),
+c('d4','qu','___ you walk to school?',['Are','Do','Does'],1,'walk — действие, с you берём do'),
+c('d5','qu','___ your mum work on Saturdays?',['Does','Do','Is'],0,'your mum = she, поэтому does'),
+c('d6','qu','Where ___ your friend live?',['do','is','does'],2,'your friend = he / she, поэтому does'),
+b('d7','neg','«Он не живёт в деревне.»',['live',"doesn't",'in a village','he'],"he doesn't live in a village."),
+b('d8','qu','«Ты любишь шумные города?»',['like','noisy cities','do','you'],'do you like noisy cities?'),
+b('d9','qu','«Во сколько она встаёт?»',['she','what time','get up','does'],'what time does she get up?')]},
+{id:'text',n:'Текст',h:'Two cousins',text:`<p>Mark and Oleg <i>are</i> cousins. Mark <u>lives</u> in a big city. His flat <i>is</i> near a metro station. The streets <i>are</i> noisy and the buses <i>are</i> crowded, but Mark <u>likes</u> his city. He <u>goes</u> to school by metro and <u>plays</u> basketball after lessons.</p><p>Oleg <u>lives</u> in a village. It <i>is</i> very quiet. He <u>doesn’t use</u> public transport because his school <i>is</i> near his house. He <u>walks</u> to school with his neighbour, Dasha. After school he <u>helps</u> his dad and <u>rides</u> his bike. Oleg <u>doesn’t like</u> traffic.</p><p>In summer Mark <u>visits</u> Oleg. They <u>swim</u> in the river and <u>don’t think</u> about school.</p>`,q:[
+c('r1','r','Mark’s flat is near a metro station.',TF,0,'His flat is near a metro station.'),
+c('r2','r','Mark doesn’t like his city.',TF,1,'Mark likes his city.'),
+c('r3','r','Oleg goes to school by bus.',TF,1,'He walks to school.'),
+c('r4','r','Dasha is Oleg’s cousin.',TF,1,'Dasha — his neighbour, соседка.'),
+c('r5','r','Mark and Oleg swim in summer.',TF,0,'They swim in the river.')]},
+{id:'talk',n:'Говорим',h:'Интервью, потом рассказ о друге',say:[['Where do you live?','I live in …'],['Is your street quiet or noisy?','My street is …'],['How do you go to school?','I go / walk …'],['What do you do after school?','After school I …'],['Does your friend live near you?','Yes, he does. / No, he doesn’t.'],['What does your friend do at weekends?','He / She …']],rule:`<p><b>My friend: 5 предложений.</b> Следи за -s.</p><div class="forms"><span>My friend’s name is …</span><span>He / She lives …</span><span>He / She goes to school …</span><span>He / She likes …</span><span>He / She doesn’t …</span></div>`,after:1},
+{id:'result',n:'Итог',h:'Итог урока',res:1}];
+const H=[
+c('h1','be','My neighbours ___ very friendly.',['is','are','do'],1,'my neighbours = they; какие? — are'),
+c('h2','be','___ your street quiet?',['Does','Are','Is'],2,'your street = it; какая? — is'),
+c('h3','mix','«Я хожу в школу пешком.»',['I am walk to school.','I walk to school.','I walking to school.'],1,'walk — действие, am не нужен',1),
+c('h4','mix','«Автобус забит людьми.»',['The bus is crowded.','The bus crowded.','The bus does crowded.'],0,'какой? — crowded, нужен is',1),
+c('h5','s','My dad ___ to work by car.',['go','gos','goes'],2,'my dad = he; go → goes'),
+c('h6','s','My cousins ___ in the countryside.',['live','lives'],0,'my cousins = they, без -s'),
+c('h7','s','Anna ___ her homework in the evening.',['do','does','dos'],1,'Anna = she; do → does'),
+c('h8','s','Our town ___ a small park.',['has','have','haves'],0,'our town = it; have → has'),
+c('h9','neg','My grandma ___ like traffic.',["don't","isn't","doesn't"],2,"my grandma = she, поэтому doesn't"),
+c('h10','neg','We ___ go to school on Sundays.',["don't","aren't","doesn't"],0,"go — действие, с we берём don't"),
+c('h11','neg',"He doesn't ___ a bike.",['has','have'],1,"после doesn't глагол без изменений: have"),
+c('h12','qu','___ they live near you?',['Are','Does','Do'],2,'live — действие, с they берём do'),
+c('h13','qu','How ___ she go to school?',['does','do','is'],0,'go — действие, с she берём does'),
+b('h14','neg','«Моя сестра не смотрит телевизор.»',['watch','my sister','TV',"doesn't"],"my sister doesn't watch TV."),
+b('h15','qu','«Где живут твои соседи?»',['your neighbours','do','live','where'],'where do your neighbours live?')];
+const LQ=L.flatMap(x=>x.q||[]),Q=Object.fromEntries([...LQ,...H].map(q=>[q.id,q]));
+const $=i=>document.getElementById(i),KEY='city-countryside-1',up=s=>s[0].toUpperCase()+s.slice(1);
+let S={a:{},p:{},m:{d:[],e:[]},hl:0,at:'start'},sel=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const right=q=>q.o?S.a[q.id]===q.a:S.a[q.id]===q.r,done=q=>q.id in S.a;
+const made=q=>{const s=(S.p[q.id]||[]).map(i=>q.s[i]).join(' ');return s?s+q.r.slice(-1):''};
+const ans=q=>q.o?(q.v||q.k==='r'?q.o[q.a]:q.t.replace('___',q.o[q.a])):up(q.r);
+function card(q){const d=done(q),r=d&&right(q);let h=`<div class="q" id="q-${q.id}" tabindex="-1"><p class="t">${q.t}</p>`;
+ if(q.o)h+=`<div class="o ${q.v?'v':''}">${q.o.map((o,i)=>`<button data-c="${q.id}" data-i="${i}" ${d?'disabled':''} class="${d?(i===q.a?'good':i===S.a[q.id]?'bad':''):''}">${o}</button>`).join('')}</div>`;
+ else{const p=S.p[q.id]||[];h+=`<div class="slot">${d?`<span class="${r?'good':'bad'}" style="padding:6px 12px;border-radius:8px">${up(S.a[q.id])}</span>`:p.map((i,k)=>`<button data-u="${q.id}" data-i="${k}">${q.s[i]}</button>`).join('')||'<span class="lead">Нажимай на слова по порядку</span>'}</div>`;
+  if(!d)h+=`<div class="o">${q.s.map((w,i)=>p.includes(i)?'':`<button data-w="${q.id}" data-i="${i}">${w}</button>`).join('')}<button class="go" data-k="${q.id}" ${p.length===q.s.length?'':'disabled'}>Проверить</button></div>`}
+ if(d)h+=`<p class="why ${r?'':'n'}"><b>${r?'Верно.':'Не совсем.'}</b> ${q.o?q.y:r?'':`Правильно: <b>${up(q.r)}</b>`}</p>`;
+ return h+'</div>'}
+const say=x=>`<ul class="say">${x.map(([a,z])=>`<li>${a}<small>${z}</small></li>`).join('')}</ul>`;
+function match(){const D=S.m.d;return `<div class="two" id="match"><div>${words.map((w,i)=>`<button data-l="${i}" aria-pressed="${sel===i}" ${D.includes(i)?'disabled class="good"':''}>${w[0]}</button>`).join('')}</div><div>${ro.map(i=>`<button data-r="${i}" ${D.includes(i)?'disabled class="good"':''}>${words[i][1]}</button>`).join('')}</div></div><p id="mm" class="lead" aria-live="polite">Собрано ${D.length} из ${words.length}</p>`}
+function report(qs,home){const n=qs.filter(done).length,ok=qs.filter(q=>done(q)&&right(q)).length,ks=[...new Set(qs.map(q=>q.k))],bad=qs.filter(q=>done(q)&&!right(q));
+ if(!n)return '<p class="lead">Пока нет ответов. Пройди этапы урока, и здесь появится результат по темам.</p>';
+ return `<p><span class="big">${ok} из ${qs.length}</span>${n<qs.length?`<br>Отвечено ${n}`:''}</p><div class="rows">${ks.map(k=>{const g=qs.filter(q=>q.k===k),o=g.filter(q=>done(q)&&right(q)).length;return `<div><span>${T[k]}</span><div class="bar"><span class="${o===g.length?'f':''}" style="width:${o/g.length*100}%"></span></div><b>${o}/${g.length}</b></div>`}).join('')}</div>`+
+ (bad.length?`<h3>Повторить</h3><ol class="err">${bad.map(q=>`<li>${ans(q)}${q.k==='r'?' ('+q.t+')':''}</li>`).join('')}</ol>`:n===qs.length?'<h3>Без ошибок</h3>':'')+(!home&&S.m.e.length?`<p><b>Слова повторить:</b> ${S.m.e.map(i=>words[i][0]).join(', ')}</p>`:'')}
+function draw(){const home=S.at==='home',i=L.findIndex(x=>x.id===S.at),x=L[i];
+ $('t-les').setAttribute('aria-pressed',!home);$('t-home').setAttribute('aria-pressed',home);
+ document.querySelector('nav').hidden=home;$('pic').hidden=!(S.at==='start');
+ $('nav').innerHTML=L.map(y=>`<button data-go="${y.id}" ${y.id===S.at?'aria-current="step"':''}>${y.n}</button>`).join('');
+ if(home){const all=H.every(done);$('v').innerHTML=`<h2>Домашнее задание</h2><p class="lead">15 вопросов, около 10 минут. Ответ засчитывается с первого раза. В конце сделай скриншот отчёта.</p><div class="qs">${H.map(card).join('')}</div><section id="hr" class="wrapless" style="display:grid;gap:18px">${homeEnd(all)}</section>`;return}
+ let h=`<h2>${x.h}</h2>`;if(x.lead)h+=`<p class="lead">${x.lead}</p>`;
+ if(x.rule&&!x.after)h+=`<div class="rule">${x.rule}</div>`;
+ if(x.match)h+=match();if(x.st)h+=`<h3>${x.st}</h3>`;if(x.say)h+=say(x.say);if(x.after)h+=`<div class="rule">${x.rule}</div>`;
+ if(x.text)h+=`<div class="text ${S.hl?'hl':''}" id="tx" lang="en">${x.text}</div><div><button id="hl">${S.hl?'Убрать подсветку':'Подсветить глаголы: to be и действия'}</button></div>`;
+ if(x.q)h+=`<div class="qs">${x.q.map(card).join('')}</div>`;
+ if(x.res)h+=report(LQ);
+ h+=`<div class="foot"><button data-go="${i?L[i-1].id:''}" ${i?'':'disabled'}>Назад</button>${x.q||x.match?`<button data-reset="${x.id}">Пройти этап заново</button>`:''}${i<L.length-1?`<button class="go" data-go="${L[i+1].id}">Дальше: ${L[i+1].n}</button>`:'<button class="go" data-go="home">К домашнему заданию</button>'}</div>`;
+ $('v').innerHTML=h}
+const homeEnd=all=>all?`<h2>Отчёт</h2>${report(H,1)}<div class="rule"><p><b>К следующему уроку устно:</b> расскажи о человеке из своей семьи, 5–6 предложений. Где живёт, куда ходит, что любит, чего не делает.</p></div><div><button data-reset="home">Пройти заново</button></div>`:`<p class="lead">Отвечено ${H.filter(done).length} из 15. Отчёт откроется после последнего ответа.</p>`;
+function go(id){if(id!=='home'&&!L.some(x=>x.id===id))id='start';S.at=id;sel=null;save();draw();scrollTo(0,0);const n=document.querySelector('nav [aria-current]');if(n&&id!=='home')n.parentNode.scrollLeft=n.offsetLeft-60;if(location.hash.slice(1)!==id)location.hash=id}
+function redo(id){const q=Q[id];$('q-'+id).outerHTML=card(q);$('q-'+id).focus({preventScroll:true});if(S.at==='home')$('hr').innerHTML=homeEnd(H.every(done));save()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,i=+d.i;
+ if(t.id==='t-les')go('start');else if(t.id==='t-home')go('home');else if(d.go)go(d.go);
+ else if(d.c){S.a[d.c]=i;redo(d.c)}
+ else if(d.w){(S.p[d.w]=S.p[d.w]||[]).push(i);redo(d.w)}
+ else if(d.u){S.p[d.u].splice(i,1);redo(d.u)}
+ else if(d.k){S.a[d.k]=made(Q[d.k]);redo(d.k)}
+ else if(t.id==='hl'){S.hl=!S.hl;$('tx').classList.toggle('hl',S.hl);t.textContent=S.hl?'Убрать подсветку':'Подсветить глаголы: to be и действия';save()}
+ else if(d.reset){const g=d.reset==='home'?H:L.find(x=>x.id===d.reset).q||[];g.forEach(q=>{delete S.a[q.id];delete S.p[q.id]});if(d.reset==='words')S.m={d:[],e:[]};go(S.at)}
+ else if(d.l){sel=+d.l;document.querySelectorAll('[data-l]').forEach(z=>z.setAttribute('aria-pressed',+z.dataset.l===sel))}
+ else if(d.r){let m;if(sel===null)m='Сначала выбери английское слово';else if(+d.r===sel){S.m.d.push(sel);sel=null}else{if(!S.m.e.includes(sel))S.m.e.push(sel);m=`${words[sel][0]}: перевод другой, попробуй ещё`}
+  const p=$('mm');$('match').remove();p.outerHTML=match();if(m)$('mm').textContent=m;save()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==S.at)go(h)});
+const start=d=>{let o=d;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.a)S={...S,...o};go(location.hash.slice(1)||(d?S.at:'start'))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
