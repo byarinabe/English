@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE a calm, serious check-up for a 17-year-old: an exam sheet, not a toy
+   IDEA an answer sheet with a stopwatch: one task per screen, sections A–E down the side
+   PICTURE the live task card; at the end a section-by-section scoreboard and a full review
+   COLOUR white or night ground, black ink; cobalt, vermilion, amber, green as in the QASI rail of the games
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT one centred card under a compact header with timer; phones stack everything */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f1f2f4);--mut:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e3e4e7,#2a2e36);--card:light-dark(#f4f5f7,#161a21);--Q:light-dark(#2344ff,#7088ff);--A:light-dark(#e63a12,#ff7a55);--S:#ffb400;--V:light-dark(#0a8f4e,#3ccf87);--ok:light-dark(#0a8f4e,#3ccf87);--bad:light-dark(#d4202b,#ff6670)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--Q);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink);max-width:900px;margin:0 auto;padding:22px max(5vw,16px) 6px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.top p{margin:6px 0 0;color:var(--mut)}
+.clock{font-size:clamp(32px,5vw,44px);font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock.low{color:var(--bad)}
+.secs{max-width:900px;margin:0 auto;padding:10px max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:6px}
+.secs span{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;border:2px solid var(--line);color:var(--mut)}
+.secs span.on{border-color:var(--ink);color:var(--ink)}
+.secs span.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <div><h1>Test: Questions</h1><p>Типы вопросов, вопросительные слова, порядок слов и ответы. 18 заданий, 10 минут.</p></div>
+  <div class="clock" id="clock" aria-live="off">10:00</div>
+</header>
+<div class="secs" id="secs"></div>
+
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:16px max(5vw,16px) 48px}
+.card{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:420px;display:flex;flex-direction:column;gap:18px}
+.prog{display:flex;gap:3px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.d{background:var(--ink)}.prog i.c{background:var(--Q)}
+.task{font-size:14px;color:var(--mut);margin:0}
+.task b{color:var(--ink)}
+.q{font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+.q .gap{display:inline-block;min-width:3.4em;border-bottom:4px solid var(--ink);text-align:center}
+.ans{font-size:18px;margin:0;color:var(--mut)}.ans b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:58px;font-size:19px;font-weight:700;text-align:left;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--Q);background:color-mix(in srgb,var(--Q) 12%,var(--bg))}
+.opt kbd{font:600 12px Archivo,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.line{min-height:72px;border:2px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg)}
+.line:empty::before{content:"Нажимай на слова по порядку";color:var(--mut);font-size:15px;padding-left:4px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.tile{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:48px;font-size:19px;font-weight:700}
+.tile:hover{border-color:var(--ink)}
+.qm{font-size:22px;font-weight:800;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+.btn{border:0;border-radius:12px;padding:12px 22px;min-height:48px;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.field{display:grid;gap:6px;max-width:420px}
+.field input{border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--bg)}
+.rules{margin:0;padding-left:20px;display:grid;gap:4px}
+</style>
+<main class="wrap"><section class="card" id="card" aria-live="polite"></section></main>
+
+<style>
+.res .big{font-size:clamp(64px,10vw,104px);font-weight:800;font-stretch:112%;line-height:1}
+.res .big small{font-size:.32em;color:var(--mut)}
+.grade{display:inline-block;margin-left:12px;padding:6px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:800;vertical-align:middle}
+.bars{display:grid;gap:8px}
+.bars .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.bars .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--ok)}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.bars .r{grid-template-columns:minmax(0,1fr) 3.5em}.bars .t{grid-column:1/-1;order:3}}
+.rev{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rev li{background:var(--bg);border-radius:12px;padding:10px 14px;border-left:6px solid var(--ok);font-size:15px}
+.rev li.x{border-left-color:var(--bad)}
+.rev s{color:var(--bad)}.rev b{color:var(--ok)}
+.stamp{font-size:13px;color:var(--mut);margin:0}
+</style>
+
+<script>
+{
+const T=['Общий','Специальный','Альтернативный','К подлежащему'];
+const SEC=[{id:'A',n:'Тип вопроса'},{id:'B',n:'Вопросительное слово'},{id:'C',n:'Порядок слов'},{id:'D',n:'Краткий ответ'},{id:'E',n:'Найди правильный'}];
+const Q=[
+ {s:'A',k:'ch',p:'Does your brother play chess?',a:'Общий',o:T},
+ {s:'A',k:'ch',p:'Who plays chess in your family?',a:'К подлежащему',o:T},
+ {s:'A',k:'ch',p:'Do you play chess or tennis?',a:'Альтернативный',o:T},
+ {s:'A',k:'ch',p:'Where do you play chess?',a:'Специальный',o:T},
+ {s:'B',k:'ch',p:'___ do you go to the gym?',r:'Twice a week.',a:'How often',o:['How often','When','How','What time']},
+ {s:'B',k:'ch',p:'___ does the lesson start?',r:'At 4 pm.',a:'What time',o:['What time','Where','Why','Who']},
+ {s:'B',k:'ch',p:'___ jacket is this?',r:"It's Max's.",a:'Whose',o:['Whose','Who','Which','What']},
+ {s:'B',k:'ch',p:'___ does she study French?',r:'Because she wants to live in Paris.',a:'Why',o:['Why','How','Where','When']},
+ {s:'C',k:'b',t:['Where','do','your friends','live'],x:'does'},
+ {s:'C',k:'b',t:['How often','does','she','play','tennis'],x:'plays'},
+ {s:'C',k:'b',t:['Who','cooks','dinner','in your family'],x:'does'},
+ {s:'C',k:'b',t:['Do','you','prefer','tea or coffee'],x:'Does'},
+ {s:'D',k:'ch',p:'Do you like horror films?',r:'(да)',a:'Yes, I do.',o:['Yes, I like.','Yes, I am.','Yes, I do.','Yes, I does.']},
+ {s:'D',k:'ch',p:'Does your sister speak English?',r:'(нет)',a:"No, she doesn't.",o:["No, she don't.","No, she isn't.","No, she doesn't.",'No, she not.']},
+ {s:'D',k:'ch',p:'Where do you live?',r:'',a:'In Moscow.',o:['Yes, I do.','In Moscow.','Yes, in Moscow.','I do live.']},
+ {s:'E',k:'ch',a:'What time does he get up?',o:['What time does he get up?','What time do he get up?','What time does he gets up?']},
+ {s:'E',k:'ch',a:"Why don't you like rap?",o:["Why don't you like rap?","Why you don't like rap?","Why doesn't you like rap?"]},
+ {s:'E',k:'ch',a:'Who lives with you?',o:['Who lives with you?','Who does lives with you?','Who live with you?']}];
+const TASK={A:'Определи тип вопроса',B:'Выбери вопросительное слово. Подсказка — в ответе',C:'Собери вопрос. Одно слово лишнее',D:'Выбери правильный ответ',E:'Только один вопрос написан без ошибок'};
+const LIMIT=600;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+let st={phase:'start',name:''};
+
+function prep(){
+  return Q.map(q=>q.k==='b'?{...q,a:q.t.join(' ')+'?',tiles:shuf([...q.t,q.x]).map((t,id)=>({t,id})),chosen:[],ans:null}:{...q,opts:q.s==='A'?q.o:shuf(q.o),ans:null});
+}
+function secs(){
+  const cur=st.phase==='run'?st.qs[st.i].s:null;
+  $('#secs').innerHTML=SEC.map(x=>{const all=st.qs?st.qs.filter(q=>q.s===x.id):[];const done=all.length&&all.every(q=>q.ans!=null);return `<span class="${x.id===cur?'on':done?'done':''}">${x.id} · ${x.n}</span>`}).join('');
+}
+function startScreen(){
+  st={phase:'start',name:st.name||''};
+  $('#clock').textContent=fmt(LIMIT);$('#clock').classList.remove('low');
+  $('#card').innerHTML=`<p class="task">Перед началом</p><h2 style="font-size:28px">Проверим всё, что прошли про вопросы</h2>
+   <ul class="rules"><li>18 заданий в пяти разделах, на всё 10 минут.</li><li>Ответы не показываются сразу — разбор будет в конце.</li><li>Можно вернуться назад и поменять ответ.</li><li>Когда время выйдет, тест закончится сам.</li></ul>
+   <label class="field"><span>Имя</span><input id="name" type="text" autocomplete="off" value="${esc(st.name)}" placeholder="Например, Иван"></label>
+   <div class="row"><button class="btn" id="go" type="button">Начать тест</button></div>`;
+  secs();
+}
+function run(){
+  st.name=($('#name')?.value||'').trim();
+  st.phase='run';st.i=0;st.qs=prep();st.left=LIMIT;st.t0=Date.now();
+  clearInterval(st.tick);
+  st.tick=setInterval(()=>{st.left=Math.max(0,LIMIT-Math.floor((Date.now()-st.t0)/1000));const c=$('#clock');c.textContent=fmt(st.left);c.classList.toggle('low',st.left<=60);if(st.left<=0)finish(true)},500);
+  show();
+}
+function show(){
+  const q=st.qs[st.i],n=st.qs.length;
+  const prog=st.qs.map((x,k)=>`<i class="${k===st.i?'c':x.ans!=null?'d':''}"></i>`).join('');
+  let body='';
+  if(q.k==='b'){
+    body=`<div class="line" id="line">${q.chosen.map(id=>`<button type="button" class="tile" data-back="${id}">${esc(q.tiles[id].t)}</button>`).join('')}${q.chosen.length?'<span class="qm">?</span>':''}</div>
+     <div class="pool">${q.tiles.filter(t=>!q.chosen.includes(t.id)).map(t=>`<button type="button" class="tile" data-add="${t.id}">${esc(t.t)}</button>`).join('')}</div>
+     <div class="row"><button class="btn ghost" id="reset" type="button">Сбросить</button></div>`;
+  }else{
+    const head=q.p?`<p class="q">${esc(q.p).replace('___','<span class="gap">?</span>')}</p>${q.r!=null&&q.r!==''?`<p class="ans">${q.s==='B'?'— ':''}<b>${esc(q.r)}</b></p>`:''}`:'';
+    body=head+`<div class="opts${q.s==='E'?' one':''}">${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${q.ans===o}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join('')}</div>`;
+  }
+  const last=st.i===n-1;
+  $('#card').innerHTML=`<div class="prog">${prog}</div><p class="task"><b>${q.s}.</b> ${TASK[q.s]} · задание ${st.i+1} из ${n}</p>${body}
+   <div class="row"><button class="btn ghost" id="back" type="button" ${st.i===0?'disabled':''}>Назад</button><span class="sp"></span><button class="btn" id="next" type="button">${last?'Закончить тест':'Дальше'}</button></div>`;
+  secs();
+}
+function setBuild(q){q.ans=q.chosen.length?q.chosen.map(id=>q.tiles[id].t).join(' ')+'?':null}
+function finish(timeout){
+  if(st.phase!=='run')return;
+  clearInterval(st.tick);st.phase='done';
+  const used=Math.min(LIMIT,Math.floor((Date.now()-st.t0)/1000));
+  const ok=q=>q.ans===q.a;
+  const score=st.qs.filter(ok).length,n=st.qs.length;
+  const grade=score>=16?5:score>=13?4:score>=9?3:2;
+  const d=new Date();
+  const label=q=>q.k==='b'?'Собери: '+q.t.concat(q.x).join(' / '):q.s==='E'?'Найди правильный вопрос':q.p+(q.r?` ${q.r}`:'');
+  $('#card').innerHTML=`<div class="res"><p class="task">${st.name?esc(st.name)+' · ':''}${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})} · время ${fmt(used)}${timeout?' (время вышло)':''}</p>
+   <div class="big">${score}<small> / ${n}</small><span class="grade">оценка ${grade}</span></div></div>
+   <div class="bars">${SEC.map(x=>{const all=st.qs.filter(q=>q.s===x.id),g=all.filter(ok).length;return `<div class="r"><span>${x.id} · ${x.n}</span><div class="t"><i style="width:${g/all.length*100}%"></i></div><span class="n">${g} / ${all.length}</span></div>`}).join('')}</div>
+   <h2 style="font-size:22px">Разбор</h2>
+   <ol class="rev">${st.qs.map((q,k)=>`<li class="${ok(q)?'':'x'}">${k+1}. ${esc(label(q))}<br>${ok(q)?`<b>${esc(q.a)}</b>`:`<s>${q.ans==null?'нет ответа':esc(q.ans)}</s> → <b>${esc(q.a)}</b>`}</li>`).join('')}</ol>
+   <p class="stamp">Оценка: 16–18 — 5, 13–15 — 4, 9–12 — 3. Сделай скриншот этого экрана и отправь преподавателю.</p>
+   <div class="row"><button class="btn ghost" id="restart" type="button">Пройти заново</button></div>`;
+  secs();
+}
+$('#card').addEventListener('click',e=>{
+  if(e.target.closest('#go'))return run();
+  if(e.target.closest('#restart'))return startScreen();
+  if(st.phase!=='run')return;
+  const q=st.qs[st.i];
+  const o=e.target.closest('.opt');if(o){q.ans=q.opts[+o.dataset.i];return show()}
+  const add=e.target.closest('[data-add]');if(add){q.chosen.push(+add.dataset.add);setBuild(q);return show()}
+  const back=e.target.closest('[data-back]');if(back){q.chosen=q.chosen.filter(id=>id!==+back.dataset.back);setBuild(q);return show()}
+  if(e.target.closest('#reset')){q.chosen=[];setBuild(q);return show()}
+  if(e.target.closest('#back')&&st.i>0){st.i--;return show()}
+  if(e.target.closest('#next')){
+    if(st.i<st.qs.length-1){st.i++;return show()}
+    const miss=st.qs.filter(x=>x.ans==null).length;
+    if(miss&&!st.warned){st.warned=true;$('#next').textContent=`Без ответа: ${miss}. Всё равно закончить`;return}
+    return finish(false);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(st.phase!=='run'||e.target.tagName==='INPUT')return;
+  const q=st.qs[st.i],n=parseInt(e.key,10);
+  if(q.k!=='b'&&n>=1&&n<=q.opts.length){e.preventDefault();q.ans=q.opts[n-1];show()}
+  else if(q.k==='b'&&e.key==='Backspace'&&q.chosen.length){e.preventDefault();q.chosen.pop();setBuild(q);show()}
+});
+$('#card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='name'){e.preventDefault();run()}});
+startScreen();
+}
+</script>
+</body>
+</html>
