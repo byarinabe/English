@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: much, many, a lot of</title>
+<style>
+:root{--bg:#FBF8F1;--ink:#1E2A44;--txt:#33415C;--mut:#5B6B80;--acc:#F4A340;--ok:#1D6B4F;--okbg:#DDF1E7;--bad:#8A2B2B;--badbg:#F8DEDE;--card:#FFFDF8;--line:#D7E0EA;--alt:#EAF1F7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Nunito","Segoe UI",Arial,sans-serif;color:var(--txt);font-size:18px}
+header{background:var(--ink);color:#FBF8F1;padding:18px 20px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:#C9D6E6;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:20px}
+.instr{background:#FDE7CC;border-left:6px solid var(--acc);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:var(--ink)}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.q.right{border-color:var(--ok);background:#F4FBF7}
+.q.wrong{border-color:var(--bad);background:#FDF5F5}
+.qt{font-size:20px;color:var(--ink);font-weight:700;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:18px;color:var(--ink)}
+.opts input{margin-right:6px}
+.opts label.sel{border-color:var(--ink);background:var(--alt)}
+.opts label.good{border-color:var(--ok);background:var(--okbg)}
+.opts label.badc{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:8px;font-size:16px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.btn{background:var(--ink);color:#FBF8F1;border:none;border-radius:12px;padding:14px 22px;font:inherit;font-weight:800;cursor:pointer;margin:6px 6px 0 0}
+.btn.sec{background:var(--alt);color:var(--ink)}
+.warn{color:var(--bad);font-weight:700;margin-top:8px;min-height:24px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.box h2{margin:0 0 8px;color:var(--ink)}
+.big{font-size:30px;font-weight:800;color:var(--ink)}
+input[type=text]{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;width:100%;max-width:320px}
+.mist li{margin-bottom:6px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1>Тест: much, many or a lot of? 💶</h1><p>How many? · How much? · a lot of · цены · 15 вопросов · около 10 минут</p></header>
+<main>
+<div class="instr">Выбери один правильный ответ в каждом вопросе. Помни: <b>можно посчитать → many</b> (apples, friends) · <b>нельзя посчитать → much</b> (milk, money, time, homework) · <b>утверждение → a lot of</b> · <b>цена → How much is / are…?</b> Когда ответишь на все вопросы, нажми «Проверить» внизу.</div>
+<p>Имя: <input type="text" id="nm" placeholder="Напиши своё имя"></p>
+<div id="qs"></div>
+<div id="result"></div>
+<button class="btn" id="check">Проверить</button>
+<div class="warn" id="warn"></div>
+</main>
+<script>
+const Q=[["How ___ apples are there?", "many", ["much", "a lot of"], "Яблоки можно посчитать (есть -s) → How many."], ["How ___ milk do you want?", "much", ["many", "a lot of"], "Молоко нельзя посчитать → How much."], ["There aren’t ___ good cafés in my town.", "many", ["much", "a"], "Отрицание, кафе можно посчитать → many."], ["I don’t have ___ time today.", "much", ["many", "a"], "Отрицание, время нельзя посчитать → much."], ["We have ___ homework today!", "a lot of", ["many", "a"], "Утверждение → a lot of. homework нельзя посчитать, поэтому не many."], ["There are ___ books in my room.", "a lot of", ["much", "an"], "Утверждение → a lot of."], ["How ___ is the T-shirt? — It’s fifteen euros.", "much", ["many", "a lot of"], "Вопрос о цене → How much."], ["How ___ brothers and sisters have you got?", "many", ["much", "a lot of"], "Братьев и сестёр можно посчитать → How many."], ["There isn’t ___ juice in the bottle.", "much", ["many", "a"], "Отрицание, сок нельзя посчитать → much."], ["How ___ money have you got?", "much", ["many", "a lot of"], "Деньги (money) нельзя посчитать → How much."], ["My dad drinks ___ coffee.", "a lot of", ["many", "a"], "Утверждение → a lot of. coffee нельзя посчитать, поэтому не many."], ["How ___ lessons do you have on Monday?", "many", ["much", "a lot of"], "Уроки можно посчитать → How many."], ["How much ___ the ball? — It’s twelve euros.", "is", ["are", "have"], "Один мяч → How much is."], ["How much ___ the bananas? — They’re three euros.", "are", ["is", "has"], "Бананов много → How much are."], ["How ___ people are there in your family?", "many", ["much", "a lot of"], "Людей можно посчитать → How many."]];
+let attempts=0;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function build(){
+const box=document.getElementById("qs");box.innerHTML="";
+Q.forEach((q,i)=>{const opts=shuf([q[1],...q[2]]);const d=document.createElement("div");d.className="q";d.id="q"+i;
+d.innerHTML=`<p class="qt">${i+1}. ${esc(q[0])}</p><div class="opts">${opts.map((o,k)=>`<label><input type="radio" name="q${i}" value="${esc(o)}">${String.fromCharCode(65+k)}) ${esc(o)}</label>`).join("")}</div><div class="fb"></div>`;
+d.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{d.querySelectorAll("label").forEach(l=>l.classList.remove("sel"));inp.parentElement.classList.add("sel")});
+box.appendChild(d)});
+document.getElementById("result").innerHTML="";document.getElementById("check").style.display="";document.getElementById("warn").textContent=""}
+function check(){
+const ans=Q.map((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`);return s?s.value:null});
+const missing=ans.map((a,i)=>a===null?i+1:null).filter(x=>x);
+if(missing.length){document.getElementById("warn").textContent="Ты ещё не ответил на вопросы: "+missing.join(", ");return}
+attempts++;let score=0;const mist=[];
+Q.forEach((q,i)=>{const d=document.getElementById("q"+i),ok=ans[i]===q[1];if(ok)score++;else mist.push({n:i+1,q:q[0],chose:ans[i],right:q[1],why:q[3]});
+d.classList.add(ok?"right":"wrong");d.querySelectorAll("input").forEach(inp=>{inp.disabled=true;if(inp.value===q[1])inp.parentElement.classList.add("good");else if(inp.checked)inp.parentElement.classList.add("badc")});
+const fb=d.querySelector(".fb");fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"Верно 👍":"Ошибка. Правильно: "+q[1]+". "+q[3]});
+const msg=score>=13?"Отлично! 🎉":score>=10?"Хорошо! Посмотри на ошибки ещё раз.":"Повтори правило и пройди тест ещё раз.";
+const name=document.getElementById("nm").value.trim();
+document.getElementById("result").innerHTML=`<div class="box"><h2>Результат 📋</h2><p>Имя: <b>${esc(name||"—")}</b> · Дата: <b>${new Date().toLocaleDateString("ru-RU")}</b> · Попытка: <b>${attempts}</b></p><p class="big">${score} из ${Q.length}</p><p>${msg}</p></div>
+<div class="box"><h2>Ошибки: ${mist.length}</h2>${mist.length?`<ol class="mist">${mist.map(m=>`<li><b>№${m.n}</b> ${esc(m.q)} → выбрал «${esc(m.chose)}», верно «${esc(m.right)}». ${esc(m.why)}</li>`).join("")}</ol>`:"<p>Ошибок не было 🎉</p>"}</div>
+<div class="instr"><b>Сделай скриншот результата</b> и отправь учителю. Можно пройти тест ещё раз: кнопка ниже.</div><button class="btn sec" id="again">Пройти ещё раз</button>`;
+document.getElementById("check").style.display="none";document.getElementById("warn").textContent="";
+document.getElementById("again").onclick=()=>{build();window.scrollTo(0,0)};
+document.getElementById("result").scrollIntoView({behavior:"smooth"})}
+document.getElementById("check").onclick=check;
+build();
+</script>
+</body>
+</html>
